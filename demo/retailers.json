@@ -1,0 +1,70 @@
+{
+  "synthetic_notice": "All retailer balances, credit limits, and contact details are synthetic demo data for OrderSaathi.",
+  "retailers": [
+    {
+      "id": "RET-001",
+      "name": "Subrata Chatterjee",
+      "shop_name": "Ma Tara Enterprise",
+      "city": "Kolkata, WB",
+      "gstin": "19SYNTHETIC001Z5",
+      "phone": "+91-98301-11223",
+      "preferred_language": "bn",
+      "credit_limit": 100000.0,
+      "outstanding_amount": 22000.0,
+      "account_status": "ACTIVE",
+      "is_synthetic": true
+    },
+    {
+      "id": "RET-002",
+      "name": "Ramesh Gupta",
+      "shop_name": "Gupta Kirana & General Store",
+      "city": "Patna, BR",
+      "gstin": "10SYNTHETIC002Z1",
+      "phone": "+91-94310-44556",
+      "preferred_language": "hi",
+      "credit_limit": 80000.0,
+      "outstanding_amount": 15000.0,
+      "account_status": "ACTIVE",
+      "is_synthetic": true
+    },
+    {
+      "id": "RET-003",
+      "name": "Anirban Bhowmik",
+      "shop_name": "Bhowmik Provision Stores",
+      "city": "Siliguri, WB",
+      "gstin": "19SYNTHETIC003Z8",
+      "phone": "+91-97330-77889",
+      "preferred_language": "bn",
+      "credit_limit": 50000.0,
+      "outstanding_amount": 42000.0,
+      "account_status": "ACTIVE",
+      "is_synthetic": true
+    },
+    {
+      "id": "RET-004",
+      "name": "Kavita Nair",
+      "shop_name": "Metro Fresh Mart",
+      "city": "Bengaluru, KA",
+      "gstin": "29SYNTHETIC004Z2",
+      "phone": "+91-98450-33445",
+      "preferred_language": "en",
+      "credit_limit": 250000.0,
+      "outstanding_amount": 65000.0,
+      "account_status": "ACTIVE",
+      "is_synthetic": true
+    },
+    {
+      "id": "RET-005",
+      "name": "Mahesh Agarwal",
+      "shop_name": "Shree Ganesh Traders",
+      "city": "Jaipur, RJ",
+      "gstin": "08SYNTHETIC005Z9",
+      "phone": "+91-98290-55667",
+      "preferred_language": "hi",
+      "credit_limit": 60000.0,
+      "outstanding_amount": 61500.0,
+      "account_status": "BLOCKED",
+      "is_synthetic": true
+    }
+  ]
+}

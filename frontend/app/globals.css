@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f7f8fc;
+  --bg-surface: #ffffff;
+  --bg-muted: #f5f6fa;
+  --bg-subtle: #f8f9fd;
+
+  --border-hairline: #e9eaf0;
+  --border-strong: #d7dae5;
+
+  --ink-primary: #171923;
+  --ink-secondary: #52576a;
+  --ink-muted: #737789;
+
+  --accent-primary: #625bdb;
+  --accent-primary-hover: #524bc9;
+  --accent-secondary: #837af4;
+  --accent-tint: #f0efff;
+
+  --status-success: #16a36a;
+  --status-success-tint: #ecfdf5;
+  --status-warning: #e5a33d;
+  --status-warning-tint: #fef8ec;
+  --status-danger: #e45b66;
+  --status-danger-tint: #fef1f2;
+  --status-info: #3b82f6;
+  --status-info-tint: #eff6ff;
+
+  --sidebar-bg: #ffffff;
+  --sidebar-ink: #171923;
+  --sidebar-muted: #737789;
+
+  --shadow-card: 0 1px 2px rgba(23, 25, 35, 0.04), 0 1px 1px rgba(23, 25, 35, 0.02);
+  --shadow-elevated: 0 10px 24px -4px rgba(23, 25, 35, 0.08), 0 2px 6px -1px rgba(23, 25, 35, 0.04);
+}
+
+.dark {
+  --bg-canvas: #0f111a;
+  --bg-surface: #161925;
+  --bg-muted: #1e2232;
+  --bg-subtle: #1b1f2e;
+
+  --border-hairline: #272b3d;
+  --border-strong: #353b52;
+
+  --ink-primary: #f1f2f7;
+  --ink-secondary: #b6bac9;
+  --ink-muted: #8b90a3;
+
+  --accent-primary: #837af4;
+  --accent-primary-hover: #948cf7;
+  --accent-secondary: #a29bfa;
+  --accent-tint: #232145;
+
+  --status-success: #34d399;
+  --status-success-tint: #112d22;
+  --status-warning: #fbbf24;
+  --status-warning-tint: #2a2112;
+  --status-danger: #f87171;
+  --status-danger-tint: #2f161b;
+  --status-info: #60a5fa;
+  --status-info-tint: #142338;
+
+  --sidebar-bg: #131622;
+  --sidebar-ink: #f1f2f7;
+  --sidebar-muted: #8b90a3;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-elevated: 0 12px 28px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  body {
+    font-family:
+      var(--font-inter),
+      var(--font-jakarta),
+      var(--font-bengali),
+      var(--font-devanagari),
+      system-ui,
+      sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    line-height: 1.5;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family:
+      var(--font-jakarta),
+      var(--font-inter),
+      var(--font-bengali),
+      var(--font-devanagari),
+      system-ui,
+      sans-serif;
+    color: var(--ink-primary);
+  }
+}
+
+.font-display {
+  font-family:
+    var(--font-jakarta),
+    var(--font-inter),
+    var(--font-bengali),
+    var(--font-devanagari),
+    system-ui,
+    sans-serif;
+}
+
+.font-indic {
+  font-family:
+    var(--font-bengali),
+    var(--font-devanagari),
+    var(--font-inter),
+    system-ui,
+    sans-serif;
+  line-height: 1.65;
+}
+
+.font-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+@keyframes saathi-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-muted) 25%,
+    var(--border-hairline) 50%,
+    var(--bg-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: saathi-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

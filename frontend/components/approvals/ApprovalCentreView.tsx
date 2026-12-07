@@ -1,0 +1,519 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Minus,
+  PauseCircle,
+  Plus,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
+import { EmptyState } from "@/components/guidance/EmptyState";
+import { PageHintBanner } from "@/components/guidance/PageHintBanner";
+import { AppShell } from "@/components/shared/AppShell";
+import { ApprovalSuccessBurst } from "@/components/ui/motion";
+import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  ConfirmModal,
+  SkeletonCard,
+  Textarea,
+  useToast,
+} from "@/components/ui/primitives";
+import { api } from "@/lib/api";
+import { useUiI18n } from "@/lib/i18n";
+import {
+  formatPlainCurrencyText,
+  getLanguageChip,
+  getMatchStrengthLabel,
+  getStatusLabel,
+} from "@/lib/labels";
+import { cn, formatDateTime, formatINR, getMessageDisplayText, hasIndicScript } from "@/lib/utils";
+import type { OrderDetail } from "@/types";
+
+export function ApprovalCentreView() {
+  const reduced = useReducedMotion();
+  const { t } = useUiI18n();
+  const { pushToast } = useToast();
+
+  const [queueOrders, setQueueOrders] = useState<OrderDetail[]>([]);
+  const [qtyEdits, setQtyEdits] = useState<Record<string, Record<number, number>>>({});
+  const [loading, setLoading] = useState(true);
+  const [connectionError, setConnectionError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [justApprovedOrderId, setJustApprovedOrderId] = useState<string | null>(null);
+
+  const [confirmState, setConfirmState] = useState<{
+    open: boolean;
+    mode: "approve" | "reject" | "hold";
+    order: OrderDetail | null;
+    notes: string;
+  }>({ open: false, mode: "approve", order: null, notes: "" });
+
+  const loadQueue = useCallback(async () => {
+    try {
+      const [pending, held] = await Promise.all([
+        api.listOrders({ status: "PENDING_APPROVAL" }),
+        api.listOrders({ status: "HELD" }),
+      ]);
+      const summaries = [...pending, ...held];
+      const details = await Promise.all(summaries.map((s) => api.getOrder(s.order_id)));
+      setQueueOrders(details);
+
+      const initialEdits: Record<string, Record<number, number>> = {};
+      for (const ord of details) {
+        initialEdits[ord.order_id] = {};
+        for (const it of ord.items) {
+          initialEdits[ord.order_id][it.id] = it.approved_quantity || it.requested_quantity;
+        }
+      }
+      setQtyEdits(initialEdits);
+      setConnectionError(null);
+    } catch (err) {
+      setConnectionError(err instanceof Error ? err.message : "Failed to load approval queue");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [pending, held] = await Promise.all([
+          api.listOrders({ status: "PENDING_APPROVAL" }),
+          api.listOrders({ status: "HELD" }),
+        ]);
+        const summaries = [...pending, ...held];
+        const details = await Promise.all(summaries.map((s) => api.getOrder(s.order_id)));
+        if (cancelled) return;
+        setQueueOrders(details);
+
+        const initialEdits: Record<string, Record<number, number>> = {};
+        for (const ord of details) {
+          initialEdits[ord.order_id] = {};
+          for (const it of ord.items) {
+            initialEdits[ord.order_id][it.id] = it.approved_quantity || it.requested_quantity;
+          }
+        }
+        setQtyEdits(initialEdits);
+        setConnectionError(null);
+      } catch (err) {
+        if (!cancelled) {
+          setConnectionError(err instanceof Error ? err.message : "Failed to load approval queue");
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const setItemQty = (orderId: string, itemId: number, val: number) => {
+    setQtyEdits((prev) => ({
+      ...prev,
+      [orderId]: {
+        ...(prev[orderId] || {}),
+        [itemId]: Math.max(0, val),
+      },
+    }));
+  };
+
+  const executeConfirmedAction = async () => {
+    const { order, mode, notes } = confirmState;
+    if (!order) return;
+    setSubmitting(true);
+    setActionError(null);
+    try {
+      if (mode === "approve") {
+        const edits = order.items.map((it) => ({
+          order_item_id: it.id,
+          approved_quantity: qtyEdits[order.order_id]?.[it.id] ?? it.approved_quantity,
+        }));
+        await api.approveOrder(order.order_id, {
+          actor: "wholesaler_admin",
+          notes: notes.trim() || undefined,
+          items: edits,
+          confirmed: true,
+        });
+        setConfirmState({ open: false, mode: "approve", order: null, notes: "" });
+        setJustApprovedOrderId(order.order_id);
+        pushToast(`Order ${order.order_id} approved & stock reserved`);
+        setTimeout(() => {
+          setJustApprovedOrderId(null);
+          void loadQueue();
+        }, 1200);
+      } else {
+        await api.rejectOrder(order.order_id, {
+          actor: "wholesaler_admin",
+          reason:
+            notes.trim() ||
+            (mode === "hold" ? "Placed on manual hold by wholesaler." : "Rejected by wholesaler."),
+          hold_instead: mode === "hold",
+          confirmed: true,
+        });
+        setConfirmState({ open: false, mode: "approve", order: null, notes: "" });
+        pushToast(
+          mode === "hold" ? `Order ${order.order_id} placed on hold` : `Order ${order.order_id} rejected`,
+          "warning",
+        );
+        await loadQueue();
+      }
+    } catch (err) {
+      setActionError(err instanceof Error ? err.message : "Action failed");
+      setConfirmState({ open: false, mode: "approve", order: null, notes: "" });
+      await loadQueue();
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <AppShell
+      title="Approval Centre"
+      subtitle="Verify matched SKUs alongside original messages, adjust quantities, and commit dispatch"
+      connectionError={connectionError}
+      onWsEvent={() => void loadQueue()}
+    >
+      <PageHintBanner
+        pageKey="approvals"
+        hint="AI never confirms bills or reserves stock on its own. Review each order here and click Approve when ready."
+      />
+
+      {actionError && (
+        <div className="mb-5 rounded-[10px] border border-[#E45B66]/25 bg-[#FEF1F2] px-4 py-3 text-sm font-medium text-[#B9323E] dark:bg-[#2F161B] dark:text-[#FCA5A5]">
+          {actionError}
+        </div>
+      )}
+
+      {loading ? (
+        <div className="space-y-4">
+          <SkeletonCard />
+          <SkeletonCard />
+        </div>
+      ) : queueOrders.length === 0 ? (
+        <EmptyState
+          title={t("allCaughtUp")}
+          description="No orders are waiting for your approval or credit review. Send a sample order in the Retailer Simulator to test approving one."
+          actionLabel={t("trySampleBtn")}
+          actionHref="/simulator"
+        />
+      ) : (
+        <div className="space-y-5">
+          {/* Queue Summary Strip */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <Card>
+              <CardContent className="flex items-center justify-between p-4">
+                <div>
+                  <p className="text-[12px] font-medium text-[#737789] dark:text-[#8B90A3]">Total awaiting sign-off</p>
+                  <p className="font-display mt-0.5 text-2xl font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                    {queueOrders.length}
+                  </p>
+                </div>
+                <Badge variant="ai" dot>Queue active</Badge>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="flex items-center justify-between p-4">
+                <div>
+                  <p className="text-[12px] font-medium text-[#737789] dark:text-[#8B90A3]">Ready to approve</p>
+                  <p className="font-display mt-0.5 text-2xl font-semibold tabular-nums text-[#16A36A] dark:text-[#6EE7B7]">
+                    {queueOrders.filter((o) => o.status === "PENDING_APPROVAL").length}
+                  </p>
+                </div>
+                <Badge variant="success">Passed rules</Badge>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent className="flex items-center justify-between p-4">
+                <div>
+                  <p className="text-[12px] font-medium text-[#737789] dark:text-[#8B90A3]">On hold (needs review)</p>
+                  <p className="font-display mt-0.5 text-2xl font-semibold tabular-nums text-[#B9323E] dark:text-[#FCA5A5]">
+                    {queueOrders.filter((o) => o.status === "HELD").length}
+                  </p>
+                </div>
+                <Badge variant="danger">Rule alert</Badge>
+              </CardContent>
+            </Card>
+          </div>
+
+          <AnimatePresence>
+            {queueOrders.map((ord) => {
+              const report = ord.validation_report_json;
+              const statusInfo = getStatusLabel(ord.status);
+              const inbound = ord.messages.filter((m) => m.direction === "inbound");
+              const isJustApproved = justApprovedOrderId === ord.order_id;
+              const liveTotal = ord.items.reduce((sum, it) => {
+                const q = qtyEdits[ord.order_id]?.[it.id] ?? it.approved_quantity;
+                return sum + q * it.unit_price;
+              }, 0);
+
+              return (
+                <motion.div
+                  key={ord.order_id}
+                  layout={!reduced}
+                  exit={reduced ? undefined : { opacity: 0, height: 0, marginBottom: 0 }}
+                  transition={{ duration: 0.25, ease: "easeOut" }}
+                >
+                  {isJustApproved ? (
+                    <ApprovalSuccessBurst active />
+                  ) : (
+                    <Card className={cn(ord.status === "HELD" && "border-l-[3px] border-l-[#E45B66]")}>
+                      <CardHeader className="flex flex-wrap items-center justify-between gap-4">
+                        <div className="space-y-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-[17px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                              {ord.shop_name || ord.retailer_name}
+                            </span>
+                            <Badge variant={statusInfo.tone} dot>{statusInfo.label}</Badge>
+                          </div>
+                          <p className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                            <Link href={`/orders/${ord.order_id}`} className="font-code font-medium text-[#625BDB] hover:underline dark:text-[#A29BFA]">
+                              {ord.order_id}
+                            </Link>
+                            {" · "}Received {formatDateTime(ord.created_at)}
+                          </p>
+                        </div>
+
+                        <div className="text-left sm:text-right">
+                          <p className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Total after your edits</p>
+                          <p className="font-display text-2xl font-semibold tabular-nums text-[#625BDB] dark:text-[#A29BFA]">
+                            {formatINR(ord.items.length > 0 ? liveTotal : ord.total_amount)}
+                          </p>
+                        </div>
+                      </CardHeader>
+
+                      <CardContent className="space-y-5">
+                        <div className="grid gap-5 lg:grid-cols-12">
+                          {/* Left: Original Message + Credit Check */}
+                          <div className="space-y-3.5 lg:col-span-5">
+                            <div className="rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] p-4 dark:border-[#272B3D] dark:bg-[#0F111A]">
+                              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+                                Original shop message
+                              </p>
+                              {inbound.length > 0 ? (
+                                inbound.map((m) => {
+                                  const raw = getMessageDisplayText(m);
+                                  return (
+                                    <div key={m.id} className="space-y-2">
+                                      <Badge variant="neutral">{getLanguageChip(m.detected_language).full}</Badge>
+                                      <p className={cn("whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[14px] leading-relaxed", hasIndicScript(raw) && "font-indic")}>
+                                        {raw}
+                                      </p>
+                                    </div>
+                                  );
+                                })
+                              ) : (
+                                <p className="text-[13px] text-[#737789]">Parsed from uploaded purchase order.</p>
+                              )}
+                            </div>
+
+                            {report && (
+                              <div
+                                className={cn(
+                                  "rounded-lg border p-4 text-[13px]",
+                                  ord.status === "HELD" || !report.credit_check.passed
+                                    ? "border-[#E45B66]/25 bg-[#FEF1F2] text-[#B9323E] dark:bg-[#2F161B] dark:text-[#FCA5A5]"
+                                    : "border-[#16A36A]/20 bg-[#ECFDF5]/70 text-[#0F7A50] dark:bg-[#112D22]/60 dark:text-[#6EE7B7]",
+                                )}
+                              >
+                                <div className="flex items-start gap-2 font-semibold">
+                                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                                  <span>{formatPlainCurrencyText(ord.hold_reason || report.credit_check.reason)}</span>
+                                </div>
+                                <p className="mt-2 text-[12px] opacity-90">
+                                  Available credit: {formatINR(report.credit_check.available_credit)} · Limit:{" "}
+                                  {formatINR(report.credit_check.credit_limit)} · Unpaid dues:{" "}
+                                  {formatINR(report.credit_check.outstanding_amount)}
+                                </p>
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Right: Matched Line Items + Qty Editor */}
+                          <div className="space-y-3 lg:col-span-7">
+                            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#625BDB] dark:text-[#A29BFA]">
+                              <Sparkles className="h-3.5 w-3.5" />
+                              Order understood by AI (adjust quantities if needed)
+                            </p>
+
+                            <div className="space-y-2.5">
+                              {ord.items.map((it) => {
+                                const editedQty = qtyEdits[ord.order_id]?.[it.id] ?? it.approved_quantity;
+                                const matchStrength = getMatchStrengthLabel(it.match_confidence);
+                                const stockItem = report?.inventory_checks.find(
+                                  (inv) =>
+                                    (inv.product_id && inv.product_id === it.product_id) ||
+                                    inv.mentioned_name === it.mentioned_name,
+                                );
+                                return (
+                                  <div
+                                    key={it.id}
+                                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E9EAF0] bg-white p-3.5 dark:border-[#272B3D] dark:bg-[#0F111A]"
+                                  >
+                                    <div className="min-w-0 flex-1 space-y-1">
+                                      <p className="text-[14px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                                        {it.product_name || it.mentioned_name}
+                                      </p>
+                                      <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                                        <span className="font-code">{it.sku || "Needs match"}</span>
+                                        <span>· Rate {formatINR(it.unit_price)}</span>
+                                        {stockItem && (
+                                          <span
+                                            className={cn(
+                                              "font-medium tabular-nums",
+                                              stockItem.status === "AVAILABLE"
+                                                ? "text-[#16A36A] dark:text-[#6EE7B7]"
+                                                : "text-[#9C6610] dark:text-[#FCD34D]",
+                                            )}
+                                          >
+                                            · Stock: {stockItem.available_stock}
+                                          </span>
+                                        )}
+                                        <Badge variant={matchStrength.tone}>{matchStrength.label}</Badge>
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-3">
+                                      <div>
+                                        <label
+                                          htmlFor={`qty-${ord.order_id}-${it.id}`}
+                                          className="mb-1 block text-[11.5px] text-[#737789] dark:text-[#8B90A3]"
+                                        >
+                                          Approved qty
+                                        </label>
+                                        <div className="inline-flex items-center rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] p-0.5 dark:border-[#272B3D] dark:bg-[#161925]">
+                                          <button
+                                            type="button"
+                                            aria-label={`Decrease quantity for ${it.product_name || it.mentioned_name}`}
+                                            onClick={() => setItemQty(ord.order_id, it.id, Math.max(0, editedQty - 1))}
+                                            className="flex h-8 w-8 items-center justify-center rounded-md text-[#52576A] transition-colors hover:bg-white hover:text-[#171923] dark:hover:bg-[#1E2232]"
+                                          >
+                                            <Minus className="h-3.5 w-3.5" />
+                                          </button>
+                                          <input
+                                            id={`qty-${ord.order_id}-${it.id}`}
+                                            type="number"
+                                            min={0}
+                                            value={editedQty}
+                                            onChange={(e) => setItemQty(ord.order_id, it.id, Number(e.target.value))}
+                                            className="w-14 bg-transparent text-center text-sm font-semibold text-[#171923] tabular-nums focus:outline-none dark:text-[#F1F2F7]"
+                                          />
+                                          <button
+                                            type="button"
+                                            aria-label={`Increase quantity for ${it.product_name || it.mentioned_name}`}
+                                            onClick={() => setItemQty(ord.order_id, it.id, editedQty + 1)}
+                                            className="flex h-8 w-8 items-center justify-center rounded-md text-[#52576A] transition-colors hover:bg-white hover:text-[#171923] dark:hover:bg-[#1E2232]"
+                                          >
+                                            <Plus className="h-3.5 w-3.5" />
+                                          </button>
+                                        </div>
+                                      </div>
+                                      <div className="min-w-[88px] text-right">
+                                        <span className="block text-[11.5px] text-[#737789] dark:text-[#8B90A3]">Line total</span>
+                                        <span className="text-[14px] font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                                          {formatINR(editedQty * it.unit_price)}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Action Bar */}
+                        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#E9EAF0] pt-4 dark:border-[#272B3D]">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() =>
+                              setConfirmState({ open: true, mode: "hold", order: ord, notes: ord.hold_reason || "" })
+                            }
+                          >
+                            <PauseCircle className="h-4 w-4" />
+                            {t("holdOrder")}
+                          </Button>
+                          <Button
+                            variant="danger"
+                            size="sm"
+                            onClick={() => setConfirmState({ open: true, mode: "reject", order: ord, notes: "" })}
+                          >
+                            <XCircle className="h-4 w-4" />
+                            {t("rejectOrder")}
+                          </Button>
+                          <Button
+                            variant="emerald"
+                            size="md"
+                            onClick={() => setConfirmState({ open: true, mode: "approve", order: ord, notes: "" })}
+                          >
+                            <CheckCircle2 className="h-4 w-4" />
+                            {t("approveAndCommit")}
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </div>
+      )}
+
+      <ConfirmModal
+        open={confirmState.open}
+        title={
+          confirmState.mode === "approve"
+            ? `Approve order for ${confirmState.order?.shop_name || confirmState.order?.order_id}?`
+            : confirmState.mode === "hold"
+              ? `Put ${confirmState.order?.order_id} on hold?`
+              : `Reject ${confirmState.order?.order_id}?`
+        }
+        description={
+          confirmState.mode === "approve"
+            ? "OrderSaathi will recheck live stock and credit rules, reserve stock in your godown, update the retailer's balance, and send a safety-checked confirmation message."
+            : "Your decision will be saved and a safety-checked message will be sent to the retailer."
+        }
+        confirmLabel={
+          confirmState.mode === "approve"
+            ? "Yes, approve & reserve stock"
+            : confirmState.mode === "hold"
+              ? "Yes, place on hold"
+              : "Yes, reject order"
+        }
+        confirmVariant={confirmState.mode === "reject" ? "danger" : confirmState.mode === "approve" ? "emerald" : "primary"}
+        loading={submitting}
+        onCancel={() => setConfirmState({ open: false, mode: "approve", order: null, notes: "" })}
+        onConfirm={() => void executeConfirmedAction()}
+      >
+        <div className="space-y-1.5 text-sm">
+          <label className="font-medium text-[#171923] dark:text-[#F1F2F7]">
+            {confirmState.mode === "approve" ? "Dispatch note (optional)" : "Reason (shown in history)"}
+          </label>
+          <Textarea
+            rows={3}
+            value={confirmState.notes}
+            onChange={(e) => setConfirmState((s) => ({ ...s, notes: e.target.value }))}
+            placeholder={
+              confirmState.mode === "approve"
+                ? "e.g. Approved for morning van dispatch"
+                : "e.g. Credit limit exceeded — please clear old dues first"
+            }
+          />
+        </div>
+      </ConfirmModal>
+    </AppShell>
+  );
+}

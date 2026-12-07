@@ -1,0 +1,20 @@
+# Ignore frontend workspace, local caches, secrets, databases, uploads, and unrelated folders
+frontend/
+.vercel/
+.env
+.env.*
+backend/.env
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+uploads/
+backend/uploads/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/tests/
+.venv/
+venv/
+stelym/

@@ -1,0 +1,391 @@
+{
+  "synthetic_notice": "All product prices (INR), stock levels, and SKUs are synthetic demo data for OrderSaathi.",
+  "products": [
+    {
+      "id": "PROD-001",
+      "sku": "MAGGI-70G-PKT",
+      "name": "Maggi 2-Minute Masala Noodles 70g Packet",
+      "brand": "Nestle Maggi",
+      "variant": "Masala",
+      "pack_size": "70g",
+      "units_per_box": 1,
+      "unit": "packet",
+      "selling_price": 14.0,
+      "available_stock": 500,
+      "category": "Instant Noodles",
+      "min_bulk_qty": 50,
+      "bulk_discount_pct": 5.0,
+      "aliases": [
+        {"alias": "Maggi", "language": "en"},
+        {"alias": "Maggi packet", "language": "en"},
+        {"alias": "Maggi masala 70g", "language": "en"},
+        {"alias": "ম্যাগি", "language": "bn"},
+        {"alias": "मैगी पैकेट", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-002",
+      "sku": "MAGGI-70G-BOX12",
+      "name": "Maggi 2-Minute Masala Noodles 70g x 12 Box",
+      "brand": "Nestle Maggi",
+      "variant": "Masala 12-Pack",
+      "pack_size": "70g x 12",
+      "units_per_box": 12,
+      "unit": "box",
+      "selling_price": 160.0,
+      "available_stock": 120,
+      "category": "Instant Noodles",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Maggi 12 wala box", "language": "hi"},
+        {"alias": "Maggi 12 pack box", "language": "en"},
+        {"alias": "Maggi chota box", "language": "hi"},
+        {"alias": "12 wala Maggi", "language": "hi"},
+        {"alias": "Maggi box 12", "language": "en"}
+      ]
+    },
+    {
+      "id": "PROD-003",
+      "sku": "MAGGI-70G-BOX48",
+      "name": "Maggi 2-Minute Masala Noodles 70g x 48 Carton",
+      "brand": "Nestle Maggi",
+      "variant": "Masala 48-Pack",
+      "pack_size": "70g x 48",
+      "units_per_box": 48,
+      "unit": "carton",
+      "selling_price": 620.0,
+      "available_stock": 45,
+      "category": "Instant Noodles",
+      "min_bulk_qty": 5,
+      "bulk_discount_pct": 4.0,
+      "aliases": [
+        {"alias": "Maggi 48 wala carton", "language": "hi"},
+        {"alias": "Maggi bada box", "language": "hi"},
+        {"alias": "Maggi master carton", "language": "en"},
+        {"alias": "Maggi 48 pack", "language": "en"}
+      ]
+    },
+    {
+      "id": "PROD-004",
+      "sku": "TOPRAMEN-70G-BOX12",
+      "name": "Top Ramen Curry Noodles 70g x 12 Box",
+      "brand": "Top Ramen",
+      "variant": "Curry 12-Pack",
+      "pack_size": "70g x 12",
+      "units_per_box": 12,
+      "unit": "box",
+      "selling_price": 145.0,
+      "available_stock": 80,
+      "category": "Instant Noodles",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Top Ramen 12 box", "language": "en"},
+        {"alias": "Top Ramen 70g x 12", "language": "en"},
+        {"alias": "Top Ramen curry", "language": "en"}
+      ]
+    },
+    {
+      "id": "PROD-005",
+      "sku": "FORTUNE-SUN-1L",
+      "name": "Fortune Sunlite Refined Sunflower Oil 1L Pouch",
+      "brand": "Fortune",
+      "variant": "Sunflower Oil",
+      "pack_size": "1L",
+      "units_per_box": 1,
+      "unit": "litre",
+      "selling_price": 145.0,
+      "available_stock": 240,
+      "category": "Edible Oil",
+      "min_bulk_qty": 20,
+      "bulk_discount_pct": 2.5,
+      "aliases": [
+        {"alias": "Fortune sunflower oil 1L", "language": "en"},
+        {"alias": "tel", "language": "bn"},
+        {"alias": "litre tel", "language": "bn"},
+        {"alias": "sada tel", "language": "bn"},
+        {"alias": "সাদা তেল", "language": "bn"},
+        {"alias": "তেল", "language": "bn"}
+      ]
+    },
+    {
+      "id": "PROD-006",
+      "sku": "FORTUNE-SUN-CTN12",
+      "name": "Fortune Sunlite Refined Sunflower Oil 1L x 12 Carton",
+      "brand": "Fortune",
+      "variant": "Sunflower Oil Carton",
+      "pack_size": "1L x 12",
+      "units_per_box": 12,
+      "unit": "carton",
+      "selling_price": 1680.0,
+      "available_stock": 60,
+      "category": "Edible Oil",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Fortune sunflower oil carton", "language": "en"},
+        {"alias": "Fortune tel carton", "language": "hi"},
+        {"alias": "sada tel carton", "language": "bn"}
+      ]
+    },
+    {
+      "id": "PROD-007",
+      "sku": "FORTUNE-MUST-CTN12",
+      "name": "Fortune Kachi Ghani Mustard Oil 1L x 12 Carton",
+      "brand": "Fortune",
+      "variant": "Mustard Oil Carton",
+      "pack_size": "1L x 12",
+      "units_per_box": 12,
+      "unit": "carton",
+      "selling_price": 1920.0,
+      "available_stock": 50,
+      "category": "Edible Oil",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Fortune mustard oil carton", "language": "en"},
+        {"alias": "sorisher tel carton", "language": "bn"},
+        {"alias": "sarson ka tel carton", "language": "hi"},
+        {"alias": "सरसों तेल कार्टन", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-008",
+      "sku": "SAFFOLA-GOLD-CTN12",
+      "name": "Saffola Gold Blended Edible Oil 1L x 12 Carton",
+      "brand": "Saffola",
+      "variant": "Blended Oil Carton",
+      "pack_size": "1L x 12",
+      "units_per_box": 12,
+      "unit": "carton",
+      "selling_price": 2160.0,
+      "available_stock": 35,
+      "category": "Edible Oil",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 2.5,
+      "aliases": [
+        {"alias": "Saffola oil carton", "language": "en"},
+        {"alias": "Saffola tel carton", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-009",
+      "sku": "TATASALT-1KG-PKT",
+      "name": "Tata Salt Vacuum Evaporated Iodised 1kg Packet",
+      "brand": "Tata",
+      "variant": "Iodised Salt",
+      "pack_size": "1kg",
+      "units_per_box": 1,
+      "unit": "packet",
+      "selling_price": 26.0,
+      "available_stock": 400,
+      "category": "Staples",
+      "min_bulk_qty": 50,
+      "bulk_discount_pct": 4.0,
+      "aliases": [
+        {"alias": "Tata Salt", "language": "en"},
+        {"alias": "Tata nun", "language": "bn"},
+        {"alias": "নুন", "language": "bn"},
+        {"alias": "টাটা নুন", "language": "bn"},
+        {"alias": "टाटा नमक", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-010",
+      "sku": "TATASALT-1KG-BAG25",
+      "name": "Tata Salt Iodised 1kg x 25 Sack",
+      "brand": "Tata",
+      "variant": "Iodised Salt Sack",
+      "pack_size": "1kg x 25",
+      "units_per_box": 25,
+      "unit": "sack",
+      "selling_price": 620.0,
+      "available_stock": 40,
+      "category": "Staples",
+      "min_bulk_qty": 5,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Tata Salt bora", "language": "hi"},
+        {"alias": "namak ka bora", "language": "hi"},
+        {"alias": "salt sack 25kg", "language": "en"}
+      ]
+    },
+    {
+      "id": "PROD-011",
+      "sku": "AASHIRVAAD-ATTA-5KG",
+      "name": "Aashirvaad Shudh Chakki Atta 5kg Bag",
+      "brand": "Aashirvaad",
+      "variant": "Whole Wheat Atta",
+      "pack_size": "5kg",
+      "units_per_box": 1,
+      "unit": "bag",
+      "selling_price": 240.0,
+      "available_stock": 150,
+      "category": "Staples",
+      "min_bulk_qty": 20,
+      "bulk_discount_pct": 4.0,
+      "aliases": [
+        {"alias": "Aashirvaad Atta 5kg", "language": "en"},
+        {"alias": "Atta 5kg", "language": "en"},
+        {"alias": "আটা ৫ কেজি", "language": "bn"},
+        {"alias": "आशीर्वाद आटा 5 किलो", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-012",
+      "sku": "AASHIRVAAD-ATTA-10KG",
+      "name": "Aashirvaad Shudh Chakki Atta 10kg Bag",
+      "brand": "Aashirvaad",
+      "variant": "Whole Wheat Atta",
+      "pack_size": "10kg",
+      "units_per_box": 1,
+      "unit": "bag",
+      "selling_price": 465.0,
+      "available_stock": 90,
+      "category": "Staples",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 4.0,
+      "aliases": [
+        {"alias": "Aashirvaad Atta 10kg", "language": "en"},
+        {"alias": "Atta 10kg", "language": "en"},
+        {"alias": "আশীর্বাদ আটা ১০ কেজি", "language": "bn"}
+      ]
+    },
+    {
+      "id": "PROD-013",
+      "sku": "PARLEG-80G-BOX24",
+      "name": "Parle-G Original Gluco Biscuits 80g x 24 Box",
+      "brand": "Parle",
+      "variant": "Original Gluco",
+      "pack_size": "80g x 24",
+      "units_per_box": 24,
+      "unit": "box",
+      "selling_price": 215.0,
+      "available_stock": 180,
+      "category": "Biscuits",
+      "min_bulk_qty": 15,
+      "bulk_discount_pct": 3.5,
+      "aliases": [
+        {"alias": "Parle-G", "language": "en"},
+        {"alias": "Parle G box", "language": "en"},
+        {"alias": "Parle biscuit", "language": "en"},
+        {"alias": "পার্ল-জি", "language": "bn"},
+        {"alias": "पार्ले जी", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-014",
+      "sku": "BRITANNIA-MARIE-250G",
+      "name": "Britannia Marie Gold Biscuits 250g x 12 Box",
+      "brand": "Britannia",
+      "variant": "Marie Gold",
+      "pack_size": "250g x 12",
+      "units_per_box": 12,
+      "unit": "box",
+      "selling_price": 420.0,
+      "available_stock": 110,
+      "category": "Biscuits",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Britannia Marie", "language": "en"},
+        {"alias": "Marie Gold", "language": "en"},
+        {"alias": "ব্রিটানিয়া মেরি", "language": "bn"},
+        {"alias": "मैरी बिस्कुट", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-015",
+      "sku": "BRITANNIA-GOODDAY-BOX24",
+      "name": "Britannia Good Day Cashew Cookies 75g x 24 Box",
+      "brand": "Britannia",
+      "variant": "Cashew Cookies",
+      "pack_size": "75g x 24",
+      "units_per_box": 24,
+      "unit": "box",
+      "selling_price": 440.0,
+      "available_stock": 75,
+      "category": "Biscuits",
+      "min_bulk_qty": 10,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Good Day", "language": "en"},
+        {"alias": "Britannia Good Day", "language": "en"},
+        {"alias": "गुड डे बिस्कुट", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-016",
+      "sku": "HALDIRAM-BHUJIA-200G",
+      "name": "Haldiram's Aloo Bhujia 200g x 20 Carton",
+      "brand": "Haldiram",
+      "variant": "Aloo Bhujia",
+      "pack_size": "200g x 20",
+      "units_per_box": 20,
+      "unit": "carton",
+      "selling_price": 980.0,
+      "available_stock": 30,
+      "category": "Snacks",
+      "min_bulk_qty": 5,
+      "bulk_discount_pct": 4.0,
+      "aliases": [
+        {"alias": "Haldiram Bhujia", "language": "en"},
+        {"alias": "Aloo Bhujia", "language": "en"},
+        {"alias": "হলদিরাম ভুজিয়া", "language": "bn"},
+        {"alias": "हल्दीराम भुजिया", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-017",
+      "sku": "HALDIRAM-MOONGDAL-200G",
+      "name": "Haldiram's Moong Dal 200g x 20 Carton",
+      "brand": "Haldiram",
+      "variant": "Moong Dal",
+      "pack_size": "200g x 20",
+      "units_per_box": 20,
+      "unit": "carton",
+      "selling_price": 960.0,
+      "available_stock": 8,
+      "category": "Snacks",
+      "min_bulk_qty": 5,
+      "bulk_discount_pct": 4.0,
+      "aliases": [
+        {"alias": "Haldiram Moong Dal", "language": "en"},
+        {"alias": "Moong Dal namkeen", "language": "hi"}
+      ]
+    },
+    {
+      "id": "PROD-018",
+      "sku": "TATATEA-GOLD-250G",
+      "name": "Tata Tea Gold 250g x 10 Box",
+      "brand": "Tata",
+      "variant": "Tea Gold",
+      "pack_size": "250g x 10",
+      "units_per_box": 10,
+      "unit": "box",
+      "selling_price": 1350.0,
+      "available_stock": 4,
+      "category": "Beverages",
+      "min_bulk_qty": 5,
+      "bulk_discount_pct": 3.0,
+      "aliases": [
+        {"alias": "Tata Tea Gold", "language": "en"},
+        {"alias": "চা পাতা", "language": "bn"},
+        {"alias": "टाटा चाय", "language": "hi"}
+      ]
+    }
+  ],
+  "retailer_special_pricing": [
+    {
+      "retailer_id": "RET-004",
+      "product_id": "PROD-002",
+      "special_price": 152.0
+    },
+    {
+      "retailer_id": "RET-004",
+      "product_id": "PROD-011",
+      "special_price": 230.0
+    }
+  ]
+}

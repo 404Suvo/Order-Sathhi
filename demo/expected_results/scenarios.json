@@ -1,0 +1,35 @@
+{
+  "scenario_1_normal_bengali": {
+    "detected_language": "bn",
+    "expected_skus": [
+      "MAGGI-70G-PKT",
+      "FORTUNE-SUN-1L"
+    ],
+    "expected_status": "PENDING_APPROVAL",
+    "expected_reply_language": "bn"
+  },
+  "scenario_2_messy_hindi": {
+    "detected_language": "hi",
+    "expected_skus": [
+      "MAGGI-70G-BOX12"
+    ],
+    "expected_status": "PENDING_APPROVAL"
+  },
+  "scenario_3_handwritten_bengali": {
+    "input_file": "demo/handwritten/scenario3_bengali_handwritten.png",
+    "expected_status": "NEEDS_CLARIFICATION",
+    "requires_ocr_provider": true
+  },
+  "scenario_4_ambiguous_hindi_voice": {
+    "input_file": "demo/voice/scenario4_hindi_voice.wav",
+    "transcript": "Bhai, woh wala tel ke 5 carton bhej dena.",
+    "expected_status": "NEEDS_CLARIFICATION",
+    "must_not_guess_oil_brand": true
+  },
+  "scenario_5_credit_limit_violation_pdf": {
+    "input_file": "demo/orders/scenario5_credit_violation_po.pdf",
+    "retailer_id": "RET-003",
+    "expected_status": "HELD",
+    "approval_must_be_blocked": true
+  }
+}
