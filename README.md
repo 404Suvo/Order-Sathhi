@@ -8,8 +8,8 @@
 
 ## Live Deployment (Vercel)
 
-- **Frontend App**: https://ordersaathi-theta.vercel.app
-- **Backend API**: https://ordersaathi-api.vercel.app
+- **Live Web App (Frontend)**: [https://ordersaathi-theta.vercel.app](https://ordersaathi-theta.vercel.app)
+- **Backend API**: [https://ordersaathi-api.vercel.app](https://ordersaathi-api.vercel.app) · [API Docs (`/docs`)](https://ordersaathi-api.vercel.app/docs)
 
 ---
 
