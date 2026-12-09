@@ -105,7 +105,7 @@ export function OrderSathhiLogo({
         {showTagline && (
           <span
             className={cn(
-              "mt-1 block truncate font-code text-[10px] font-medium tracking-[0.14em]",
+              "mt-1 block truncate font-code text-[9.5px] font-medium tracking-[0.07em]",
               inverted
                 ? "text-[#B8B3A8]"
                 : "text-[#6E6A62] dark:text-[#8A857B]",

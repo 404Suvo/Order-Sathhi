@@ -4,12 +4,14 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import {
+  AlertTriangle,
   ArrowRight,
   Check,
   FileText,
   Image as ImageIcon,
   Mic,
   Play,
+  RefreshCw,
   Send,
   ShieldCheck,
   Smartphone,
@@ -62,10 +64,12 @@ export function RetailerSimulatorView() {
   const [file, setFile] = useState<File | null>(null);
   const [uploadType, setUploadType] = useState<"image" | "audio" | "pdf">("image");
   const [sending, setSending] = useState(false);
+  const [retryingId, setRetryingId] = useState<string | null>(null);
   const [activePipelineStep, setActivePipelineStep] = useState<number>(0);
   const [latestResponse, setLatestResponse] = useState<MessageProcessResponse | null>(null);
   const [clarifyOrderId, setClarifyOrderId] = useState<string | null>(null);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
+  const [noticeTone, setNoticeTone] = useState<"info" | "success" | "error">("info");
   const [connectionError, setConnectionError] = useState<string | null>(null);
 
   const loadRetailerData = useCallback(async (rid: string) => {
@@ -177,9 +181,40 @@ export function RetailerSimulatorView() {
     }
     setClarifyOrderId(null);
     setStatusNotice(null);
+    setNoticeTone("info");
     setLatestResponse(null);
     setActivePipelineStep(0);
   };
+
+  const applyProcessOutcome = useCallback(
+    (res: MessageProcessResponse, { attachment }: { attachment?: boolean } = {}) => {
+      setLatestResponse(res);
+      setActivePipelineStep(5);
+      if (res.order?.status === "NEEDS_CLARIFICATION") {
+        setClarifyOrderId(res.order.order_id);
+      } else {
+        setClarifyOrderId(null);
+      }
+      if (res.provider_status?.unavailable_reason || res.provider_status?.extraction_failed) {
+        const reason = String(
+          res.provider_status?.unavailable_reason ||
+            "AI reading paused temporarily — original message saved for retry.",
+        );
+        setNoticeTone("error");
+        setStatusNotice(attachment ? `Saved attachment — ${reason}` : reason);
+        pushToast(
+          attachment ? "Attachment saved — see notice" : "Message saved — AI paused or offline",
+          "warning",
+        );
+      } else if (res.order) {
+        const label = getStatusLabel(res.order.status).label;
+        setNoticeTone("success");
+        setStatusNotice(`Order ${res.order.order_id}: ${label}`);
+        pushToast(attachment ? `Attachment processed (${label})` : `Order ready: ${label}`);
+      }
+    },
+    [pushToast],
+  );
 
   const submitText = async (
     msgText: string,
@@ -191,6 +226,7 @@ export function RetailerSimulatorView() {
     setSending(true);
     setActivePipelineStep(1);
     setStatusNotice(null);
+    setNoticeTone("info");
     try {
       const targetClarifyId =
         forceClarifyOrderId ??
@@ -211,24 +247,11 @@ export function RetailerSimulatorView() {
             language_hint: lang,
           });
 
-      setLatestResponse(res);
-      setActivePipelineStep(5);
-      if (res.order?.status === "NEEDS_CLARIFICATION") {
-        setClarifyOrderId(res.order.order_id);
-      } else {
-        setClarifyOrderId(null);
-      }
-      if (res.provider_status?.unavailable_reason) {
-        setStatusNotice(String(res.provider_status.unavailable_reason));
-        pushToast("Message saved — AI paused or offline", "warning");
-      } else if (res.order) {
-        const label = getStatusLabel(res.order.status).label;
-        setStatusNotice(`Order ${res.order.order_id}: ${label}`);
-        pushToast(`Order ready: ${label}`);
-      }
+      applyProcessOutcome(res);
       setText("");
       await loadRetailerData(rid);
     } catch (err) {
+      setNoticeTone("error");
       setStatusNotice(err instanceof Error ? err.message : "Failed to submit order");
       setActivePipelineStep(0);
     } finally {
@@ -246,6 +269,7 @@ export function RetailerSimulatorView() {
     setSending(true);
     setActivePipelineStep(1);
     setStatusNotice(null);
+    setNoticeTone("info");
     try {
       const fd = new FormData();
       fd.append("retailer_id", rid);
@@ -253,28 +277,37 @@ export function RetailerSimulatorView() {
       fd.append("language_hint", lang);
       fd.append("file", targetFile);
       const res = await api.sendFileMessage(fd);
-      setLatestResponse(res);
-      setActivePipelineStep(5);
-      if (res.order?.status === "NEEDS_CLARIFICATION") {
-        setClarifyOrderId(res.order.order_id);
-      } else {
-        setClarifyOrderId(null);
-      }
-      if (res.provider_status?.unavailable_reason) {
-        setStatusNotice(`Saved attachment — ${String(res.provider_status.unavailable_reason)}`);
-        pushToast("Attachment saved — see notice", "warning");
-      } else if (res.order) {
-        const label = getStatusLabel(res.order.status).label;
-        setStatusNotice(`Order ${res.order.order_id}: ${label}`);
-        pushToast(`Attachment processed (${label})`);
-      }
+      applyProcessOutcome(res, { attachment: true });
       setFile(null);
       await loadRetailerData(rid);
     } catch (err) {
+      setNoticeTone("error");
       setStatusNotice(err instanceof Error ? err.message : "Upload failed");
       setActivePipelineStep(0);
     } finally {
       setSending(false);
+    }
+  };
+
+  const handleRetryMessage = async (msgId: string) => {
+    if (!selectedRetailerId) return;
+    setRetryingId(msgId);
+    setSending(true);
+    setActivePipelineStep(2);
+    setStatusNotice(null);
+    setNoticeTone("info");
+    try {
+      const res = await api.retryMessage(msgId, language);
+      applyProcessOutcome(res);
+      await loadRetailerData(selectedRetailerId);
+    } catch (err) {
+      setNoticeTone("error");
+      setStatusNotice(err instanceof Error ? err.message : "Retry failed");
+      setActivePipelineStep(0);
+      pushToast("Retry failed", "danger");
+    } finally {
+      setSending(false);
+      setRetryingId(null);
     }
   };
 
@@ -305,46 +338,105 @@ export function RetailerSimulatorView() {
     }
   };
 
+  const hasExtractionError = Boolean(
+    !sending && latestResponse?.provider_status?.extraction_failed,
+  );
+
   const pipelineSteps = [
     {
       num: 1,
       title: "Message received",
-      detail: sending ? "Reading text or attachment..." : "Received retailer input",
+      detail: sending
+        ? "Reading text or attachment..."
+        : hasExtractionError
+          ? "Saved safely — ready to retry"
+          : "Received retailer input",
       kind: "rule",
+      state:
+        sending && activePipelineStep === 1
+          ? ("active" as const)
+          : activePipelineStep >= 1 && !sending
+            ? ("done" as const)
+            : activePipelineStep > 1
+              ? ("done" as const)
+              : ("idle" as const),
     },
     {
       num: 2,
       title: "AI understood lines",
-      detail: latestResponse?.provider_status?.extraction_mode
-        ? getProviderLabel(String(latestResponse.provider_status.extraction_mode)).label
-        : "Reads items, quantities, and language",
+      detail: hasExtractionError
+        ? String(
+            latestResponse?.provider_status?.unavailable_reason ||
+              "AI reading failed — message preserved",
+          )
+        : latestResponse?.provider_status?.extraction_mode
+          ? getProviderLabel(String(latestResponse.provider_status.extraction_mode)).label
+          : "Reads items, quantities, and language",
       kind: "ai",
+      state: hasExtractionError
+        ? ("error" as const)
+        : sending && activePipelineStep === 2
+          ? ("active" as const)
+          : activePipelineStep >= 2 && (!sending || 2 < activePipelineStep)
+            ? ("done" as const)
+            : ("idle" as const),
     },
     {
       num: 3,
       title: "Matched to catalogue",
-      detail: latestResponse?.order
-        ? `${latestResponse.order.items.length} line(s) matched`
-        : "Maps informal phrasing to SKU codes",
+      detail: hasExtractionError
+        ? "Paused until AI reads order items"
+        : latestResponse?.order
+          ? `${latestResponse.order.items.length} line(s) matched`
+          : "Maps informal phrasing to SKU codes",
       kind: "ai",
+      state: hasExtractionError
+        ? ("skipped" as const)
+        : sending && activePipelineStep === 3
+          ? ("active" as const)
+          : activePipelineStep >= 3 && (!sending || 3 < activePipelineStep)
+            ? ("done" as const)
+            : ("idle" as const),
     },
     {
       num: 4,
       title: "Rule checks (Stock & Credit)",
-      detail: latestResponse?.order?.validation_report_json?.credit_check
-        ? formatPlainCurrencyText(latestResponse.order.validation_report_json.credit_check.reason)
-        : "Checks fixed stock & available shop credit",
+      detail: hasExtractionError
+        ? "Waiting for catalogue matches"
+        : latestResponse?.order?.validation_report_json?.credit_check
+          ? formatPlainCurrencyText(latestResponse.order.validation_report_json.credit_check.reason)
+          : "Checks fixed stock & available shop credit",
       kind: "rule",
+      state: hasExtractionError
+        ? ("skipped" as const)
+        : sending && activePipelineStep === 4
+          ? ("active" as const)
+          : activePipelineStep >= 4 && (!sending || 4 < activePipelineStep)
+            ? ("done" as const)
+            : ("idle" as const),
     },
     {
       num: 5,
-      title: latestResponse?.order ? getStatusLabel(latestResponse.order.status).label : "Ready for approval",
-      detail: "Safety-checked reply sent back to retailer",
+      title: hasExtractionError
+        ? "Order not created"
+        : latestResponse?.order
+          ? getStatusLabel(latestResponse.order.status).label
+          : "Ready for approval",
+      detail: hasExtractionError
+        ? "Retry the preserved message once AI recovers"
+        : "Safety-checked reply sent back to retailer",
       kind: "green",
+      state: hasExtractionError
+        ? ("skipped" as const)
+        : sending && activePipelineStep === 5
+          ? ("active" as const)
+          : activePipelineStep >= 5 && !sending
+            ? ("done" as const)
+            : ("idle" as const),
     },
   ];
 
-  const latestOrder = latestResponse?.order || orders[0] || null;
+  const latestOrder = hasExtractionError ? null : latestResponse?.order || orders[0] || null;
 
   return (
     <AppShell
@@ -443,8 +535,33 @@ export function RetailerSimulatorView() {
           </div>
 
           {statusNotice && (
-            <div className="border-b border-[#FF4D00]/30 bg-[#FFF0E8] px-4 py-2 text-[12.5px] font-medium text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]">
-              {statusNotice}
+            <div
+              className={cn(
+                "flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5 text-[12.5px] font-medium",
+                noticeTone === "error"
+                  ? "border-[#C92A2A]/30 bg-[#FDECEC] text-[#A82020] dark:border-[#F87171]/30 dark:bg-[#2A1010] dark:text-[#FCA5A5]"
+                  : noticeTone === "success"
+                    ? "border-[#127A48]/25 bg-[#E7F6EE] text-[#0E643B] dark:border-[#34D399]/30 dark:bg-[#0F291E] dark:text-[#6EE7B7]"
+                    : "border-[#FF4D00]/30 bg-[#FFF0E8] text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]",
+              )}
+            >
+              <span className="flex min-w-0 items-center gap-2">
+                {noticeTone === "error" && <AlertTriangle className="h-4 w-4 shrink-0" />}
+                <span className="break-words">{statusNotice}</span>
+              </span>
+              {hasExtractionError && latestResponse?.message?.id && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={sending}
+                  onClick={() => void handleRetryMessage(latestResponse.message.id)}
+                  className="shrink-0 bg-white dark:bg-[#141413]"
+                >
+                  <RefreshCw className={cn("h-3 w-3", retryingId === latestResponse.message.id && "animate-spin")} />
+                  {retryingId === latestResponse.message.id ? "Retrying..." : "Retry"}
+                </Button>
+              )}
             </div>
           )}
 
@@ -458,6 +575,10 @@ export function RetailerSimulatorView() {
               messages.map((m) => {
                 const isRetailer = m.direction === "inbound";
                 const body = getMessageDisplayText(m);
+                const canRetry =
+                  isRetailer &&
+                  !m.order_id &&
+                  (m.processing_status === "RETRYABLE_FAILURE" || m.processing_status === "FAILED");
                 return (
                   <div key={m.id} className={cn("flex", isRetailer ? "justify-end" : "justify-start")}>
                     <div
@@ -480,6 +601,11 @@ export function RetailerSimulatorView() {
                         >
                           {getLanguageChip(m.detected_language).short}
                         </span>
+                        {canRetry && (
+                          <span className="rounded-[3px] bg-[#FEF3DC] px-2 py-0.5 font-code text-[10.5px] font-medium text-[#8F4D00]">
+                            {getStatusLabel(m.processing_status).label}
+                          </span>
+                        )}
                       </div>
 
                       {m.input_type === "image" && m.media_filename && (
@@ -498,6 +624,22 @@ export function RetailerSimulatorView() {
                       <p className={cn("whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-[14px] leading-relaxed", hasIndicScript(body) && "font-indic")}>
                         {body}
                       </p>
+                      {canRetry && (
+                        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[#FF4D00]/40 bg-white/10 px-2.5 py-1.5 text-[11.5px] text-[#FCD34D]">
+                          <span className="line-clamp-2 flex-1">
+                            {m.error_message || "Saved safely — ready to retry."}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={sending}
+                            onClick={() => void handleRetryMessage(m.id)}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-[3px] bg-[#FF4D00] px-2 py-1 font-semibold text-[#111111] transition-colors hover:bg-[#FF6422] disabled:opacity-50"
+                          >
+                            <RefreshCw className={cn("h-3 w-3", retryingId === m.id && "animate-spin")} />
+                            {retryingId === m.id ? "Retrying" : "Retry"}
+                          </button>
+                        </div>
+                      )}
                       <p className="mt-1 text-[11.5px] opacity-75">{formatDateTime(m.timestamp)}</p>
                     </div>
                   </div>
@@ -587,7 +729,7 @@ export function RetailerSimulatorView() {
                 placeholder="Type an order in Bengali, Hindi, or English..."
               />
               <Button type="submit" disabled={sending || !text.trim()}>
-                <Send className="h-3.5 w-3.5" /> Send
+                <Send className="h-3.5 w-3.5" /> {sending ? "Sending..." : "Send"}
               </Button>
             </form>
 
@@ -651,8 +793,10 @@ export function RetailerSimulatorView() {
             </CardHeader>
             <CardContent className="space-y-2.5">
               {pipelineSteps.map((step) => {
-                const isDone = activePipelineStep >= step.num && (!sending || step.num < activePipelineStep);
-                const isActive = sending && activePipelineStep === step.num;
+                const isDone = step.state === "done";
+                const isActive = step.state === "active";
+                const isError = step.state === "error";
+                const isSkipped = step.state === "skipped";
                 return (
                   <motion.div
                     key={step.num}
@@ -666,9 +810,13 @@ export function RetailerSimulatorView() {
                       "flex items-start gap-3 rounded-[5px] border p-3 transition-colors",
                       isDone
                         ? "border-[#127A48]/30 bg-[#E7F6EE]/75 dark:bg-[#0F291E]/60"
-                        : isActive
-                          ? "border-[#FF4D00] bg-[#FFF0E8] dark:bg-[#2A180F]"
-                          : "border-[#DDD6C9] bg-[#FAF8F4] dark:border-[#2A2A26] dark:bg-[#0B0B0A]",
+                        : isError
+                          ? "border-[#C92A2A]/35 bg-[#FDECEC]/85 dark:border-[#F87171]/35 dark:bg-[#2A1010]/70"
+                          : isActive
+                            ? "border-[#FF4D00] bg-[#FFF0E8] dark:bg-[#2A180F]"
+                            : isSkipped
+                              ? "border-dashed border-[#DDD6C9] bg-[#FAF8F4]/70 opacity-75 dark:border-[#2A2A26] dark:bg-[#0B0B0A]/60"
+                              : "border-[#DDD6C9] bg-[#FAF8F4] dark:border-[#2A2A26] dark:bg-[#0B0B0A]",
                     )}
                   >
                     <div
@@ -676,12 +824,20 @@ export function RetailerSimulatorView() {
                         "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] font-code text-[12px] font-bold",
                         isDone
                           ? "bg-[#127A48] text-white"
-                          : isActive
-                            ? "bg-[#FF4D00] text-[#111111]"
-                            : "border border-[#DDD6C9] bg-white text-[#6E6A62] dark:border-[#2A2A26] dark:bg-[#141413]",
+                          : isError
+                            ? "bg-[#C92A2A] text-white"
+                            : isActive
+                              ? "bg-[#FF4D00] text-[#111111]"
+                              : "border border-[#DDD6C9] bg-white text-[#6E6A62] dark:border-[#2A2A26] dark:bg-[#141413]",
                       )}
                     >
-                      {isDone ? <Check className="h-3.5 w-3.5" /> : step.num}
+                      {isDone ? (
+                        <Check className="h-3.5 w-3.5" />
+                      ) : isError ? (
+                        <AlertTriangle className="h-3.5 w-3.5" />
+                      ) : (
+                        step.num
+                      )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
@@ -691,7 +847,16 @@ export function RetailerSimulatorView() {
                         {step.kind === "ai" && <Sparkles className="h-3.5 w-3.5 text-[#FF4D00]" />}
                         {step.kind === "rule" && <ShieldCheck className="h-3.5 w-3.5 text-[#6E6A62]" />}
                       </div>
-                      <p className="mt-0.5 text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">{step.detail}</p>
+                      <p
+                        className={cn(
+                          "mt-0.5 break-words text-[12.5px]",
+                          isError
+                            ? "text-[#A82020] dark:text-[#FCA5A5]"
+                            : "text-[#6E6A62] dark:text-[#8A857B]",
+                        )}
+                      >
+                        {step.detail}
+                      </p>
                     </div>
                   </motion.div>
                 );

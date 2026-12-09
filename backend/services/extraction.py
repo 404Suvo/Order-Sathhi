@@ -106,7 +106,7 @@ class OrderExtractionService:
                     f"{prompt}\n\nPrevious output failed validation ({last_err_info['message'] if last_err_info else ''}). "
                     "Return ONLY valid JSON conforming strictly to the schema."
                 )
-                interaction = gateway.create_interaction(
+                interaction, used_model = gateway.create_interaction_with_fallback(
                     client_cls=genai.Client,
                     model=self.settings.gemini_model,
                     system_instruction=EXTRACTION_SYSTEM_PROMPT,
@@ -123,7 +123,7 @@ class OrderExtractionService:
                 parsed = ExtractedOrder.model_validate_json(raw_json)
                 parsed.retailer_id = retailer_id
                 parsed.language = detected_language if detected_language in {"bn", "hi", "en"} else parsed.language
-                parsed.extraction_provider = f"gemini:{self.settings.gemini_model}"
+                parsed.extraction_provider = f"gemini:{used_model}"
                 return self._apply_post_extraction_guards(parsed, original_text), None
             except GeminiCallError as exc:
                 # Transport / 429 / quota / timeout errors were already bounded-retried in GeminiGateway.

@@ -474,8 +474,6 @@ class OrderSaathiAgent:
             return None, None
 
         gateway = GeminiGateway(self.settings)
-        if gateway.is_in_cooldown(self.settings.gemini_model) is not None:
-            return None, None
 
         context_blob = {
             "retailer_id": toolkit.retailer.id,
@@ -513,7 +511,11 @@ class OrderSaathiAgent:
             if previous_interaction_id:
                 kwargs["previous_interaction_id"] = previous_interaction_id
 
-            interaction = gateway.create_interaction(client_cls=genai.Client, max_retries=1, **kwargs)
+            interaction, active_model = gateway.create_interaction_with_fallback(
+                client_cls=genai.Client,
+                max_retries=1,
+                **kwargs,
+            )
             last_id = interaction.id
 
             # Bounded tool execution loop (up to 4 hops)
@@ -564,7 +566,7 @@ class OrderSaathiAgent:
                 interaction = gateway.create_interaction(
                     client_cls=genai.Client,
                     max_retries=1,
-                    model=self.settings.gemini_model,
+                    model=active_model,
                     previous_interaction_id=last_id,
                     tools=GEMINI_TOOLS_SPEC,
                     input=results_payload,

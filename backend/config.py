@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     # AI Providers
     gemini_api_key: str = ""
     gemini_model: str = "gemini-4-hydrogen"
+    gemini_fallback_models: str = "gemini-3.5-flash-lite,gemini-3.6-flash,gemini-3.5-flash"
     gemini_transcribe_model: str = "gemini-3.5-transcribe"
     gemini_timeout_seconds: float = 30.0
     gemini_max_retries: int = 3
@@ -49,6 +50,7 @@ class Settings(BaseSettings):
     gemini_retry_max_delay_s: float = 15.0
     gemini_retry_jitter_s: float = 0.5
     gemini_max_retry_wait_s: float = 20.0
+    gemini_overload_cooldown_seconds: float = 45.0
     gemini_max_concurrency: int = 2
     message_dedup_window_seconds: int = 60
 
@@ -105,6 +107,18 @@ class Settings(BaseSettings):
     @property
     def gemini_configured(self) -> bool:
         return bool(self.gemini_api_key.strip())
+
+    @property
+    def gemini_fallback_model_list(self) -> list[str]:
+        primary = (self.gemini_model or "").strip()
+        seen = {primary} if primary else set()
+        models: list[str] = []
+        for item in (self.gemini_fallback_models or "").split(","):
+            candidate = item.strip()
+            if candidate and candidate not in seen:
+                seen.add(candidate)
+                models.append(candidate)
+        return models
 
     @property
     def sie_configured(self) -> bool:

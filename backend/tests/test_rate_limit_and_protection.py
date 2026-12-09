@@ -509,3 +509,81 @@ def test_sqlite_legacy_messages_table_migrates_cleanly(tmp_path):
     cols = {row[1] for row in conn.execute("PRAGMA table_info(messages)").fetchall()}
     conn.close()
     assert {"idempotency_key", "content_hash", "retry_count", "error_message"}.issubset(cols)
+
+
+def test_503_high_demand_falls_back_immediately_to_healthy_model(isolated_env, monkeypatch):
+    client: TestClient = isolated_env["client"]
+    Session = isolated_env["session_factory"]
+
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key-503-fallback")
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-4-hydrogen")
+    monkeypatch.setenv("GEMINI_FALLBACK_MODELS", "gemini-3.5-flash-lite,gemini-3.6-flash")
+    monkeypatch.setenv("GEMINI_MAX_RETRIES", "3")
+    monkeypatch.setenv("GEMINI_RETRY_INITIAL_DELAY_S", "20.0")
+    get_settings.cache_clear()
+    reset_gemini_gateway_state()
+
+    called_models: list[str] = []
+
+    def fake_create(**kwargs):
+        model = str(kwargs.get("model") or "")
+        called_models.append(model)
+        if model == "gemini-4-hydrogen":
+            raise _make_status_exc(
+                503,
+                "gemini-4-hydrogen is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.",
+                code="UNAVAILABLE",
+            )
+        if "response_format" in kwargs:
+            return SimpleNamespace(output_text=_valid_order_json("RET-001", "bn", 50))
+        return SimpleNamespace(
+            id="int_fallback_1",
+            steps=[],
+            output_text="নমস্কার! আপনার ৫০ প্যাকেট ম্যাগি অর্ডার অনুরোধ পাওয়া গেছে।",
+        )
+
+    mock_client = MagicMock()
+    mock_client.interactions.create.side_effect = fake_create
+    monkeypatch.setattr("backend.services.extraction.genai.Client", lambda **kwargs: mock_client)
+    monkeypatch.setattr("backend.services.agent.genai.Client", lambda **kwargs: mock_client)
+
+    resp = client.post(
+        "/api/v1/messages",
+        json={
+            "retailer_id": "RET-001",
+            "input_type": "text",
+            "text": "Dada 50 packet Maggi pathaben.",
+            "language_hint": "bn",
+        },
+    )
+    assert resp.status_code == 201
+    data = resp.json()
+    assert data["provider_status"]["extraction_failed"] is False
+    assert data["provider_status"]["extraction_mode"] == "real_inference"
+    assert data["provider_status"]["extraction_provider"] == "gemini:gemini-3.5-flash-lite"
+    assert data["order"] is not None
+    assert data["order"]["status"] == "PENDING_APPROVAL"
+    # Primary tried once and failed fast -> immediately switched to fallback without 3 retries
+    assert called_models[0] == "gemini-4-hydrogen"
+    assert called_models.count("gemini-4-hydrogen") == 1
+    assert "gemini-3.5-flash-lite" in called_models
+
+    # Next request skips gemini-4-hydrogen directly while overload cooldown is active
+    resp2 = client.post(
+        "/api/v1/messages",
+        json={
+            "retailer_id": "RET-004",
+            "input_type": "text",
+            "text": "Please send 50 packet Maggi",
+            "language_hint": "en",
+        },
+    )
+    assert resp2.status_code == 201
+    assert resp2.json()["order"] is not None
+    assert called_models.count("gemini-4-hydrogen") == 1
+
+    db = Session()
+    try:
+        assert db.query(Order).count() == 2
+    finally:
+        db.close()

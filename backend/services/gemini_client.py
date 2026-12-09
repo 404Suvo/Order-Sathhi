@@ -266,6 +266,34 @@ def create_gemini_client(
     return client, is_default
 
 
+def _is_overload_or_unavailable_error(details: RateLimitDetails) -> bool:
+    if details.status_code == 429:
+        return False
+    if details.status_code in (404, 500, 502, 503, 504):
+        return True
+    if details.status_code is None and details.retryable:
+        return True
+    low = (details.message or "").lower()
+    return any(
+        tok in low
+        for tok in ("high demand", "overloaded", "unavailable", "timed out", "timeout", "not found")
+    )
+
+
+def _should_fallback_model(exc: GeminiCallError) -> bool:
+    if isinstance(exc, GeminiRateLimitError) or exc.status_code == 429:
+        return False
+    if exc.status_code in (404, 500, 502, 503, 504):
+        return True
+    if exc.status_code is None and exc.retryable:
+        return True
+    low = str(exc).lower()
+    return any(
+        tok in low
+        for tok in ("high demand", "overloaded", "unavailable", "timed out", "timeout", "not found")
+    )
+
+
 class GeminiGateway:
     """Thread-safe Gemini Interactions gateway with concurrency limits, retry-after handling, and backoff."""
 
@@ -277,6 +305,14 @@ class GeminiGateway:
     ) -> None:
         self.settings = settings or get_settings()
         self._sleep = sleep_fn or time.sleep
+
+    def _mark_overload_cooldown(self, model: str, details: RateLimitDetails) -> None:
+        if not self.settings.gemini_configured:
+            return
+        cooldown_s = max(5.0, float(self.settings.gemini_overload_cooldown_seconds))
+        ck = (_key_fingerprint(self.settings.gemini_api_key.strip()), model)
+        with _STATE_LOCK:
+            _COOLDOWN_UNTIL[ck] = (time.monotonic() + cooldown_s, details)
 
     def is_in_cooldown(self, model: str) -> RateLimitDetails | None:
         if not self.settings.gemini_configured:
@@ -306,6 +342,7 @@ class GeminiGateway:
         *,
         client_cls: Callable[..., Any] | None = None,
         max_retries: int | None = None,
+        fail_fast_on_overload: bool = False,
         **kwargs: Any,
     ) -> Any:
         if not self.settings.gemini_configured:
@@ -322,11 +359,21 @@ class GeminiGateway:
         if is_default_sdk:
             active_cooldown = self.is_in_cooldown(model)
             if active_cooldown is not None:
-                raise GeminiRateLimitError(
+                if active_cooldown.status_code == 429:
+                    raise GeminiRateLimitError(
+                        active_cooldown.message,
+                        status_code=active_cooldown.status_code or 429,
+                        error_code=active_cooldown.error_code or "too_many_requests",
+                        retryable=True,
+                        retry_after_seconds=active_cooldown.retry_after_seconds,
+                        quota_type=active_cooldown.quota_type,
+                        raw_body=active_cooldown.raw_body,
+                    )
+                raise GeminiCallError(
                     active_cooldown.message,
-                    status_code=active_cooldown.status_code or 429,
-                    error_code=active_cooldown.error_code or "too_many_requests",
-                    retryable=True,
+                    status_code=active_cooldown.status_code,
+                    error_code=active_cooldown.error_code,
+                    retryable=active_cooldown.retryable,
                     retry_after_seconds=active_cooldown.retry_after_seconds,
                     quota_type=active_cooldown.quota_type,
                     raw_body=active_cooldown.raw_body,
@@ -380,6 +427,25 @@ class GeminiGateway:
                         raw_body=details.raw_body,
                     ) from exc
 
+                if fail_fast_on_overload and _is_overload_or_unavailable_error(details):
+                    if is_default_sdk:
+                        self._mark_overload_cooldown(model, details)
+                    logger.warning(
+                        "Gemini model %s overloaded/unavailable (status=%s); failing fast for fallback: %s",
+                        model,
+                        details.status_code,
+                        details.message,
+                    )
+                    raise GeminiCallError(
+                        details.message,
+                        status_code=details.status_code,
+                        error_code=details.error_code,
+                        retryable=details.retryable,
+                        retry_after_seconds=details.retry_after_seconds,
+                        quota_type=details.quota_type,
+                        raw_body=details.raw_body,
+                    ) from exc
+
                 if not details.retryable or attempt >= retries:
                     logger.warning(
                         "Gemini request failed after %d attempt(s) (status=%s, retryable=%s): %s",
@@ -414,3 +480,70 @@ class GeminiGateway:
             self._sleep(delay_s)
 
         raise GeminiCallError("Gemini request exhausted retries.", retryable=True)
+
+    def create_interaction_with_fallback(
+        self,
+        *,
+        client_cls: Callable[..., Any] | None = None,
+        max_retries: int | None = None,
+        fallback_models: list[str] | None = None,
+        **kwargs: Any,
+    ) -> tuple[Any, str]:
+        """Execute an Interactions request with automatic fallback when primary model is overloaded."""
+        primary = str(kwargs.get("model") or self.settings.gemini_model).strip()
+        extras = self.settings.gemini_fallback_model_list if fallback_models is None else fallback_models
+        candidates: list[str] = [primary]
+        for raw in extras:
+            cleaned = (raw or "").strip()
+            if cleaned and cleaned not in candidates:
+                candidates.append(cleaned)
+
+        last_err: GeminiCallError | None = None
+        for idx, candidate in enumerate(candidates):
+            has_more = idx < len(candidates) - 1
+            if has_more:
+                cooldown = self.is_in_cooldown(candidate)
+                if cooldown is not None and (
+                    cooldown.status_code != 429 or cooldown.quota_type == "CONCURRENCY"
+                ):
+                    last_err = GeminiCallError(
+                        cooldown.message,
+                        status_code=cooldown.status_code,
+                        error_code=cooldown.error_code,
+                        retryable=cooldown.retryable,
+                        retry_after_seconds=cooldown.retry_after_seconds,
+                        quota_type=cooldown.quota_type,
+                        raw_body=cooldown.raw_body,
+                    )
+                    continue
+
+            call_kwargs = dict(kwargs)
+            call_kwargs["model"] = candidate
+            try:
+                interaction = self.create_interaction(
+                    client_cls=client_cls,
+                    max_retries=max_retries,
+                    fail_fast_on_overload=has_more,
+                    **call_kwargs,
+                )
+                if idx > 0:
+                    logger.info(
+                        "Gemini fallback succeeded with model=%s (primary=%s unavailable).",
+                        candidate,
+                        primary,
+                    )
+                return interaction, candidate
+            except GeminiCallError as exc:
+                last_err = exc
+                if has_more and _should_fallback_model(exc):
+                    logger.warning(
+                        "Gemini model %s failed (%s); falling back to %s",
+                        candidate,
+                        exc,
+                        candidates[idx + 1],
+                    )
+                    continue
+                raise
+
+        assert last_err is not None
+        raise last_err

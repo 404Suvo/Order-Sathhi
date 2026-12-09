@@ -63,7 +63,7 @@ class GeminiAudioTranscriptionProvider(AudioTranscriptionProvider):
         b64_audio = base64.b64encode(audio_bytes).decode("ascii")
         gateway = GeminiGateway(self.settings)
         try:
-            interaction = gateway.create_interaction(
+            interaction, used_model = gateway.create_interaction_with_fallback(
                 client_cls=genai.Client,
                 model=self.settings.gemini_transcribe_model,
                 input=[
@@ -81,14 +81,14 @@ class GeminiAudioTranscriptionProvider(AudioTranscriptionProvider):
                     ok=False,
                     status="error",
                     text="",
-                    provider=f"gemini:{self.settings.gemini_transcribe_model}",
+                    provider=f"gemini:{used_model}",
                     error="Transcription returned empty text.",
                 )
             return MultimodalExtractionResult(
                 ok=True,
                 status="ok",
                 text=transcript,
-                provider=f"gemini:{self.settings.gemini_transcribe_model}",
+                provider=f"gemini:{used_model}",
             )
         except GeminiCallError as exc:
             logger.warning("Gemini audio transcription failed: %s", exc)
@@ -136,7 +136,7 @@ class GeminiVisionOCRProvider(ImageOCRProvider):
         b64_image = base64.b64encode(image_bytes).decode("ascii")
         gateway = GeminiGateway(self.settings)
         try:
-            interaction = gateway.create_interaction(
+            interaction, used_model = gateway.create_interaction_with_fallback(
                 client_cls=genai.Client,
                 model=self.settings.gemini_model,
                 input=[
@@ -152,14 +152,14 @@ class GeminiVisionOCRProvider(ImageOCRProvider):
                     ok=False,
                     status="error",
                     text="",
-                    provider=f"gemini_vision:{self.settings.gemini_model}",
+                    provider=f"gemini_vision:{used_model}",
                     error="Vision OCR returned empty text.",
                 )
             return MultimodalExtractionResult(
                 ok=True,
                 status="ok",
                 text=extracted,
-                provider=f"gemini_vision:{self.settings.gemini_model}",
+                provider=f"gemini_vision:{used_model}",
             )
         except GeminiCallError as exc:
             logger.warning("Gemini Vision OCR failed: %s", exc)
