@@ -6,6 +6,13 @@
 
 ---
 
+## Live Deployment (Vercel)
+
+- **Frontend App**: https://ordersaathi-theta.vercel.app
+- **Backend API**: https://ordersaathi-api.vercel.app
+
+---
+
 ## Architecture Overview
 
 - **Backend**: Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2.0 (SQLite), FastAPI WebSockets (`/ws/orders`).
