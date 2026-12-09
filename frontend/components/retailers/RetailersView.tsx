@@ -44,7 +44,7 @@ function CreditUsageRing({ usedPct }: { usedPct: number }) {
   const r = 22;
   const c = 2 * Math.PI * r;
   const dash = (clamped / 100) * c;
-  const color = clamped >= 85 ? "#E45B66" : clamped >= 60 ? "#E5A33D" : "#16A36A";
+  const color = clamped >= 85 ? "#C92A2A" : clamped >= 60 ? "#FF4D00" : "#127A48";
 
   return (
     <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
@@ -56,7 +56,7 @@ function CreditUsageRing({ usedPct }: { usedPct: number }) {
           fill="none"
           stroke="currentColor"
           strokeWidth="5"
-          className="text-[#E9EAF0] dark:text-[#272B3D]"
+          className="text-[#EAE4D9] dark:text-[#2A2A26]"
         />
         <circle
           cx="27"
@@ -69,7 +69,7 @@ function CreditUsageRing({ usedPct }: { usedPct: number }) {
           strokeDasharray={`${dash} ${c}`}
         />
       </svg>
-      <span className="font-code absolute text-[11px] font-bold text-[#171923] dark:text-[#F1F2F7]">
+      <span className="font-code absolute text-[11px] font-bold text-[#111111] dark:text-[#F5F2EC]">
         {Math.round(clamped)}%
       </span>
     </div>
@@ -204,55 +204,55 @@ export function RetailersView() {
     >
       <PageHintBanner
         pageKey="retailers"
-        hint="Every shopkeeper has a credit ceiling. If a new chat order pushes them past their available limit, OrderSaathi automatically holds the order in Approval Centre for your review."
+        hint="Every shopkeeper has a credit ceiling. If a new chat order pushes them past their available limit, OrderSathhi automatically holds the order in Approval Centre for your review."
       />
 
       {/* Compact Directory Summary */}
       {!loading && retailerDetails.length > 0 && (
         <div className="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Card>
+          <Card className="border-t-2 border-t-[#111111] dark:border-t-[#F5F2EC]">
             <CardContent className="p-4">
-              <p className="text-[12.5px] font-medium text-[#737789] dark:text-[#8B90A3]">
+              <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                 Connected shops
               </p>
-              <p className="font-display mt-1.5 text-[26px] leading-none font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+              <p className="font-display mt-1.5 text-[28px] leading-none font-bold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                 <AnimatedNumber value={metrics.total} />
               </p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="border-t-2 border-t-[#127A48]">
             <CardContent className="p-4">
-              <p className="text-[12.5px] font-medium text-[#737789] dark:text-[#8B90A3]">
+              <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                 Active accounts
               </p>
-              <p className="font-display mt-1.5 text-[26px] leading-none font-semibold tabular-nums text-[#16A36A] dark:text-[#6EE7B7]">
+              <p className="font-display mt-1.5 text-[28px] leading-none font-bold tabular-nums text-[#127A48] dark:text-[#6EE7B7]">
                 <AnimatedNumber value={metrics.active} />
               </p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="border-t-2 border-t-[#FF4D00]">
             <CardContent className="p-4">
-              <p className="text-[12.5px] font-medium text-[#737789] dark:text-[#8B90A3]">
-                Near credit limit (80%+)
+              <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
+                Near limit (80%+)
               </p>
               <p
                 className={cn(
-                  "font-display mt-1.5 text-[26px] leading-none font-semibold tabular-nums",
+                  "font-display mt-1.5 text-[28px] leading-none font-bold tabular-nums",
                   metrics.nearLimit > 0
-                    ? "text-[#9C6610] dark:text-[#FCD34D]"
-                    : "text-[#171923] dark:text-[#F1F2F7]",
+                    ? "text-[#FF4D00]"
+                    : "text-[#111111] dark:text-[#F5F2EC]",
                 )}
               >
                 <AnimatedNumber value={metrics.nearLimit} />
               </p>
             </CardContent>
           </Card>
-          <Card>
+          <Card className="border-t-2 border-t-[#DDD6C9] dark:border-t-[#2A2A26]">
             <CardContent className="p-4">
-              <p className="text-[12.5px] font-medium text-[#737789] dark:text-[#8B90A3]">
+              <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                 Total credit in use
               </p>
-              <p className="font-display mt-1.5 text-[26px] leading-none font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+              <p className="font-display mt-1.5 text-[28px] leading-none font-bold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                 {formatINR(metrics.totalBalance)}
               </p>
             </CardContent>
@@ -263,7 +263,7 @@ export function RetailersView() {
       {/* Search & Filter Toolbar */}
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-sm flex-1">
-          <Search className="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 text-[#737789]" />
+          <Search className="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 text-[#6E6A62]" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -286,10 +286,10 @@ export function RetailersView() {
               type="button"
               onClick={() => setStatusFilter(f.key)}
               className={cn(
-                "rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition-colors",
+                "rounded-[5px] border px-3 py-1.5 text-[12.5px] font-medium transition-colors",
                 statusFilter === f.key
-                  ? "border-[#625BDB] bg-[#625BDB] text-white dark:border-[#837AF4] dark:bg-[#837AF4]"
-                  : "border-[#E9EAF0] bg-white text-[#52576A] hover:bg-[#F5F6FA] hover:text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#B6BAC9]",
+                  ? "border-[#111111] bg-[#111111] text-[#C9F230] dark:border-[#FF5A1F] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                  : "border-[#DDD6C9] bg-white text-[#45423C] hover:border-[#111111] hover:text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#B8B3A8]",
               )}
             >
               {f.label}
@@ -340,8 +340,8 @@ export function RetailersView() {
                     className={cn(
                       "transition-all",
                       isSelected
-                        ? "border-[#625BDB] ring-2 ring-[#625BDB]/12 dark:border-[#837AF4] dark:ring-[#837AF4]/20"
-                        : "hover:border-[#D7DAE5] dark:hover:border-[#353B52]",
+                        ? "border-[#111111] ring-2 ring-[#FF4D00]/20 dark:border-[#FF5A1F]"
+                        : "hover:border-[#111111] dark:hover:border-[#F5F2EC]/40",
                     )}
                   >
                     <div
@@ -354,16 +354,23 @@ export function RetailersView() {
                           setSelectedId(r.id);
                         }
                       }}
-                      className="cursor-pointer p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#625BDB]"
+                      className="cursor-pointer p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#FF4D00]"
                     >
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="flex min-w-0 flex-1 items-start gap-3.5">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0EFFF] font-display text-sm font-bold text-[#625BDB] dark:bg-[#232145] dark:text-[#A29BFA]">
+                          <div
+                            className={cn(
+                              "flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] font-display text-sm font-bold",
+                              isSelected
+                                ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                                : "border border-[#DDD6C9] bg-[#FAF8F4] text-[#111111] dark:border-[#2A2A26] dark:bg-[#1E1E1B] dark:text-[#F5F2EC]",
+                            )}
+                          >
                             {getInitials(r.shop_name)}
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="font-display text-[15.5px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                              <h3 className="font-display text-[15.5px] font-bold text-[#111111] dark:text-[#F5F2EC]">
                                 {r.shop_name}
                               </h3>
                               <Badge variant="neutral">{langChip.short}</Badge>
@@ -371,22 +378,22 @@ export function RetailersView() {
                                 {accountStatus.label}
                               </Badge>
                             </div>
-                            <div className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12.5px] text-[#52576A] dark:text-[#B6BAC9]">
+                            <div className="mt-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12.5px] text-[#45423C] dark:text-[#B8B3A8]">
                               <span className="inline-flex items-center gap-1">
-                                <User className="h-3.5 w-3.5 text-[#737789]" />
+                                <User className="h-3.5 w-3.5 text-[#6E6A62]" />
                                 {r.name}
                               </span>
                               <span className="inline-flex items-center gap-1">
-                                <MapPin className="h-3.5 w-3.5 text-[#737789]" />
+                                <MapPin className="h-3.5 w-3.5 text-[#6E6A62]" />
                                 {r.city}
                               </span>
                               <span className="font-code inline-flex items-center gap-1 text-[12px]">
-                                <Phone className="h-3.5 w-3.5 text-[#737789]" />
+                                <Phone className="h-3.5 w-3.5 text-[#6E6A62]" />
                                 {r.phone}
                               </span>
                             </div>
                             {r.gstin && (
-                              <p className="font-code mt-1 text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                              <p className="font-code mt-1 text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                                 GSTIN: {r.gstin}
                               </p>
                             )}
@@ -396,17 +403,17 @@ export function RetailersView() {
                         <div className="flex items-center gap-3">
                           <CreditUsageRing usedPct={usedPct} />
                           <div>
-                            <div className="flex items-center gap-1 text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                            <div className="flex items-center gap-1 text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                               <span>Available credit</span>
                               <TooltipInfo
                                 text={TECHNICAL_TOOLTIPS.creditLimit}
                                 label="Credit limit info"
                               />
                             </div>
-                            <p className="font-display text-base font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                            <p className="font-display text-base font-bold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                               {formatINR(r.available_credit)}
                             </p>
-                            <p className="text-[11.5px] tabular-nums text-[#737789] dark:text-[#8B90A3]">
+                            <p className="text-[11.5px] tabular-nums text-[#6E6A62] dark:text-[#8A857B]">
                               of {formatINR(r.credit_limit)} limit
                             </p>
                           </div>
@@ -414,16 +421,16 @@ export function RetailersView() {
                       </div>
 
                       <div
-                        className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E9EAF0] pt-3 dark:border-[#272B3D]"
+                        className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#DDD6C9] pt-3 dark:border-[#2A2A26]"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <div className="text-[12.5px] text-[#52576A] dark:text-[#B6BAC9]">
+                        <div className="text-[12.5px] text-[#45423C] dark:text-[#B8B3A8]">
                           {lastOrder ? (
                             <span>
                               Last order:{" "}
                               <Link
                                 href={`/orders/${lastOrder.order_id}`}
-                                className="font-code font-semibold text-[#625BDB] hover:underline dark:text-[#A29BFA]"
+                                className="font-code font-semibold text-[#FF4D00] hover:underline"
                               >
                                 {lastOrder.order_id}
                               </Link>{" "}
@@ -466,7 +473,7 @@ export function RetailersView() {
                 <CardHeader>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+                      <p className="font-code text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                         Shop ledger & order history
                       </p>
                       <CardTitle className="mt-0.5 text-[17px]">
@@ -487,32 +494,32 @@ export function RetailersView() {
                   </div>
 
                   {/* Credit breakdown bar */}
-                  <div className="mt-4 rounded-xl border border-[#E9EAF0] bg-[#F7F8FC] p-3.5 dark:border-[#272B3D] dark:bg-[#0F111A]">
+                  <div className="mt-4 rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-3.5 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
                     <div className="flex items-center justify-between text-[12.5px]">
-                      <span className="text-[#52576A] dark:text-[#B6BAC9]">
+                      <span className="text-[#45423C] dark:text-[#B8B3A8]">
                         Balance used:{" "}
-                        <strong className="font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                        <strong className="font-semibold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                           {formatINR(selectedDetail.outstanding_amount)}
                         </strong>
                       </span>
-                      <span className="text-[#737789] tabular-nums dark:text-[#8B90A3]">
+                      <span className="text-[#6E6A62] tabular-nums dark:text-[#8A857B]">
                         Limit {formatINR(selectedDetail.credit_limit)}
                       </span>
                     </div>
-                    <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E9EAF0] dark:bg-[#272B3D]">
+                    <div className="mt-2 h-2 w-full overflow-hidden rounded-[2px] bg-[#EAE4D9] dark:bg-[#2A2A26]">
                       <div
                         className={cn(
-                          "h-full rounded-full transition-all",
+                          "h-full rounded-[2px] transition-all",
                           selectedUsedPct >= 85
-                            ? "bg-[#E45B66]"
+                            ? "bg-[#C92A2A]"
                             : selectedUsedPct >= 60
-                              ? "bg-[#E5A33D]"
-                              : "bg-[#16A36A]",
+                              ? "bg-[#FF4D00]"
+                              : "bg-[#127A48]",
                         )}
                         style={{ width: `${selectedUsedPct}%` }}
                       />
                     </div>
-                    <div className="mt-2 flex items-center justify-between text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                    <div className="mt-2 flex items-center justify-between text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                       <span>Available credit: {formatINR(selectedDetail.available_credit)}</span>
                       {selectedDetail.gstin && (
                         <span className="font-code">{selectedDetail.gstin}</span>
@@ -523,19 +530,19 @@ export function RetailersView() {
 
                 <CardContent className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+                    <h4 className="font-code text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                       Order history ({selectedDetail.orders.length})
                     </h4>
                     <Link
                       href={`/orders?search=${encodeURIComponent(selectedDetail.shop_name)}`}
-                      className="text-[12px] font-medium text-[#625BDB] hover:underline dark:text-[#A29BFA]"
+                      className="text-[12px] font-semibold text-[#FF4D00] hover:underline"
                     >
                       Filter in Orders
                     </Link>
                   </div>
 
                   {selectedDetail.orders.length === 0 ? (
-                    <p className="rounded-xl border border-[#E9EAF0] bg-[#F7F8FC] px-4 py-6 text-center text-[13px] text-[#737789] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#8B90A3]">
+                    <p className="rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] px-4 py-6 text-center text-[13px] text-[#6E6A62] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#8A857B]">
                       This shop has not placed any orders yet.
                     </p>
                   ) : (
@@ -547,18 +554,18 @@ export function RetailersView() {
                           <Link
                             key={ord.order_id}
                             href={`/orders/${ord.order_id}`}
-                            className="group flex items-center justify-between gap-2 rounded-xl border border-[#E9EAF0] bg-[#F7F8FC]/75 px-3.5 py-2.5 transition-colors hover:border-[#625BDB]/40 hover:bg-white dark:border-[#272B3D] dark:bg-[#0F111A] dark:hover:bg-[#1E2232]"
+                            className="group flex items-center justify-between gap-2 rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] px-3.5 py-2.5 transition-colors hover:border-[#111111] hover:bg-white dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:hover:bg-[#1E1E1B]"
                           >
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-code text-[12.5px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                                <span className="font-code text-[12.5px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                                   {ord.order_id}
                                 </span>
                                 <Badge variant={st.tone} dot>
                                   {st.label}
                                 </Badge>
                               </div>
-                              <p className="mt-1 text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                              <p className="mt-1 text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                                 {formatRelativeTime(ord.created_at)}
                                 {ord.delivery_date ? ` · Delivery ${ord.delivery_date}` : ""}
                               </p>
@@ -568,13 +575,13 @@ export function RetailersView() {
                                 className={cn(
                                   "text-[13px] font-semibold tabular-nums",
                                   totalDisplay.isPending
-                                    ? "text-[#9C6610] dark:text-[#FCD34D]"
-                                    : "text-[#171923] dark:text-[#F1F2F7]",
+                                    ? "text-[#A65B00] dark:text-[#FBBF24]"
+                                    : "text-[#111111] dark:text-[#F5F2EC]",
                                 )}
                               >
                                 {totalDisplay.text}
                               </span>
-                              <ChevronRight className="h-3.5 w-3.5 text-[#737789] transition-transform group-hover:translate-x-0.5" />
+                              <ChevronRight className="h-3.5 w-3.5 text-[#6E6A62] transition-transform group-hover:translate-x-0.5" />
                             </div>
                           </Link>
                         );

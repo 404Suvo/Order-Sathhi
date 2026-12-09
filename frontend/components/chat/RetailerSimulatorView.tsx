@@ -379,9 +379,9 @@ export function RetailerSimulatorView() {
               type="button"
               disabled={sending}
               onClick={() => void runDemoScenario(sc)}
-              className="group flex min-h-[62px] items-start gap-2.5 rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] p-3 text-left transition-colors hover:border-[#625BDB]/40 hover:bg-[#F0EFFF]/60 disabled:opacity-50 dark:border-[#272B3D] dark:bg-[#0F111A] dark:hover:bg-[#232145]"
+              className="group flex min-h-[62px] items-start gap-2.5 rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-3 text-left transition-colors hover:border-[#111111] hover:bg-[#FFF0E8] disabled:opacity-50 dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:hover:bg-[#2A180F]"
             >
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#625BDB] transition-colors group-hover:bg-[#625BDB] group-hover:text-white dark:bg-[#232145] dark:text-[#A29BFA]">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] bg-[#111111] text-[#C9F230] transition-colors group-hover:bg-[#FF4D00] group-hover:text-[#111111]">
                 {sc.input_type === "image" ? (
                   <ImageIcon className="h-4 w-4" />
                 ) : sc.input_type === "audio" ? (
@@ -392,7 +392,7 @@ export function RetailerSimulatorView() {
                   <Play className="h-4 w-4" />
                 )}
               </span>
-              <span className="text-[12.5px] font-semibold leading-snug text-[#171923] dark:text-[#F1F2F7]">
+              <span className="text-[12.5px] font-semibold leading-snug text-[#111111] dark:text-[#F5F2EC]">
                 {sc.title}
               </span>
             </button>
@@ -402,17 +402,17 @@ export function RetailerSimulatorView() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Retailer Chat Simulator */}
-        <Card className="flex h-[670px] flex-col overflow-hidden border-[#E9EAF0] lg:col-span-7 dark:border-[#272B3D]">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E9EAF0] bg-white px-4 py-3 dark:border-[#272B3D] dark:bg-[#161925]">
+        <Card className="flex h-[670px] flex-col overflow-hidden lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDD6C9] bg-white px-4 py-3 dark:border-[#2A2A26] dark:bg-[#141413]">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#625BDB] dark:bg-[#232145] dark:text-[#A29BFA]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#111111] text-[#C9F230]">
                 <Smartphone className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-[13.5px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                <p className="text-[13.5px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                   {activeRetailer ? activeRetailer.shop_name : "Retailer Business App"}
                 </p>
-                <p className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Messaging OrderSaathi Wholesaler</p>
+                <p className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">Messaging OrderSathhi Wholesaler</p>
               </div>
             </div>
 
@@ -421,7 +421,7 @@ export function RetailerSimulatorView() {
                 value={selectedRetailerId}
                 onChange={(e) => handleRetailerChange(e.target.value)}
                 aria-label="Select simulated retailer"
-                className="h-8 rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] px-2.5 text-[12.5px] font-medium text-[#171923] focus:border-[#625BDB] focus:outline-none dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7]"
+                className="h-8 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2.5 text-[12.5px] font-medium text-[#111111] focus:border-[#111111] focus:outline-none dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC]"
               >
                 {retailers.map((r) => (
                   <option key={r.id} value={r.id}>
@@ -433,7 +433,7 @@ export function RetailerSimulatorView() {
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as "bn" | "hi" | "en")}
                 aria-label="Message language"
-                className="h-8 rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] px-2.5 text-[12.5px] font-medium text-[#171923] focus:border-[#625BDB] focus:outline-none dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7]"
+                className="h-8 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2.5 text-[12.5px] font-medium text-[#111111] focus:border-[#111111] focus:outline-none dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC]"
               >
                 <option value="bn">বাংলা (bn)</option>
                 <option value="hi">हिन्दी (hi)</option>
@@ -443,15 +443,15 @@ export function RetailerSimulatorView() {
           </div>
 
           {statusNotice && (
-            <div className="border-b border-[#E5A33D]/30 bg-[#FEF8EC] px-4 py-2 text-[12.5px] font-medium text-[#9C6610] dark:bg-[#2A2112] dark:text-[#FCD34D]">
+            <div className="border-b border-[#FF4D00]/30 bg-[#FFF0E8] px-4 py-2 text-[12.5px] font-medium text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]">
               {statusNotice}
             </div>
           )}
 
           {/* Thread */}
-          <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#F7F8FC] p-4 dark:bg-[#0F111A]">
+          <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#FAF8F4] p-4 dark:bg-[#0B0B0A]">
             {messages.length === 0 ? (
-              <div className="flex h-full items-center justify-center text-center text-[13.5px] text-[#737789]">
+              <div className="flex h-full items-center justify-center text-center text-[13.5px] text-[#6E6A62]">
                 Pick a starter phrase below or type an order to begin chatting.
               </div>
             ) : (
@@ -462,20 +462,20 @@ export function RetailerSimulatorView() {
                   <div key={m.id} className={cn("flex", isRetailer ? "justify-end" : "justify-start")}>
                     <div
                       className={cn(
-                        "max-w-[85%] rounded-xl border px-4 py-2.5 shadow-2xs",
+                        "max-w-[85%] rounded-[6px] border px-4 py-2.5 shadow-2xs",
                         isRetailer
-                          ? "rounded-br-xs border-[#625BDB] bg-[#625BDB] text-white dark:border-[#837AF4] dark:bg-[#6D66E8]"
-                          : "rounded-bl-xs border-[#E9EAF0] bg-white text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]",
+                          ? "border-[#111111] bg-[#111111] text-[#F5F2EC] dark:border-[#3F3E39]"
+                          : "border-[#DDD6C9] bg-white text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC]",
                       )}
                     >
                       <div className="mb-1 flex items-center gap-2 text-[12px]">
                         <span className="font-semibold">
-                          {isRetailer ? "You (Retailer)" : "OrderSaathi"}
+                          {isRetailer ? "You (Retailer)" : "OrderSathhi"}
                         </span>
                         <span
                           className={cn(
-                            "rounded-full px-2 py-0.5 text-[11px]",
-                            isRetailer ? "bg-white/15 text-white" : "bg-[#F5F6FA] text-[#52576A] dark:bg-white/10 dark:text-[#B6BAC9]",
+                            "rounded-[3px] px-2 py-0.5 font-code text-[10.5px]",
+                            isRetailer ? "bg-white/15 text-[#C9F230]" : "bg-[#FAF8F4] text-[#45423C] dark:bg-white/10 dark:text-[#B8B3A8]",
                           )}
                         >
                           {getLanguageChip(m.detected_language).short}
@@ -484,7 +484,7 @@ export function RetailerSimulatorView() {
 
                       {m.input_type === "image" && m.media_filename && (
                         /* eslint-disable-next-line @next/next/no-img-element */
-                        <img src={mediaUrl(m.original_content)} alt="Handwritten slip" className="mb-2 max-h-44 rounded-lg border bg-white object-contain" />
+                        <img src={mediaUrl(m.original_content)} alt="Handwritten slip" className="mb-2 max-h-44 rounded-[4px] border bg-white object-contain" />
                       )}
                       {m.input_type === "audio" && m.media_filename && (
                         <audio controls src={mediaUrl(m.original_content)} className="mb-2 w-60" />
@@ -507,7 +507,7 @@ export function RetailerSimulatorView() {
           </div>
 
           {/* Starter Chips + Input */}
-          <div className="space-y-2.5 border-t border-[#E9EAF0] bg-white p-3.5 dark:border-[#272B3D] dark:bg-[#161925]">
+          <div className="space-y-2.5 border-t border-[#DDD6C9] bg-white p-3.5 dark:border-[#2A2A26] dark:bg-[#141413]">
             <div className="flex flex-wrap gap-1.5">
               {STARTER_CHIPS.map((chip) => (
                 <button
@@ -521,7 +521,7 @@ export function RetailerSimulatorView() {
                     setText(chip.text);
                   }}
                   className={cn(
-                    "rounded-full border border-[#E9EAF0] bg-[#F7F8FC] px-3 py-1 text-[12px] font-medium text-[#171923] transition-colors hover:border-[#625BDB] hover:bg-[#F0EFFF] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7]",
+                    "rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-3 py-1 text-[12px] font-medium text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#FFF0E8] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC]",
                     hasIndicScript(chip.label) && "font-indic",
                   )}
                 >
@@ -531,7 +531,7 @@ export function RetailerSimulatorView() {
             </div>
 
             {pendingClarifyOrder && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5A33D]/35 bg-[#FEF8EC] px-3 py-2 text-[12.5px] text-[#9C6610] dark:bg-[#2A2112] dark:text-[#FCD34D]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[5px] border border-[#A65B00]/35 bg-[#FEF3DC] px-3 py-2 text-[12.5px] text-[#8F4D00] dark:bg-[#281F0D] dark:text-[#FCD34D]">
                 <span>
                   {isClarifyingActive
                     ? `Replying to clarify ${pendingClarifyOrder.order_id} (keeps its earlier items).`
@@ -543,7 +543,7 @@ export function RetailerSimulatorView() {
                     onClick={() =>
                       setClarifyOrderId(isClarifyingActive ? null : pendingClarifyOrder.order_id)
                     }
-                    className="rounded-md border border-[#E5A33D]/40 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#171923] transition-colors hover:bg-[#F7F8FC] dark:border-[#E5A33D]/35 dark:bg-[#1E2232] dark:text-[#F1F2F7] dark:hover:bg-[#272B3D]"
+                    className="rounded-[4px] border border-[#A65B00]/40 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#111111] transition-colors hover:bg-[#FAF8F4] dark:border-[#A65B00]/35 dark:bg-[#1E1E1B] dark:text-[#F5F2EC]"
                   >
                     {isClarifyingActive
                       ? "Send as new order"
@@ -565,7 +565,7 @@ export function RetailerSimulatorView() {
                           pendingClarifyOrder.order_id,
                         )
                       }
-                      className="rounded-md border border-[#E5A33D]/40 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#171923] transition-colors hover:bg-[#F7F8FC] dark:border-[#E5A33D]/35 dark:bg-[#1E2232] dark:text-[#F1F2F7] dark:hover:bg-[#272B3D]"
+                      className="rounded-[4px] border border-[#A65B00]/40 bg-white px-2.5 py-1 text-[12px] font-semibold text-[#111111] transition-colors hover:bg-[#FAF8F4] dark:border-[#A65B00]/35 dark:bg-[#1E1E1B] dark:text-[#F5F2EC]"
                     >
                       Quick clarify: Fortune Mustard Oil Carton
                     </button>
@@ -592,7 +592,7 @@ export function RetailerSimulatorView() {
             </form>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] p-0.5 dark:border-[#272B3D] dark:bg-[#0F111A]">
+              <div className="flex rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-0.5 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
                 {(
                   [
                     { k: "image", label: "Photo" },
@@ -608,15 +608,17 @@ export function RetailerSimulatorView() {
                       setFile(null);
                     }}
                     className={cn(
-                      "rounded-md px-2.5 py-1 text-[12px] font-medium transition-colors",
-                      uploadType === k ? "bg-[#625BDB] text-white dark:bg-[#837AF4]" : "text-[#737789] dark:text-[#8B90A3]",
+                      "rounded-[3px] px-2.5 py-1 text-[12px] font-medium transition-colors",
+                      uploadType === k
+                        ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                        : "text-[#6E6A62] dark:text-[#8A857B]",
                     )}
                   >
                     {label}
                   </button>
                 ))}
               </div>
-              <label className="cursor-pointer rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] px-3 py-1.5 text-[12.5px] font-medium dark:border-[#272B3D] dark:bg-[#0F111A]">
+              <label className="cursor-pointer rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] px-3 py-1.5 text-[12.5px] font-medium dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
                 {file ? file.name : `Choose ${uploadType}`}
                 <input
                   type="file"
@@ -642,7 +644,7 @@ export function RetailerSimulatorView() {
         <div className="space-y-4 lg:col-span-5">
           <Card>
             <CardHeader>
-              <CardTitle>Live OrderSaathi pipeline</CardTitle>
+              <CardTitle>Live OrderSathhi pipeline</CardTitle>
               <CardDescription>
                 Watch each extraction, catalogue match, and rule check execute
               </CardDescription>
@@ -661,54 +663,54 @@ export function RetailerSimulatorView() {
                     }
                     transition={{ duration: 0.9, repeat: isActive ? Infinity : 0 }}
                     className={cn(
-                      "flex items-start gap-3 rounded-lg border p-3 transition-colors",
+                      "flex items-start gap-3 rounded-[5px] border p-3 transition-colors",
                       isDone
-                        ? "border-[#16A36A]/25 bg-[#ECFDF5]/70 dark:bg-[#112D22]/60"
+                        ? "border-[#127A48]/30 bg-[#E7F6EE]/75 dark:bg-[#0F291E]/60"
                         : isActive
-                          ? "border-[#625BDB]/40 bg-[#F0EFFF]/80 dark:bg-[#232145]"
-                          : "border-[#E9EAF0] bg-[#F7F8FC] dark:border-[#272B3D] dark:bg-[#0F111A]",
+                          ? "border-[#FF4D00] bg-[#FFF0E8] dark:bg-[#2A180F]"
+                          : "border-[#DDD6C9] bg-[#FAF8F4] dark:border-[#2A2A26] dark:bg-[#0B0B0A]",
                     )}
                   >
                     <div
                       className={cn(
-                        "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold",
+                        "mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] font-code text-[12px] font-bold",
                         isDone
-                          ? "bg-[#16A36A] text-white"
+                          ? "bg-[#127A48] text-white"
                           : isActive
-                            ? "bg-[#625BDB] text-white"
-                            : "bg-white text-[#737789] dark:bg-[#161925]",
+                            ? "bg-[#FF4D00] text-[#111111]"
+                            : "border border-[#DDD6C9] bg-white text-[#6E6A62] dark:border-[#2A2A26] dark:bg-[#141413]",
                       )}
                     >
                       {isDone ? <Check className="h-3.5 w-3.5" /> : step.num}
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[13.5px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                        <span className="text-[13.5px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                           {step.title}
                         </span>
-                        {step.kind === "ai" && <Sparkles className="h-3.5 w-3.5 text-[#625BDB]" />}
-                        {step.kind === "rule" && <ShieldCheck className="h-3.5 w-3.5 text-[#737789]" />}
+                        {step.kind === "ai" && <Sparkles className="h-3.5 w-3.5 text-[#FF4D00]" />}
+                        {step.kind === "rule" && <ShieldCheck className="h-3.5 w-3.5 text-[#6E6A62]" />}
                       </div>
-                      <p className="mt-0.5 text-[12.5px] text-[#737789] dark:text-[#8B90A3]">{step.detail}</p>
+                      <p className="mt-0.5 text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">{step.detail}</p>
                     </div>
                   </motion.div>
                 );
               })}
 
               {latestOrder && (
-                <div className="space-y-3 border-t border-[#E9EAF0] pt-3 dark:border-[#272B3D]">
+                <div className="space-y-3 border-t border-[#DDD6C9] pt-3 dark:border-[#2A2A26]">
                   {latestResponse?.order && latestResponse.order.items.length > 0 && (
-                    <div className="rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] p-3 text-[12.5px] dark:border-[#272B3D] dark:bg-[#0F111A]">
-                      <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+                    <div className="rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-3 text-[12.5px] dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
+                      <p className="font-code mb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                         Extracted & matched items
                       </p>
                       <div className="space-y-1">
                         {latestResponse.order.items.map((it) => (
                           <div key={it.id} className="flex items-center justify-between gap-2">
-                            <span className="truncate font-medium text-[#171923] dark:text-[#F1F2F7]">
+                            <span className="truncate font-medium text-[#111111] dark:text-[#F5F2EC]">
                               {it.product_name || it.mentioned_name} × {it.requested_quantity}
                             </span>
-                            <span className="shrink-0 font-semibold tabular-nums text-[#625BDB] dark:text-[#A29BFA]">
+                            <span className="shrink-0 font-semibold tabular-nums text-[#FF4D00]">
                               {it.line_total > 0 ? formatINR(it.line_total) : t("pricePending")}
                             </span>
                           </div>
@@ -718,7 +720,7 @@ export function RetailerSimulatorView() {
                   )}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Latest order</p>
+                      <p className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">Latest order</p>
                       <p className="font-code text-[13.5px] font-semibold">{latestOrder.order_id}</p>
                     </div>
                     <Link
@@ -740,7 +742,7 @@ export function RetailerSimulatorView() {
               </CardHeader>
               <CardContent className="grid grid-cols-2 gap-3 text-[13px] tabular-nums">
                 <div>
-                  <span className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Status</span>
+                  <span className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">Status</span>
                   <div className="mt-1">
                     <Badge variant={getStatusLabel(activeRetailer.account_status).tone} dot>
                       {getStatusLabel(activeRetailer.account_status).label}
@@ -748,16 +750,16 @@ export function RetailerSimulatorView() {
                   </div>
                 </div>
                 <div>
-                  <span className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Credit limit</span>
+                  <span className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">Credit limit</span>
                   <p className="mt-1 font-semibold">{formatINR(activeRetailer.credit_limit)}</p>
                 </div>
                 <div>
-                  <span className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Unpaid dues</span>
+                  <span className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">Unpaid dues</span>
                   <p className="mt-1 font-semibold">{formatINR(activeRetailer.outstanding_amount)}</p>
                 </div>
                 <div>
-                  <span className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Available</span>
-                  <p className="mt-1 font-semibold text-[#16A36A] dark:text-[#6EE7B7]">
+                  <span className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">Available</span>
+                  <p className="mt-1 font-semibold text-[#127A48] dark:text-[#6EE7B7]">
                     {formatINR(activeRetailer.available_credit)}
                   </p>
                 </div>
@@ -778,11 +780,11 @@ export function RetailerSimulatorView() {
                     <Link
                       key={ord.order_id}
                       href={`/orders/${ord.order_id}`}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] p-3 text-[12.5px] transition-colors hover:border-[#D7DAE5] hover:bg-white dark:border-[#272B3D] dark:bg-[#0F111A]"
+                      className="flex items-center justify-between gap-2 rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-3 text-[12.5px] transition-colors hover:border-[#111111] hover:bg-white dark:border-[#2A2A26] dark:bg-[#0B0B0A]"
                     >
                       <div>
                         <span className="font-code font-semibold">{ord.order_id}</span>
-                        <p className="text-[#737789] dark:text-[#8B90A3]">{totalDisplay.text}</p>
+                        <p className="text-[#6E6A62] dark:text-[#8A857B]">{totalDisplay.text}</p>
                       </div>
                       <Badge variant={statusInfo.tone} dot>
                         {statusInfo.label}

@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { LandingPageView } from "@/components/landing/LandingPageView";
+
+export const metadata: Metadata = {
+  title: "OrderSathhi — Connect · Order · Grow",
+};
 
 export default function HomePage() {
-  redirect("/dashboard");
+  return <LandingPageView />;
 }

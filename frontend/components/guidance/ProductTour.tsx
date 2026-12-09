@@ -115,7 +115,7 @@ export function ProductTour({
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="OrderSaathi quick product tour"
+          aria-label="OrderSathhi quick product tour"
           className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center"
         >
           <motion.div
@@ -123,7 +123,7 @@ export function ProductTour({
             animate={{ opacity: 1 }}
             exit={reduced ? undefined : { opacity: 0 }}
             onClick={finishTour}
-            className="fixed inset-0 bg-[#171923]/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#111111]/55 backdrop-blur-[2px]"
           />
 
           {rect && (
@@ -136,7 +136,7 @@ export function ProductTour({
                 height: rect.height + 8,
               }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="pointer-events-none fixed z-10 rounded-lg border-2 border-[#625BDB] bg-white/10 shadow-[0_0_0_9999px_rgba(23,25,35,0.36)]"
+              className="pointer-events-none fixed z-10 rounded-[6px] border-2 border-[#FF4D00] bg-white/10 shadow-[0_0_0_9999px_rgba(17,17,17,0.42)]"
             />
           )}
 
@@ -145,11 +145,11 @@ export function ProductTour({
             initial={reduced ? false : { opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? undefined : { opacity: 0, y: 6 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-20 w-full max-w-md rounded-xl border border-[#E9EAF0] bg-white p-6 [box-shadow:var(--shadow-elevated)] dark:border-[#272B3D] dark:bg-[#161925]"
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 w-full max-w-md rounded-[6px] border border-[#111111] bg-white p-6 [box-shadow:var(--shadow-elevated)] dark:border-[#3F3E39] dark:bg-[#141413]"
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#625BDB]/20 bg-[#F0EFFF] px-2.5 py-0.5 text-[12px] font-semibold text-[#4F48C7] dark:bg-[#232145] dark:text-[#B4B0FB]">
+              <div className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#FF4D00]/30 bg-[#FFF0E8] px-2.5 py-0.5 font-code text-[11.5px] font-semibold text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]">
                 <Sparkles className="h-3 w-3" />
                 Step {stepIdx + 1} of {TOUR_STEPS.length}
               </div>
@@ -157,16 +157,16 @@ export function ProductTour({
                 type="button"
                 aria-label="Skip product tour"
                 onClick={finishTour}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[#737789] hover:bg-[#F5F6FA] dark:hover:bg-[#1E2232]"
+                className="flex h-8 w-8 items-center justify-center rounded-[4px] text-[#6E6A62] hover:bg-[#FAF8F4] dark:hover:bg-[#1E1E1B]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <h3 className="font-display mt-3 text-lg font-semibold text-[#171923] dark:text-[#F1F2F7]">
+            <h3 className="font-display mt-3 text-lg font-bold tracking-[-0.02em] text-[#111111] dark:text-[#F5F2EC]">
               {step.title}
             </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#52576A] dark:text-[#B6BAC9]">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#45423C] dark:text-[#B8B3A8]">
               {step.description}
             </p>
 
@@ -176,8 +176,8 @@ export function ProductTour({
                   key={s.target}
                   className={
                     idx === stepIdx
-                      ? "h-1.5 w-6 rounded-full bg-[#625BDB] dark:bg-[#837AF4]"
-                      : "h-1.5 w-1.5 rounded-full bg-[#E9EAF0] dark:bg-[#272B3D]"
+                      ? "h-1.5 w-6 rounded-[2px] bg-[#FF4D00]"
+                      : "h-1.5 w-1.5 rounded-[2px] bg-[#DDD6C9] dark:bg-[#2A2A26]"
                   }
                 />
               ))}

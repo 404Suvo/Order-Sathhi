@@ -66,7 +66,7 @@ export function HowItWorksStrip() {
   return (
     <Card className="h-full overflow-hidden">
       <section
-        aria-label="How OrderSaathi works"
+        aria-label="How OrderSathhi works"
         className="min-w-0"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -74,37 +74,36 @@ export function HowItWorksStrip() {
         <CardContent className="flex h-full min-w-0 flex-col justify-between space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-display text-[15px] font-semibold tracking-[-0.015em] text-[#171923] dark:text-[#F1F2F7]">
+              <h2 className="font-display text-[15px] font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#F5F2EC]">
                 {t("aiWorkflowTitle")}
               </h2>
-              <p className="mt-0.5 text-[13px] text-[#737789] dark:text-[#8B90A3]">
+              <p className="mt-0.5 text-[13px] text-[#6E6A62] dark:text-[#8A857B]">
                 {t("aiWorkflowDesc")}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setPaused((p) => !p)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E9EAF0] bg-[#F5F6FA] px-2.5 py-0.5 text-[12px] font-medium text-[#52576A] transition-colors hover:border-[#D7DAE5] hover:text-[#171923] dark:border-[#272B3D] dark:bg-[#1E2232] dark:text-[#B6BAC9]"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2.5 py-0.5 font-code text-[11px] font-medium text-[#45423C] transition-colors hover:border-[#111111] hover:text-[#111111] dark:border-[#2A2A26] dark:bg-[#1E1E1B] dark:text-[#B8B3A8]"
             >
               <span
                 className={cn(
                   "h-1.5 w-1.5 rounded-full",
-                  paused || reduced ? "bg-[#E5A33D]" : "animate-pulse bg-[#625BDB]",
+                  paused || reduced ? "bg-[#A65B00]" : "animate-pulse bg-[#FF4D00]",
                 )}
               />
-              {paused ? "Paused · Click to resume" : reduced ? "Interactive" : `Stage ${activeIndex + 1} of ${STEPS.length}`}
+              {paused ? "Paused · Resume" : reduced ? "Interactive" : `Stage ${activeIndex + 1} / ${STEPS.length}`}
             </button>
           </div>
 
           {/* Horizontal Process Timeline */}
           <div className="relative pt-1">
-            {/* Connecting track line (sm+) */}
             <div
               aria-hidden="true"
-              className="absolute top-[25px] right-10 left-10 hidden h-[2px] rounded-full bg-[#E9EAF0] sm:block dark:bg-[#272B3D]"
+              className="absolute top-[25px] right-10 left-10 hidden h-[2px] bg-[#DDD6C9] sm:block dark:bg-[#2A2A26]"
             >
               <div
-                className="h-full rounded-full bg-[#625BDB] transition-all duration-300 ease-out"
+                className="h-full bg-[#FF4D00] transition-all duration-300 ease-out"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -122,16 +121,16 @@ export function HowItWorksStrip() {
                       setPaused(true);
                       setActiveIndex(idx);
                     }}
-                    className="group flex flex-row items-center gap-2 rounded-lg p-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#625BDB] sm:flex-col sm:items-center sm:text-center"
+                    className="group flex flex-row items-center gap-2 rounded-[5px] p-1.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#FF4D00] sm:flex-col sm:items-center sm:text-center"
                   >
                     <span
                       className={cn(
-                        "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-[12px] font-semibold transition-all duration-200",
+                        "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border text-[12px] font-semibold transition-all duration-200",
                         isCurrent
-                          ? "border-[#625BDB] bg-[#625BDB] text-white ring-4 ring-[#625BDB]/15 dark:border-[#837AF4] dark:bg-[#837AF4]"
+                          ? "border-[#111111] bg-[#111111] text-[#C9F230] ring-4 ring-[#FF4D00]/15 dark:border-[#FF5A1F] dark:bg-[#FF5A1F] dark:text-[#111111]"
                           : isDone
-                            ? "border-[#16A36A] bg-[#ECFDF5] text-[#16A36A] dark:bg-[#112D22] dark:text-[#6EE7B7]"
-                            : "border-[#E9EAF0] bg-white text-[#737789] group-hover:border-[#D7DAE5] group-hover:text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#8B90A3]",
+                            ? "border-[#127A48] bg-[#E7F6EE] text-[#127A48] dark:bg-[#0F291E] dark:text-[#6EE7B7]"
+                            : "border-[#DDD6C9] bg-white text-[#6E6A62] group-hover:border-[#111111] group-hover:text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#8A857B]",
                       )}
                     >
                       {isDone ? <Check className="h-3.5 w-3.5" /> : <Icon className="h-3.5 w-3.5" />}
@@ -140,10 +139,10 @@ export function HowItWorksStrip() {
                       className={cn(
                         "text-[12px] leading-tight transition-colors",
                         isCurrent
-                          ? "font-semibold text-[#171923] dark:text-[#F1F2F7]"
+                          ? "font-semibold text-[#111111] dark:text-[#F5F2EC]"
                           : isDone
-                            ? "font-medium text-[#16A36A] dark:text-[#6EE7B7]"
-                            : "font-medium text-[#737789] dark:text-[#8B90A3]",
+                            ? "font-medium text-[#127A48] dark:text-[#6EE7B7]"
+                            : "font-medium text-[#6E6A62] dark:text-[#8A857B]",
                       )}
                     >
                       {st.num}. {st.label}
@@ -155,7 +154,7 @@ export function HowItWorksStrip() {
           </div>
 
           {/* Stage Detail Preview */}
-          <div className="min-h-[68px] min-w-0 rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] px-3.5 py-3 sm:px-4 dark:border-[#272B3D] dark:bg-[#0F111A]">
+          <div className="min-h-[68px] min-w-0 rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] px-3.5 py-3 sm:px-4 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
             <AnimatePresence mode="wait">
               {activeIndex === 0 && (
                 <motion.div
@@ -166,10 +165,10 @@ export function HowItWorksStrip() {
                   transition={{ duration: 0.18 }}
                   className="flex flex-wrap items-center justify-between gap-2.5"
                 >
-                  <span className="max-w-full break-words rounded-lg border border-[#E9EAF0] bg-white px-3 py-1.5 text-[13px] font-medium text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]">
+                  <span className="max-w-full break-words rounded-[4px] border border-[#DDD6C9] bg-white px-3 py-1.5 text-[13px] font-medium text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC]">
                     &ldquo;Dada 10 packet Maggi ar 5 litre tel pathaben.&rdquo;
                   </span>
-                  <span className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                  <span className="text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
                     Text, voice note, handwritten slip, or PDF PO arrives
                   </span>
                 </motion.div>
@@ -184,13 +183,13 @@ export function HowItWorksStrip() {
                   transition={{ duration: 0.18 }}
                   className="flex flex-wrap items-center gap-2"
                 >
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[#625BDB]/20 bg-[#F0EFFF] px-2.5 py-0.5 text-[12px] font-medium text-[#4F48C7] dark:bg-[#232145] dark:text-[#B4B0FB]">
+                  <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#FF4D00]/30 bg-[#FFF0E8] px-2.5 py-0.5 text-[12px] font-medium text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]">
                     <Sparkles className="h-3 w-3" /> Banglish / বাংলা
                   </span>
-                  <span className="rounded-md border border-[#E9EAF0] bg-white px-2.5 py-1 text-[12.5px] font-medium text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]">
+                  <span className="rounded-[4px] border border-[#DDD6C9] bg-white px-2.5 py-1 text-[12.5px] font-medium text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC]">
                     Maggi · 10 packet
                   </span>
-                  <span className="rounded-md border border-[#E9EAF0] bg-white px-2.5 py-1 text-[12.5px] font-medium text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]">
+                  <span className="rounded-[4px] border border-[#DDD6C9] bg-white px-2.5 py-1 text-[12.5px] font-medium text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC]">
                     tel · 5 litre
                   </span>
                 </motion.div>
@@ -205,13 +204,13 @@ export function HowItWorksStrip() {
                   transition={{ duration: 0.18 }}
                   className="flex flex-wrap items-center gap-2"
                 >
-                  <span className="rounded-full border border-[#625BDB]/20 bg-[#F0EFFF] px-2.5 py-0.5 text-[12.5px] font-medium text-[#4F48C7] dark:bg-[#232145] dark:text-[#C5C1FF]">
+                  <span className="rounded-[4px] border border-[#FF4D00]/30 bg-[#FFF0E8] px-2.5 py-0.5 text-[12.5px] font-medium text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]">
                     Maggi 70g Packet × 10
                   </span>
-                  <span className="rounded-full border border-[#625BDB]/20 bg-[#F0EFFF] px-2.5 py-0.5 text-[12.5px] font-medium text-[#4F48C7] dark:bg-[#232145] dark:text-[#C5C1FF]">
+                  <span className="rounded-[4px] border border-[#FF4D00]/30 bg-[#FFF0E8] px-2.5 py-0.5 text-[12.5px] font-medium text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]">
                     Fortune Sunflower Oil 1L × 5
                   </span>
-                  <span className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                  <span className="text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
                     Maps local nicknames to SKUs or asks to clarify
                   </span>
                 </motion.div>
@@ -229,12 +228,12 @@ export function HowItWorksStrip() {
                   {["Stock ✓", "Credit ✓", "Pricing verified ✓"].map((pill) => (
                     <span
                       key={pill}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#E9EAF0] bg-white px-2.5 py-1 text-[12.5px] font-medium text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]"
+                      className="inline-flex items-center gap-1 rounded-[4px] border border-[#DDD6C9] bg-white px-2.5 py-1 text-[12.5px] font-medium text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC]"
                     >
-                      <Check className="h-3 w-3 text-[#16A36A]" /> {pill}
+                      <Check className="h-3 w-3 text-[#127A48]" /> {pill}
                     </span>
                   ))}
-                  <span className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                  <span className="text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
                     Deterministic rules verify inventory & credit limit
                   </span>
                 </motion.div>
@@ -249,10 +248,10 @@ export function HowItWorksStrip() {
                   transition={{ duration: 0.18 }}
                   className="flex flex-wrap items-center justify-between gap-2.5"
                 >
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A36A] px-3 py-1 text-[12.5px] font-semibold text-white">
+                  <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#127A48] px-3 py-1 text-[12.5px] font-semibold text-white">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Approve & reserve stock
                   </span>
-                  <span className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                  <span className="text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
                     Nothing commits until you click Approve
                   </span>
                 </motion.div>

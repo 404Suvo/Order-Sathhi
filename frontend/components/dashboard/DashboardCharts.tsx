@@ -105,7 +105,7 @@ export function OrderActivityChart({
       <CardHeader className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-[#625BDB]" />
+            <TrendingUp className="h-4 w-4 text-[#FF4D00]" />
             <CardTitle>Order Activity & Sales Overview</CardTitle>
           </div>
           <CardDescription>
@@ -115,15 +115,15 @@ export function OrderActivityChart({
           </CardDescription>
         </div>
 
-        <div className="inline-flex rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] p-0.5 dark:border-[#272B3D] dark:bg-[#0F111A]">
+        <div className="inline-flex rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-0.5 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
           <button
             type="button"
             onClick={() => setMetric("count")}
             className={cn(
-              "h-7 rounded-md px-2.5 text-[12px] font-medium transition-colors",
+              "h-7 rounded-[3px] px-2.5 text-[12px] font-medium transition-colors",
               metric === "count"
-                ? "bg-white text-[#625BDB] shadow-2xs dark:bg-[#232145] dark:text-[#C5C1FF]"
-                : "text-[#52576A] hover:text-[#171923] dark:text-[#8B90A3]",
+                ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                : "text-[#45423C] hover:text-[#111111] dark:text-[#8A857B]",
             )}
           >
             Order Volume
@@ -132,10 +132,10 @@ export function OrderActivityChart({
             type="button"
             onClick={() => setMetric("revenue")}
             className={cn(
-              "h-7 rounded-md px-2.5 text-[12px] font-medium transition-colors",
+              "h-7 rounded-[3px] px-2.5 text-[12px] font-medium transition-colors",
               metric === "revenue"
-                ? "bg-white text-[#625BDB] shadow-2xs dark:bg-[#232145] dark:text-[#C5C1FF]"
-                : "text-[#52576A] hover:text-[#171923] dark:text-[#8B90A3]",
+                ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                : "text-[#45423C] hover:text-[#111111] dark:text-[#8A857B]",
             )}
           >
             Confirmed Sales
@@ -156,24 +156,24 @@ export function OrderActivityChart({
         ) : (
           <div className="space-y-3">
             {activeCoord && (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] px-3.5 py-2 text-[12.5px] dark:border-[#272B3D] dark:bg-[#0F111A]">
-                <span className="font-medium text-[#52576A] dark:text-[#B6BAC9]">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] px-3.5 py-2 text-[12.5px] dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
+                <span className="font-code font-medium text-[#45423C] dark:text-[#B8B3A8]">
                   {activeCoord.point.label}
                 </span>
                 <div className="flex flex-wrap items-center gap-4 tabular-nums">
-                  <span className="text-[#52576A] dark:text-[#B6BAC9]">
+                  <span className="text-[#45423C] dark:text-[#B8B3A8]">
                     Orders:{" "}
-                    <strong className="font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                    <strong className="font-semibold text-[#111111] dark:text-[#F5F2EC]">
                       {activeCoord.point.orderCount}
                     </strong>
                   </span>
-                  <span className="text-[#52576A] dark:text-[#B6BAC9]">
+                  <span className="text-[#45423C] dark:text-[#B8B3A8]">
                     Confirmed:{" "}
-                    <strong className="font-semibold text-[#16A36A] dark:text-[#6EE7B7]">
+                    <strong className="font-semibold text-[#127A48] dark:text-[#6EE7B7]">
                       {formatINR(activeCoord.point.confirmedSales)}
                     </strong>
                   </span>
-                  <span className="hidden text-[#737789] sm:inline dark:text-[#8B90A3]">
+                  <span className="hidden text-[#6E6A62] sm:inline dark:text-[#8A857B]">
                     Total value: {formatINR(activeCoord.point.totalValue)}
                   </span>
                 </div>
@@ -188,13 +188,12 @@ export function OrderActivityChart({
                 aria-label="Order activity over time chart"
               >
                 <defs>
-                  <linearGradient id="stripeAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#625BDB" stopOpacity="0.18" />
-                    <stop offset="100%" stopColor="#625BDB" stopOpacity="0.01" />
+                  <linearGradient id="saathiAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#FF4D00" stopOpacity="0.01" />
                   </linearGradient>
                 </defs>
 
-                {/* Horizontal Gridlines */}
                 {yTicks.map((tick) => (
                   <g key={tick.y}>
                     <line
@@ -204,45 +203,43 @@ export function OrderActivityChart({
                       y2={tick.y}
                       stroke="currentColor"
                       strokeDasharray="3 3"
-                      className="text-[#E9EAF0] dark:text-[#272B3D]"
+                      className="text-[#DDD6C9] dark:text-[#2A2A26]"
                     />
                     <text
                       x={padL - 8}
                       y={tick.y + 4}
                       textAnchor="end"
-                      className="fill-[#737789] text-[10.5px] tabular-nums dark:fill-[#8B90A3]"
+                      className="fill-[#6E6A62] text-[10.5px] tabular-nums dark:fill-[#8A857B]"
                     >
                       {tick.label}
                     </text>
                   </g>
                 ))}
 
-                {/* Single-day bar fallback or multi-day area + line */}
                 {coords.length === 1 ? (
                   <rect
                     x={coords[0].x - 24}
                     y={coords[0].y}
                     width={48}
                     height={Math.max(4, padT + plotH - coords[0].y)}
-                    rx={6}
-                    fill="#625BDB"
-                    fillOpacity={0.85}
+                    rx={3}
+                    fill="#FF4D00"
+                    fillOpacity={0.9}
                   />
                 ) : (
                   <>
-                    <path d={areaPath} fill="url(#stripeAreaGrad)" />
+                    <path d={areaPath} fill="url(#saathiAreaGrad)" />
                     <path
                       d={linePath}
                       fill="none"
-                      stroke="#625BDB"
-                      strokeWidth="2.25"
+                      stroke="#FF4D00"
+                      strokeWidth="2.4"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
                   </>
                 )}
 
-                {/* Hover vertical guide & data points */}
                 {coords.map((c, idx) => {
                   const isHovered = hoverIdx === idx || (hoverIdx === null && idx === coords.length - 1);
                   return (
@@ -265,7 +262,7 @@ export function OrderActivityChart({
                           y1={padT}
                           x2={c.x}
                           y2={padT + plotH}
-                          stroke="#625BDB"
+                          stroke="#111111"
                           strokeOpacity={0.25}
                           strokeDasharray="2 2"
                         />
@@ -273,16 +270,16 @@ export function OrderActivityChart({
                       <circle
                         cx={c.x}
                         cy={c.y}
-                        r={isHovered ? 5 : 3.5}
-                        fill={isHovered ? "#625BDB" : "#FFFFFF"}
-                        stroke="#625BDB"
+                        r={isHovered ? 5.5 : 3.5}
+                        fill={isHovered ? "#111111" : "#FFFFFF"}
+                        stroke="#FF4D00"
                         strokeWidth={2}
                       />
                       <text
                         x={c.x}
                         y={height - 10}
                         textAnchor="middle"
-                        className="fill-[#737789] text-[11px] font-medium dark:fill-[#8B90A3]"
+                        className="fill-[#6E6A62] text-[11px] font-medium dark:fill-[#8A857B]"
                       >
                         {c.point.label}
                       </text>
@@ -308,14 +305,13 @@ export function OrderStatusDonut({
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
 
   const segments = useMemo(() => {
-    const raw = [
-      { key: "confirmed", label: "Confirmed", count: stats?.confirmed_orders ?? 0, color: "#16A36A" },
-      { key: "pending", label: "Waiting approval", count: stats?.pending_approvals ?? 0, color: "#625BDB" },
-      { key: "clarify", label: "Needs reply", count: stats?.needs_clarification ?? 0, color: "#E5A33D" },
-      { key: "held", label: "On hold", count: stats?.orders_on_hold ?? 0, color: "#E45B66" },
-      { key: "rejected", label: "Rejected", count: stats?.rejected_orders ?? 0, color: "#94A3B8" },
+    return [
+      { key: "confirmed", label: "Confirmed", count: stats?.confirmed_orders ?? 0, color: "#127A48" },
+      { key: "pending", label: "Waiting approval", count: stats?.pending_approvals ?? 0, color: "#FF4D00" },
+      { key: "clarify", label: "Needs reply", count: stats?.needs_clarification ?? 0, color: "#D97706" },
+      { key: "held", label: "On hold", count: stats?.orders_on_hold ?? 0, color: "#C92A2A" },
+      { key: "rejected", label: "Rejected", count: stats?.rejected_orders ?? 0, color: "#6E6A62" },
     ];
-    return raw;
   }, [stats]);
 
   const total = segments.reduce((sum, s) => sum + s.count, 0);
@@ -347,7 +343,7 @@ export function OrderStatusDonut({
     <Card className="h-full min-w-0 overflow-hidden">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <PieChartIcon className="h-4 w-4 text-[#625BDB]" />
+          <PieChartIcon className="h-4 w-4 text-[#FF4D00]" />
           <CardTitle>Order Status Distribution</CardTitle>
         </div>
         <CardDescription>Real-time breakdown across current order lifecycle</CardDescription>
@@ -372,7 +368,7 @@ export function OrderStatusDonut({
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="14"
-                  className="text-[#F5F6FA] dark:text-[#1E2232]"
+                  className="text-[#FAF8F4] dark:text-[#1E1E1B]"
                 />
                 {arcs.map((arc) => (
                   <circle
@@ -393,10 +389,10 @@ export function OrderStatusDonut({
                 ))}
               </svg>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                <span className="font-display text-2xl font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                <span className="font-display text-2xl font-bold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                   {activeSegment ? activeSegment.count : total}
                 </span>
-                <span className="text-[11px] font-medium text-[#737789] dark:text-[#8B90A3]">
+                <span className="text-[11px] font-medium text-[#6E6A62] dark:text-[#8A857B]">
                   {activeSegment ? activeSegment.label : "Total orders"}
                 </span>
               </div>
@@ -411,25 +407,25 @@ export function OrderStatusDonut({
                     onMouseEnter={() => setHoveredKey(s.key)}
                     onMouseLeave={() => setHoveredKey(null)}
                     className={cn(
-                      "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] transition-colors",
-                      hoveredKey === s.key && "bg-[#F5F6FA] dark:bg-[#1E2232]",
+                      "flex items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 text-[12.5px] transition-colors",
+                      hoveredKey === s.key && "bg-[#FAF8F4] dark:bg-[#1E1E1B]",
                     )}
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        className="h-2.5 w-2.5 shrink-0 rounded-[2px]"
                         style={{ backgroundColor: s.color }}
                         aria-hidden="true"
                       />
-                      <span className="truncate font-medium text-[#52576A] dark:text-[#B6BAC9]">
+                      <span className="truncate font-medium text-[#45423C] dark:text-[#B8B3A8]">
                         {s.label}
                       </span>
                     </div>
                     <div className="flex shrink-0 items-center gap-2 tabular-nums">
-                      <span className="font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                      <span className="font-semibold text-[#111111] dark:text-[#F5F2EC]">
                         {s.count}
                       </span>
-                      <span className="w-9 text-right text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                      <span className="font-code w-9 text-right text-[11px] text-[#6E6A62] dark:text-[#8A857B]">
                         {pct}%
                       </span>
                     </div>
@@ -463,11 +459,11 @@ export function OrderProcessingFunnel({
     const approved = Math.max(countStep("ORDER_APPROVED"), stats?.confirmed_orders ?? 0);
 
     return [
-      { key: "received", label: "Messages received", count: received, color: "bg-[#837AF4]" },
-      { key: "understood", label: "Orders understood", count: understood, color: "bg-[#625BDB]" },
-      { key: "matched", label: "Products matched", count: matched, color: "bg-[#625BDB]" },
-      { key: "checked", label: "Orders verified", count: checked, color: "bg-[#3B82F6]" },
-      { key: "approved", label: "Orders approved", count: approved, color: "bg-[#16A36A]" },
+      { key: "received", label: "Messages received", count: received, color: "bg-[#111111] dark:bg-[#F5F2EC]" },
+      { key: "understood", label: "Orders understood", count: understood, color: "bg-[#FF4D00]" },
+      { key: "matched", label: "Products matched", count: matched, color: "bg-[#FF703B]" },
+      { key: "checked", label: "Orders verified", count: checked, color: "bg-[#1E4ED8]" },
+      { key: "approved", label: "Orders approved", count: approved, color: "bg-[#127A48]" },
     ];
   }, [activityLogs, stats]);
 
@@ -478,7 +474,7 @@ export function OrderProcessingFunnel({
     <Card className="h-full min-w-0 overflow-hidden">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <BarChart3 className="h-4 w-4 text-[#625BDB]" />
+          <BarChart3 className="h-4 w-4 text-[#FF4D00]" />
           <CardTitle>Order Processing Activity</CardTitle>
         </div>
         <CardDescription>Pipeline throughput recorded from backend audit logs</CardDescription>
@@ -499,16 +495,16 @@ export function OrderProcessingFunnel({
               return (
                 <div key={stage.key} className="space-y-1.5">
                   <div className="flex items-center justify-between text-[12.5px]">
-                    <span className="font-medium text-[#52576A] dark:text-[#B6BAC9]">
+                    <span className="font-medium text-[#45423C] dark:text-[#B8B3A8]">
                       {stage.label}
                     </span>
-                    <span className="font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                    <span className="font-code font-semibold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                       {stage.count}
                     </span>
                   </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-[#F5F6FA] dark:bg-[#1E2232]">
+                  <div className="h-2 w-full overflow-hidden rounded-[2px] bg-[#EAE4D9] dark:bg-[#2A2A26]">
                     <div
-                      className={cn("h-full rounded-full transition-all duration-300", stage.color)}
+                      className={cn("h-full rounded-[2px] transition-all duration-300", stage.color)}
                       style={{ width: `${stage.count === 0 ? 0 : Math.max(6, pct)}%` }}
                     />
                   </div>

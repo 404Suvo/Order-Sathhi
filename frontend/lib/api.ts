@@ -28,8 +28,8 @@ async function performFetch(url: string, init?: RequestInit): Promise<Response> 
       API_BASE_URL.includes("localhost") || API_BASE_URL.includes("127.0.0.1");
     throw new Error(
       isLocal
-        ? `Cannot reach OrderSaathi backend at ${API_BASE_URL} (${detail}). Start FastAPI with: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload`
-        : `Cannot reach OrderSaathi backend at ${API_BASE_URL} (${detail}). Please verify the backend deployment and NEXT_PUBLIC_API_URL.`,
+        ? `Cannot reach OrderSathhi backend at ${API_BASE_URL} (${detail}). Start FastAPI with: uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload`
+        : `Cannot reach OrderSathhi backend at ${API_BASE_URL} (${detail}). Please verify the backend deployment and NEXT_PUBLIC_API_URL.`,
     );
   }
 }

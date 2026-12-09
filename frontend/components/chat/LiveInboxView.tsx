@@ -393,29 +393,29 @@ export function LiveInboxView() {
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left Pane: Shop List */}
         <Card className={cn("flex min-w-0 flex-col overflow-hidden lg:col-span-4 lg:h-[680px]", mobileShowChat ? "hidden lg:flex" : "flex")}>
-          <div className="space-y-3 border-b border-[#E9EAF0] px-4 py-3.5 dark:border-[#272B3D]">
+          <div className="space-y-3 border-b border-[#DDD6C9] px-4 py-3.5 dark:border-[#2A2A26]">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-display text-[15px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                <h2 className="font-display text-[15px] font-bold text-[#111111] dark:text-[#F5F2EC]">
                   Retailer shops
                 </h2>
-                <p className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                <p className="text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
                   {retailers.length} registered accounts
                 </p>
               </div>
             </div>
             <div className="relative">
-              <Search className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-[#737789]" />
+              <Search className="pointer-events-none absolute top-2.5 left-3 h-3.5 w-3.5 text-[#6E6A62]" />
               <Input
                 value={retailerSearch}
                 onChange={(e) => setRetailerSearch(e.target.value)}
                 placeholder="Filter shops..."
-                className="min-h-[36px] bg-[#F5F6FA] py-1.5 pl-8.5 text-[13px]"
+                className="min-h-[36px] bg-[#FAF8F4] py-1.5 pl-8.5 text-[13px]"
               />
             </div>
           </div>
 
-          <div className="flex-1 divide-y divide-[#E9EAF0] overflow-y-auto dark:divide-[#272B3D]">
+          <div className="flex-1 divide-y divide-[#DDD6C9] overflow-y-auto dark:divide-[#2A2A26]">
             {loadingList ? (
               <div className="p-4">
                 <SkeletonRow />
@@ -423,7 +423,7 @@ export function LiveInboxView() {
                 <SkeletonRow />
               </div>
             ) : filteredRetailers.length === 0 ? (
-              <p className="p-5 text-center text-[13px] text-[#737789]">No matching shops.</p>
+              <p className="p-5 text-center text-[13px] text-[#6E6A62]">No matching shops.</p>
             ) : (
               filteredRetailers.map((r) => {
                 const selected = selectedRetailerId === r.id;
@@ -452,34 +452,34 @@ export function LiveInboxView() {
                       setMobileShowChat(true);
                     }}
                     className={cn(
-                      "flex min-h-[76px] w-full items-start gap-3 px-4 py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#625BDB]",
+                      "flex min-h-[76px] w-full items-start gap-3 px-4 py-3.5 text-left transition-colors focus-visible:outline-2 focus-visible:outline-[#FF4D00]",
                       selected
-                        ? "bg-[#F0EFFF]/80 dark:bg-[#232145]"
-                        : "hover:bg-[#F7F8FC] dark:hover:bg-[#1E2232]",
+                        ? "border-l-[3px] border-l-[#FF4D00] bg-[#FAF8F4] dark:bg-[#1E1E1B]"
+                        : "hover:bg-[#FAF8F4] dark:hover:bg-[#1E1E1B]",
                     )}
                   >
                     <div
                       className={cn(
-                        "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold",
+                        "mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] text-[13px] font-bold",
                         selected
-                          ? "bg-[#625BDB] text-white dark:bg-[#837AF4]"
-                          : "bg-[#F5F6FA] text-[#171923] dark:bg-[#1E2232] dark:text-[#B6BAC9]",
+                          ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                          : "border border-[#DDD6C9] bg-[#FAF8F4] text-[#111111] dark:border-[#2A2A26] dark:bg-[#1E1E1B] dark:text-[#B8B3A8]",
                       )}
                     >
                       {initials}
                     </div>
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate text-[13.5px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                        <span className="truncate text-[13.5px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                           {r.shop_name}
                         </span>
-                        <span className="shrink-0 text-[11px] text-[#737789] dark:text-[#8B90A3]">
+                        <span className="shrink-0 text-[11px] text-[#6E6A62] dark:text-[#8A857B]">
                           {lastMsg ? formatRelativeTime(lastMsg.timestamp) : langChip.short}
                         </span>
                       </div>
                       <p
                         className={cn(
-                          "truncate text-[12.5px] text-[#52576A] dark:text-[#B6BAC9]",
+                          "truncate text-[12.5px] text-[#45423C] dark:text-[#B8B3A8]",
                           hasIndicScript(previewText) && "font-indic",
                         )}
                       >
@@ -499,7 +499,7 @@ export function LiveInboxView() {
                             {getStatusLabel(latestOrd.status).label}
                           </Badge>
                         ) : (
-                          <span className="text-[11px] text-[#737789] dark:text-[#8B90A3]">
+                          <span className="text-[11px] text-[#6E6A62] dark:text-[#8A857B]">
                             Avail {formatINR(r.available_credit)}
                           </span>
                         )}
@@ -520,21 +520,21 @@ export function LiveInboxView() {
           )}
         >
           {/* Chat Header */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9EAF0] bg-white px-5 py-3.5 dark:border-[#272B3D] dark:bg-[#161925]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD6C9] bg-white px-5 py-3.5 dark:border-[#2A2A26] dark:bg-[#141413]">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileShowChat(false)}
                 aria-label="Back to retailer list"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E9EAF0] text-[#171923] lg:hidden dark:border-[#272B3D] dark:text-[#F1F2F7]"
+                className="flex h-9 w-9 items-center justify-center rounded-[5px] border border-[#DDD6C9] text-[#111111] lg:hidden dark:border-[#2A2A26] dark:text-[#F5F2EC]"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
               <div>
-                <h2 className="font-display text-[15px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                <h2 className="font-display text-[15px] font-bold text-[#111111] dark:text-[#F5F2EC]">
                   {activeRetailer?.shop_name || "Select a shop"}
                 </h2>
-                <p className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                <p className="text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
                   {activeRetailer
                     ? `${activeRetailer.phone} · ${getLanguageChip(activeRetailer.preferred_language).full} · Avail credit ${formatINR(activeRetailer.available_credit)}`
                     : "Pick a retailer from the left"}
@@ -550,10 +550,10 @@ export function LiveInboxView() {
                     setClarifyOrderId(isClarifyingActive ? null : activeClarificationOrder.order_id)
                   }
                   className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-0.5 text-[12px] font-medium transition-colors",
                     isClarifyingActive
-                      ? "border-[#E5A33D]/50 bg-[#FEF8EC] text-[#9C6610] dark:bg-[#2A2112] dark:text-[#FCD34D]"
-                      : "border-[#E9EAF0] bg-[#F5F6FA] text-[#52576A] hover:border-[#625BDB]/40 dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#B6BAC9]",
+                      ? "border-[#FF4D00] bg-[#FFF0E8] text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]"
+                      : "border-[#DDD6C9] bg-[#FAF8F4] text-[#45423C] hover:border-[#111111] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#B8B3A8]",
                   )}
                 >
                   {isClarifyingActive
@@ -573,7 +573,7 @@ export function LiveInboxView() {
           </div>
 
           {/* Messages Stream */}
-          <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#F7F8FC] p-4 sm:p-5 dark:bg-[#0F111A]">
+          <div className="flex-1 space-y-3.5 overflow-y-auto bg-[#FAF8F4] p-4 sm:p-5 dark:bg-[#0B0B0A]">
             {loadingThread && messages.length === 0 ? (
               <div className="space-y-3">
                 <SkeletonRow />
@@ -603,20 +603,20 @@ export function LiveInboxView() {
                   <div key={m.id} className={cn("flex", isOutbound ? "justify-end" : "justify-start")}>
                     <div
                       className={cn(
-                        "max-w-[92%] rounded-xl border px-4 py-3 shadow-2xs sm:max-w-[78%]",
+                        "max-w-[92%] rounded-[6px] border px-4 py-3 shadow-2xs sm:max-w-[78%]",
                         isOutbound
-                          ? "rounded-br-xs border-[#625BDB]/20 bg-[#F0EFFF] text-[#171923] dark:border-[#837AF4]/30 dark:bg-[#232145] dark:text-[#F1F2F7]"
-                          : "rounded-bl-xs border-[#E9EAF0] bg-white text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]",
+                          ? "border-[#111111] bg-[#111111] text-[#F5F2EC] dark:border-[#3F3E39]"
+                          : "border-[#DDD6C9] bg-white text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC]",
                       )}
                     >
                       <div className="mb-2 flex flex-wrap items-center gap-2">
                         <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold">
                           <MessageTypeIcon type={m.input_type} />
-                          {isOutbound ? "OrderSaathi" : activeRetailer?.name || "Retailer"}
+                          {isOutbound ? "OrderSathhi" : activeRetailer?.name || "Retailer"}
                         </span>
                         <Badge variant="neutral">{langChip.short}</Badge>
                         {isOutbound ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2 py-0.5 text-[12px] font-medium text-[#16A36A] dark:bg-black/25 dark:text-[#6EE7B7]">
+                          <span className="inline-flex items-center gap-1 rounded-[3px] bg-[#C9F230]/15 px-2 py-0.5 font-code text-[11px] font-medium text-[#C9F230]">
                             <ShieldCheck className="h-3 w-3" />
                             {statusInfo.label}
                           </span>
@@ -632,7 +632,7 @@ export function LiveInboxView() {
                         <img
                           src={mediaUrl(m.original_content)}
                           alt="Uploaded handwritten order slip"
-                          className="mb-3 max-h-56 rounded-lg border border-[#E9EAF0] bg-white object-contain"
+                          className="mb-3 max-h-56 rounded-[4px] border border-[#DDD6C9] bg-white object-contain"
                         />
                       )}
                       {m.input_type === "audio" && m.media_filename && (
@@ -643,7 +643,7 @@ export function LiveInboxView() {
                           href={mediaUrl(m.original_content)}
                           target="_blank"
                           rel="noreferrer"
-                          className="mb-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#625BDB] underline dark:text-[#A29BFA]"
+                          className="mb-2 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FF4D00] underline"
                         >
                           <FileText className="h-4 w-4" /> Open uploaded Purchase Order PDF
                         </a>
@@ -664,14 +664,14 @@ export function LiveInboxView() {
                           onClick={() =>
                             setExpandedMessages((prev) => ({ ...prev, [m.id]: !prev[m.id] }))
                           }
-                          className="mt-1.5 text-[12.5px] font-medium text-[#625BDB] hover:underline dark:text-[#A29BFA]"
+                          className="mt-1.5 text-[12.5px] font-medium text-[#FF4D00] hover:underline"
                         >
                           {expanded ? "Show less" : "Show full message"}
                         </button>
                       )}
 
                       {canRetry && (
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E5A33D]/30 bg-[#FEF8EC] px-3 py-2 text-[12.5px] text-[#9C6610] dark:bg-[#2A2112] dark:text-[#FCD34D]">
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[#A65B00]/30 bg-[#FEF3DC] px-3 py-2 text-[12.5px] text-[#8F4D00] dark:bg-[#281F0D] dark:text-[#FCD34D]">
                           <span className="flex items-center gap-1.5">
                             <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                             <span>{m.error_message || "Message saved safely — ready to retry."}</span>
@@ -691,14 +691,14 @@ export function LiveInboxView() {
 
                       {/* Parsed Order Lines */}
                       {parsedItems.length > 0 && (
-                        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#E9EAF0] pt-2.5 dark:border-[#272B3D]">
-                          <span className="inline-flex items-center gap-1 text-[12px] font-medium text-[#625BDB] dark:text-[#A29BFA]">
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#DDD6C9] pt-2.5 dark:border-[#2A2A26]">
+                          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#C93800] dark:text-[#FF8A5C]">
                             <Sparkles className="h-3 w-3" /> AI read:
                           </span>
                           {parsedItems.map((it, idx) => (
                             <span
                               key={`${m.id}-item-${idx}`}
-                              className="rounded-full border border-[#625BDB]/20 bg-[#F0EFFF] px-2.5 py-0.5 text-[12px] font-medium text-[#4F48C7] dark:bg-[#232145] dark:text-[#C5C1FF]"
+                              className="rounded-[4px] border border-[#FF4D00]/30 bg-[#FFF0E8] px-2.5 py-0.5 text-[12px] font-medium text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]"
                             >
                               {it.mentioned_name || "Item"}
                               {it.quantity ? ` × ${it.quantity}` : ""}
@@ -708,12 +708,15 @@ export function LiveInboxView() {
                         </div>
                       )}
 
-                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#737789] dark:text-[#8B90A3]">
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#8A857B]">
                         <span>{formatDateTime(m.timestamp)}</span>
                         {m.order_id && (
                           <Link
                             href={`/orders/${m.order_id}`}
-                            className="font-code font-medium text-[#625BDB] hover:underline dark:text-[#A29BFA]"
+                            className={cn(
+                              "font-code font-semibold hover:underline",
+                              isOutbound ? "text-[#C9F230]" : "text-[#FF4D00]",
+                            )}
                           >
                             {m.order_id}
                           </Link>
@@ -727,15 +730,15 @@ export function LiveInboxView() {
           </div>
 
           {/* Composer Bar */}
-          <div className="space-y-3 border-t border-[#E9EAF0] bg-white p-4 dark:border-[#272B3D] dark:bg-[#161925]">
-            {error && <p className="text-[13px] font-medium text-[#E45B66]">{error}</p>}
+          <div className="space-y-3 border-t border-[#DDD6C9] bg-white p-4 dark:border-[#2A2A26] dark:bg-[#141413]">
+            {error && <p className="text-[13px] font-medium text-[#C92A2A]">{error}</p>}
 
             <form onSubmit={handleSendText} className="flex flex-wrap gap-2 sm:flex-nowrap">
               <Select
                 value={languageHint}
                 onChange={(e) => setLanguageHint(e.target.value)}
                 aria-label="Message language hint"
-                className="bg-[#F5F6FA] text-[13px]"
+                className="bg-[#FAF8F4] text-[13px]"
               >
                 <option value="auto">Auto language</option>
                 <option value="bn">বাংলা (bn)</option>
@@ -752,7 +755,7 @@ export function LiveInboxView() {
                 }
                 className="flex-1"
               />
-              <Button type="submit" disabled={sending || !textInput.trim()}>
+              <Button type="submit" variant="primary" disabled={sending || !textInput.trim()}>
                 <Send className="h-3.5 w-3.5" />
                 <span>{sending ? "Sending..." : "Send"}</span>
               </Button>
@@ -761,7 +764,7 @@ export function LiveInboxView() {
             {/* Attachment & Technical Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] p-0.5 dark:border-[#272B3D] dark:bg-[#0F111A]">
+                <div className="flex rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-0.5 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
                   {(
                     [
                       { k: "image", label: "Photo", icon: ImageIcon },
@@ -777,10 +780,10 @@ export function LiveInboxView() {
                         setSelectedFile(null);
                       }}
                       className={cn(
-                        "flex h-8 items-center gap-1.5 rounded-md px-2.5 text-[12.5px] font-medium transition-colors",
+                        "flex h-8 items-center gap-1.5 rounded-[3px] px-2.5 text-[12.5px] font-medium transition-colors",
                         uploadKind === k
-                          ? "bg-[#625BDB] text-white dark:bg-[#837AF4]"
-                          : "text-[#52576A] hover:text-[#171923] dark:text-[#8B90A3]",
+                          ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                          : "text-[#45423C] hover:text-[#111111] dark:text-[#8A857B]",
                       )}
                     >
                       <Icon className="h-3.5 w-3.5" />
@@ -789,7 +792,7 @@ export function LiveInboxView() {
                   ))}
                 </div>
 
-                <label className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-[#E9EAF0] bg-white px-3 text-[12.5px] font-medium text-[#171923] transition-colors hover:bg-[#F5F6FA] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7]">
+                <label className="inline-flex h-9 cursor-pointer items-center rounded-[5px] border border-[#DDD6C9] bg-white px-3 text-[12.5px] font-medium text-[#111111] transition-colors hover:border-[#111111] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC]">
                   <span className="max-w-[160px] truncate">
                     {selectedFile ? selectedFile.name : `Choose ${uploadKind}`}
                   </span>
@@ -821,7 +824,7 @@ export function LiveInboxView() {
               <button
                 type="button"
                 onClick={() => setShowTechnicalDetails((s) => !s)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[#737789] transition-colors hover:bg-[#F5F6FA] hover:text-[#171923] dark:text-[#8B90A3] dark:hover:bg-[#1E2232]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-[4px] px-2.5 text-[12.5px] font-medium text-[#6E6A62] transition-colors hover:bg-[#FAF8F4] hover:text-[#111111] dark:text-[#8A857B] dark:hover:bg-[#1E1E1B]"
               >
                 <Code2 className="h-3.5 w-3.5" />
                 <span>{showTechnicalDetails ? "Hide technical details" : "Technical details"}</span>
@@ -830,7 +833,7 @@ export function LiveInboxView() {
             </div>
 
             {showTechnicalDetails && (
-              <div className="grid gap-4 rounded-xl border border-[#E9EAF0] bg-[#F7F8FC] p-4 sm:grid-cols-2 dark:border-[#272B3D] dark:bg-[#0F111A]">
+              <div className="grid gap-4 rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-4 sm:grid-cols-2 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
                 <div>
                   <div className="mb-1.5 flex items-center gap-1.5 text-[12.5px] font-semibold">
                     <span>Engine & order summary</span>
@@ -848,31 +851,31 @@ export function LiveInboxView() {
                           </Badge>
                         ) : null}
                       </div>
-                      <pre className="font-code max-h-40 overflow-auto rounded-lg border border-[#E9EAF0] bg-white p-2.5 text-[12px] dark:border-[#272B3D] dark:bg-[#161925]">
+                      <pre className="font-code max-h-40 overflow-auto rounded-[4px] border border-[#DDD6C9] bg-white p-2.5 text-[12px] dark:border-[#2A2A26] dark:bg-[#141413]">
                         {JSON.stringify(latestResponse.provider_status, null, 2)}
                       </pre>
                     </div>
                   ) : (
-                    <p className="text-[12.5px] text-[#737789]">Send a message in this view to inspect execution status.</p>
+                    <p className="text-[12.5px] text-[#6E6A62]">Send a message in this view to inspect execution status.</p>
                   )}
                 </div>
 
                 <div>
                   <p className="mb-1.5 text-[12.5px] font-semibold">Raw extracted order payload</p>
                   {latestExtraction ? (
-                    <pre className="font-code max-h-44 overflow-auto rounded-lg border border-[#E9EAF0] bg-white p-2.5 text-[12px] dark:border-[#272B3D] dark:bg-[#161925]">
+                    <pre className="font-code max-h-44 overflow-auto rounded-[4px] border border-[#DDD6C9] bg-white p-2.5 text-[12px] dark:border-[#2A2A26] dark:bg-[#141413]">
                       {JSON.stringify(latestExtraction, null, 2)}
                     </pre>
                   ) : (
-                    <p className="text-[12.5px] text-[#737789]">No extracted payload recorded yet.</p>
+                    <p className="text-[12.5px] text-[#6E6A62]">No extracted payload recorded yet.</p>
                   )}
                 </div>
               </div>
             )}
 
             {orders.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 border-t border-[#E9EAF0] pt-3 dark:border-[#272B3D]">
-                <span className="text-[12.5px] font-medium text-[#737789] dark:text-[#8B90A3]">
+              <div className="flex flex-wrap items-center gap-2 border-t border-[#DDD6C9] pt-3 dark:border-[#2A2A26]">
+                <span className="text-[12.5px] font-medium text-[#6E6A62] dark:text-[#8A857B]">
                   Shop orders:
                 </span>
                 {orders.slice(0, 4).map((o) => {
@@ -882,7 +885,7 @@ export function LiveInboxView() {
                     <Link
                       key={o.order_id}
                       href={`/orders/${o.order_id}`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] px-2.5 py-1 text-[12.5px] transition-colors hover:border-[#D7DAE5] hover:bg-white dark:border-[#272B3D] dark:bg-[#0F111A]"
+                      className="inline-flex items-center gap-2 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2.5 py-1 text-[12.5px] transition-colors hover:border-[#111111] hover:bg-white dark:border-[#2A2A26] dark:bg-[#0B0B0A]"
                     >
                       <span className="font-code font-medium">{o.order_id}</span>
                       <Badge variant={statusInfo.tone}>{statusInfo.label}</Badge>

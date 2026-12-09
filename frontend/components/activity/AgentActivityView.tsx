@@ -152,20 +152,20 @@ export function AgentActivityView() {
     if (providerMode === "real_inference") {
       return {
         nodeClass:
-          "border-[#625BDB]/30 bg-[#F0EFFF] text-[#625BDB] dark:border-[#837AF4]/40 dark:bg-[#232145] dark:text-[#B4B0FB]",
+          "border-[#FF4D00]/40 bg-[#FFF0E8] text-[#C93800] dark:border-[#FF5A1F]/45 dark:bg-[#2A180F] dark:text-[#FF8A5C]",
         Icon: Sparkles,
       };
     }
     if (providerMode === "deterministic") {
       return {
         nodeClass:
-          "border-[#16A36A]/30 bg-[#ECFDF5] text-[#16A36A] dark:border-[#34D399]/40 dark:bg-[#112D22] dark:text-[#6EE7B7]",
+          "border-[#127A48]/35 bg-[#E7F6EE] text-[#127A48] dark:border-[#34D399]/40 dark:bg-[#0F291E] dark:text-[#6EE7B7]",
         Icon: ShieldCheck,
       };
     }
     return {
       nodeClass:
-        "border-[#E5A33D]/40 bg-[#FEF8EC] text-[#9C6610] dark:border-[#FBBF24]/40 dark:bg-[#2A2112] dark:text-[#FCD34D]",
+        "border-[#A65B00]/40 bg-[#FEF3DC] text-[#8F4D00] dark:border-[#FBBF24]/40 dark:bg-[#281F0D] dark:text-[#FCD34D]",
       Icon: AlertTriangle,
     };
   };
@@ -202,10 +202,10 @@ export function AgentActivityView() {
                   aria-selected={active}
                   onClick={() => setFilter(c.key)}
                   className={cn(
-                    "rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition-colors",
+                    "rounded-[5px] border px-3 py-1.5 text-[12.5px] font-medium transition-colors",
                     active
-                      ? "border-[#625BDB] bg-[#625BDB] text-white dark:border-[#837AF4] dark:bg-[#837AF4]"
-                      : "border-[#E9EAF0] bg-[#F5F6FA] text-[#52576A] hover:bg-white hover:text-[#171923] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#B6BAC9]",
+                      ? "border-[#111111] bg-[#111111] text-[#C9F230] dark:border-[#FF5A1F] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                      : "border-[#DDD6C9] bg-[#FAF8F4] text-[#45423C] hover:border-[#111111] hover:text-[#111111] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#B8B3A8]",
                   )}
                 >
                   {c.label}
@@ -214,8 +214,8 @@ export function AgentActivityView() {
             })}
           </div>
 
-          <div className="flex items-center gap-2 text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
-            <span className="font-medium tabular-nums">
+          <div className="flex items-center gap-2 text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
+            <span className="font-code font-medium tabular-nums">
               {filteredLogs.length} step{filteredLogs.length === 1 ? "" : "s"} across{" "}
               {groupedByOrder.length} order{groupedByOrder.length === 1 ? "" : "s"}
             </span>
@@ -260,25 +260,25 @@ export function AgentActivityView() {
             return (
               <StaggerItem key={orderId} index={groupIdx}>
                 <Card>
-                  <CardHeader className="flex flex-wrap items-center justify-between gap-3 bg-[#F7F8FC]/70 py-3.5 dark:bg-[#0F111A]/60">
+                  <CardHeader className="flex flex-wrap items-center justify-between gap-3 bg-[#FAF8F4] py-3.5 dark:bg-[#0B0B0A]">
                     <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+                      <span className="font-code text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                         {isOrderGroup ? "Order trace" : "System activity"}
                       </span>
                       {isOrderGroup ? (
                         <Link
                           href={`/orders/${orderId}`}
-                          className="font-code inline-flex items-center gap-1 text-[13px] font-semibold text-[#625BDB] hover:underline dark:text-[#A29BFA]"
+                          className="font-code inline-flex items-center gap-1 text-[13px] font-semibold text-[#FF4D00] hover:underline"
                         >
                           {orderId}
                           <ExternalLink className="h-3 w-3" />
                         </Link>
                       ) : (
-                        <span className="text-[13px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                        <span className="text-[13px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                           {orderId}
                         </span>
                       )}
-                      <Badge variant="neutral" className="tabular-nums">
+                      <Badge variant="neutral" className="font-code tabular-nums">
                         {groupLogs.length} step{groupLogs.length === 1 ? "" : "s"}
                       </Badge>
                     </div>
@@ -305,7 +305,7 @@ export function AgentActivityView() {
                         </div>
                       )}
                       {latestStep && (
-                        <span className="text-[12px] text-[#737789] dark:text-[#8B90A3]">
+                        <span className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">
                           Updated {formatRelativeTime(latestStep.created_at)}
                         </span>
                       )}
@@ -316,7 +316,7 @@ export function AgentActivityView() {
                     <div className="relative space-y-4 pl-8">
                       <div
                         aria-hidden="true"
-                        className="absolute top-2 bottom-2 left-[11px] w-px bg-[#E9EAF0] dark:bg-[#272B3D]"
+                        className="absolute top-2 bottom-2 left-[11px] w-px bg-[#DDD6C9] dark:bg-[#2A2A26]"
                       />
 
                       {orderedSteps.map((log) => {
@@ -330,27 +330,27 @@ export function AgentActivityView() {
                           <div key={log.id} className="relative">
                             <span
                               className={cn(
-                                "absolute top-1 -left-8 flex h-6 w-6 items-center justify-center rounded-full border",
+                                "absolute top-1 -left-8 flex h-6 w-6 items-center justify-center rounded-[4px] border",
                                 style.nodeClass,
                               )}
                             >
                               <StepIcon className="h-3 w-3" />
                             </span>
 
-                            <div className="rounded-xl border border-[#E9EAF0] bg-white px-4 py-3.5 transition-colors hover:border-[#D7DAE5] dark:border-[#272B3D] dark:bg-[#0F111A] dark:hover:border-[#353B52]">
+                            <div className="rounded-[5px] border border-[#DDD6C9] bg-white px-4 py-3.5 transition-colors hover:border-[#111111] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:hover:border-[#3F3E39]">
                               <div className="flex flex-wrap items-center justify-between gap-2">
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <span className="text-[14px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                                  <span className="text-[14px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                                     {getStepLabel(log.step_name)}
                                   </span>
                                   <Badge variant={provider.tone}>{provider.label}</Badge>
                                 </div>
-                                <span className="text-[12px] text-[#737789] dark:text-[#8B90A3]">
+                                <span className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">
                                   {formatRelativeTime(log.created_at)}
                                 </span>
                               </div>
 
-                              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#52576A] dark:text-[#B6BAC9]">
+                              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[#45423C] dark:text-[#B8B3A8]">
                                 {formatPlainAuditSummary(log)}
                               </p>
 
@@ -359,10 +359,10 @@ export function AgentActivityView() {
                                   {highlights.map((h) => (
                                     <span
                                       key={`${log.id}-${h.label}`}
-                                      className="inline-flex items-center gap-1 rounded-md border border-[#E9EAF0] bg-[#F7F8FC] px-2 py-0.5 text-[11.5px] text-[#52576A] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#B6BAC9]"
+                                      className="inline-flex items-center gap-1 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2 py-0.5 text-[11.5px] text-[#45423C] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#B8B3A8]"
                                     >
-                                      <span className="text-[#737789] dark:text-[#8B90A3]">{h.label}:</span>
-                                      <strong className="font-code font-medium text-[#171923] dark:text-[#F1F2F7]">
+                                      <span className="text-[#6E6A62] dark:text-[#8A857B]">{h.label}:</span>
+                                      <strong className="font-code font-medium text-[#111111] dark:text-[#F5F2EC]">
                                         {h.value}
                                       </strong>
                                     </span>
@@ -371,14 +371,14 @@ export function AgentActivityView() {
                               )}
 
                               <div className="mt-2.5 flex items-center justify-between gap-2">
-                                <span className="font-code text-[11px] text-[#737789] dark:text-[#8B90A3]">
+                                <span className="font-code text-[11px] text-[#6E6A62] dark:text-[#8A857B]">
                                   {formatDateTime(log.created_at)}
                                 </span>
 
                                 <button
                                   type="button"
                                   onClick={() => toggleExpand(log.id)}
-                                  className="inline-flex items-center gap-1 text-[12px] font-medium text-[#625BDB] hover:text-[#524BC9] dark:text-[#A29BFA]"
+                                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#111111] hover:text-[#FF4D00] dark:text-[#F5F2EC]"
                                 >
                                   {isExpanded ? (
                                     <>
@@ -393,34 +393,34 @@ export function AgentActivityView() {
                               </div>
 
                               {isExpanded && (
-                                <div className="mt-3 space-y-2 rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] p-3 text-xs dark:border-[#272B3D] dark:bg-[#161925]">
-                                  <div className="grid grid-cols-2 gap-2 text-[11.5px] text-[#52576A] sm:grid-cols-4 dark:text-[#B6BAC9]">
+                                <div className="mt-3 space-y-2 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] p-3 text-xs dark:border-[#2A2A26] dark:bg-[#141413]">
+                                  <div className="grid grid-cols-2 gap-2 text-[11.5px] text-[#45423C] sm:grid-cols-4 dark:text-[#B8B3A8]">
                                     <div>
-                                      <span className="block text-[#737789] dark:text-[#8B90A3]">Step key</span>
-                                      <code className="font-code font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                                      <span className="block text-[#6E6A62] dark:text-[#8A857B]">Step key</span>
+                                      <code className="font-code font-semibold text-[#111111] dark:text-[#F5F2EC]">
                                         {log.step_name}
                                       </code>
                                     </div>
                                     <div>
-                                      <span className="block text-[#737789] dark:text-[#8B90A3]">Actor</span>
-                                      <code className="font-code text-[#171923] dark:text-[#F1F2F7]">
+                                      <span className="block text-[#6E6A62] dark:text-[#8A857B]">Actor</span>
+                                      <code className="font-code text-[#111111] dark:text-[#F5F2EC]">
                                         {log.actor}
                                       </code>
                                     </div>
                                     <div>
-                                      <span className="block text-[#737789] dark:text-[#8B90A3]">Provider mode</span>
-                                      <code className="font-code text-[#171923] dark:text-[#F1F2F7]">
+                                      <span className="block text-[#6E6A62] dark:text-[#8A857B]">Provider mode</span>
+                                      <code className="font-code text-[#111111] dark:text-[#F5F2EC]">
                                         {log.provider_mode}
                                       </code>
                                     </div>
                                     <div>
-                                      <span className="block text-[#737789] dark:text-[#8B90A3]">Recorded</span>
+                                      <span className="block text-[#6E6A62] dark:text-[#8A857B]">Recorded</span>
                                       <span>{formatDateTime(log.created_at)}</span>
                                     </div>
                                   </div>
 
                                   {log.details_json && (
-                                    <pre className="font-code max-h-56 overflow-auto rounded-md border border-[#E9EAF0] bg-white p-2.5 text-[11px] text-[#171923] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7]">
+                                    <pre className="font-code max-h-56 overflow-auto rounded-[4px] border border-[#DDD6C9] bg-white p-2.5 text-[11px] text-[#111111] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC]">
                                       {JSON.stringify(log.details_json, null, 2)}
                                     </pre>
                                   )}

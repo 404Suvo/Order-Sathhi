@@ -4,7 +4,7 @@ import {
   JetBrains_Mono,
   Noto_Sans_Bengali,
   Noto_Sans_Devanagari,
-  Plus_Jakarta_Sans,
+  Space_Grotesk,
 } from "next/font/google";
 import { AppMotionRoot } from "@/components/ui/motion";
 import { ToastProvider } from "@/components/ui/primitives";
@@ -17,10 +17,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -46,9 +46,19 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OrderSaathi — B2B Wholesale Order Desk",
+  title: {
+    default: "OrderSathhi — Connect · Order · Grow",
+    template: "%s | OrderSathhi",
+  },
   description:
-    "AI reads the message. Rules check the money. You approve. Multilingual Indian wholesale order management.",
+    "OrderSathhi — Every Order. One Connected Ecosystem. Bringing retailers, wholesalers, and businesses together through smarter ordering and deterministic ledger precision.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
@@ -60,11 +70,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakarta.variable} ${notoBengali.variable} ${notoDevanagari.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${notoBengali.variable} ${notoDevanagari.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-full bg-[#F7F8FC] text-[#171923] dark:bg-[#0F111A] dark:text-[#F1F2F7]"
+        className="min-h-full bg-[#F5F2EC] text-[#111111] dark:bg-[#0B0B0A] dark:text-[#F5F2EC]"
       >
         <AppMotionRoot>
           <ToastProvider>{children}</ToastProvider>

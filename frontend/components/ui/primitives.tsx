@@ -18,9 +18,9 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-[10px] border border-[#E9EAF0] bg-white [box-shadow:var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-200 ease-out dark:border-[#272B3D] dark:bg-[#161925]",
+        "rounded-[6px] border border-[#DDD6C9] bg-white [box-shadow:var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-200 ease-out dark:border-[#2A2A26] dark:bg-[#141413]",
         interactive &&
-          "hover:-translate-y-0.5 hover:border-[#D7DAE5] hover:[box-shadow:var(--shadow-elevated)] dark:hover:border-[#353B52]",
+          "hover:-translate-y-0.5 hover:border-[#111111] hover:[box-shadow:var(--shadow-elevated)] dark:hover:border-[#F5F2EC]/45",
         className,
       )}
     >
@@ -31,7 +31,7 @@ export function Card({
 
 export function CardHeader({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn("border-b border-[#E9EAF0] px-5 py-4 dark:border-[#272B3D]", className)}>
+    <div className={cn("border-b border-[#DDD6C9] px-5 py-4 dark:border-[#2A2A26]", className)}>
       {children}
     </div>
   );
@@ -39,7 +39,12 @@ export function CardHeader({ className, children }: { className?: string; childr
 
 export function CardTitle({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <h2 className={cn("font-display text-[15px] font-semibold tracking-[-0.015em] text-[#171923] dark:text-[#F1F2F7]", className)}>
+    <h2
+      className={cn(
+        "font-display text-[15px] font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#F5F2EC]",
+        className,
+      )}
+    >
       {children}
     </h2>
   );
@@ -47,7 +52,7 @@ export function CardTitle({ className, children }: { className?: string; childre
 
 export function CardDescription({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <p className={cn("mt-0.5 text-[13px] text-[#737789] dark:text-[#8B90A3]", className)}>
+    <p className={cn("mt-0.5 text-[13px] text-[#6E6A62] dark:text-[#8A857B]", className)}>
       {children}
     </p>
   );
@@ -59,26 +64,26 @@ export function CardContent({ className, children }: { className?: string; child
 
 const BADGE_CLASSES: Record<SemanticTone, string> = {
   success:
-    "border-[#16A36A]/20 bg-[#ECFDF5] text-[#0F7A50] dark:border-[#34D399]/25 dark:bg-[#112D22] dark:text-[#6EE7B7]",
+    "border-[#127A48]/25 bg-[#E7F6EE] text-[#0E643B] dark:border-[#34D399]/30 dark:bg-[#0F291E] dark:text-[#6EE7B7]",
   warning:
-    "border-[#E5A33D]/25 bg-[#FEF8EC] text-[#9C6610] dark:border-[#FBBF24]/25 dark:bg-[#2A2112] dark:text-[#FCD34D]",
+    "border-[#A65B00]/25 bg-[#FEF3DC] text-[#8F4D00] dark:border-[#FBBF24]/30 dark:bg-[#281F0D] dark:text-[#FCD34D]",
   danger:
-    "border-[#E45B66]/20 bg-[#FEF1F2] text-[#B9323E] dark:border-[#F87171]/25 dark:bg-[#2F161B] dark:text-[#FCA5A5]",
+    "border-[#C92A2A]/25 bg-[#FDECEC] text-[#A82020] dark:border-[#F87171]/30 dark:bg-[#2B1314] dark:text-[#FCA5A5]",
   info:
-    "border-[#3B82F6]/20 bg-[#EFF6FF] text-[#1D4ED8] dark:border-[#60A5FA]/25 dark:bg-[#142338] dark:text-[#93C5FD]",
+    "border-[#1E4ED8]/25 bg-[#ECF2FF] text-[#1D4ED8] dark:border-[#60A5FA]/30 dark:bg-[#131E33] dark:text-[#93C5FD]",
   ai:
-    "border-[#625BDB]/20 bg-[#F0EFFF] text-[#4F48C7] dark:border-[#837AF4]/30 dark:bg-[#232145] dark:text-[#B4B0FB]",
+    "border-[#FF4D00]/30 bg-[#FFF0E8] text-[#C93800] dark:border-[#FF5A1F]/35 dark:bg-[#2A180F] dark:text-[#FF8A5C]",
   neutral:
-    "border-[#E9EAF0] bg-[#F5F6FA] text-[#52576A] dark:border-[#272B3D] dark:bg-[#1E2232] dark:text-[#B6BAC9]",
+    "border-[#DDD6C9] bg-[#FAF8F4] text-[#45423C] dark:border-[#2A2A26] dark:bg-[#1E1E1B] dark:text-[#B8B3A8]",
 };
 
 const BADGE_DOT_CLASSES: Record<SemanticTone, string> = {
-  success: "bg-[#16A36A] dark:bg-[#34D399]",
-  warning: "bg-[#E5A33D] dark:bg-[#FBBF24]",
-  danger: "bg-[#E45B66] dark:bg-[#F87171]",
-  info: "bg-[#3B82F6] dark:bg-[#60A5FA]",
-  ai: "bg-[#625BDB] dark:bg-[#837AF4]",
-  neutral: "bg-[#737789] dark:bg-[#8B90A3]",
+  success: "bg-[#127A48] dark:bg-[#34D399]",
+  warning: "bg-[#A65B00] dark:bg-[#FBBF24]",
+  danger: "bg-[#C92A2A] dark:bg-[#F87171]",
+  info: "bg-[#1E4ED8] dark:bg-[#60A5FA]",
+  ai: "bg-[#FF4D00] dark:bg-[#FF5A1F]",
+  neutral: "bg-[#6E6A62] dark:bg-[#8A857B]",
 };
 
 export function Badge({
@@ -95,7 +100,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-medium leading-[18px]",
+        "inline-flex items-center gap-1.5 rounded-[4px] border px-2 py-0.5 text-[11.5px] font-medium leading-[18px] tracking-[-0.005em]",
         BADGE_CLASSES[variant],
         className,
       )}
@@ -106,21 +111,23 @@ export function Badge({
   );
 }
 
-type ButtonVariant = "primary" | "emerald" | "secondary" | "outline" | "danger" | "ghost";
+type ButtonVariant = "primary" | "accent" | "emerald" | "secondary" | "outline" | "danger" | "ghost";
 
 const BTN_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#625BDB] text-white hover:bg-[#524BC9] shadow-2xs dark:bg-[#6D66E8] dark:hover:bg-[#7E77F2]",
+    "border border-[#111111] bg-[#111111] text-[#F5F2EC] hover:bg-[#FF4D00] hover:border-[#FF4D00] hover:text-[#111111] dark:border-[#F5F2EC] dark:bg-[#F5F2EC] dark:text-[#111111] dark:hover:bg-[#FF5A1F] dark:hover:border-[#FF5A1F] dark:hover:text-[#111111]",
+  accent:
+    "border border-[#FF4D00] bg-[#FF4D00] text-[#111111] font-semibold hover:bg-[#E04300] hover:border-[#E04300] dark:bg-[#FF5A1F] dark:border-[#FF5A1F] dark:text-[#111111]",
   emerald:
-    "bg-[#16A36A] text-white hover:bg-[#128757] shadow-2xs dark:bg-[#16A36A] dark:hover:bg-[#1BB577]",
+    "border border-[#127A48] bg-[#127A48] text-white hover:bg-[#0E643B] dark:border-[#16A36A] dark:bg-[#16A36A] dark:hover:bg-[#1BB577]",
   secondary:
-    "border border-[#625BDB]/20 bg-[#F0EFFF] text-[#4F48C7] hover:bg-[#E5E3FE] font-medium dark:border-[#837AF4]/30 dark:bg-[#232145] dark:text-[#C5C1FF] dark:hover:bg-[#2C2A57]",
+    "border border-[#FF4D00]/30 bg-[#FFF0E8] text-[#C93800] hover:bg-[#FFE3D4] font-medium dark:border-[#FF5A1F]/35 dark:bg-[#2A180F] dark:text-[#FF8A5C] dark:hover:bg-[#3A2013]",
   outline:
-    "border border-[#E9EAF0] bg-white text-[#171923] hover:border-[#D7DAE5] hover:bg-[#F5F6FA] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7] dark:hover:border-[#353B52] dark:hover:bg-[#1E2232]",
+    "border border-[#DDD6C9] bg-white text-[#111111] hover:border-[#111111] hover:bg-[#FAF8F4] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC] dark:hover:border-[#F5F2EC]/50 dark:hover:bg-[#1E1E1B]",
   danger:
-    "bg-[#E45B66] text-white hover:bg-[#CE4551] shadow-2xs",
+    "border border-[#C92A2A] bg-[#C92A2A] text-white hover:bg-[#AD2020]",
   ghost:
-    "text-[#52576A] hover:bg-[#F5F6FA] hover:text-[#171923] dark:text-[#8B90A3] dark:hover:bg-[#1E2232] dark:hover:text-[#F1F2F7]",
+    "text-[#45423C] hover:bg-[#EAE4D9]/70 hover:text-[#111111] dark:text-[#8A857B] dark:hover:bg-[#1E1E1B] dark:hover:text-[#F5F2EC]",
 };
 
 export function buttonClasses({
@@ -134,13 +141,13 @@ export function buttonClasses({
 } = {}) {
   const sizeCls =
     size === "sm"
-      ? "min-h-[36px] px-3 py-1.5 text-[13px]"
+      ? "min-h-[36px] px-3.5 py-1.5 text-[12.5px]"
       : size === "lg"
-        ? "min-h-[44px] px-5 py-2.5 text-sm"
-        : "min-h-[38px] px-4 py-2 text-[13.5px]";
+        ? "min-h-[46px] px-6 py-2.5 text-sm"
+        : "min-h-[38px] px-4 py-2 text-[13px]";
 
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150 ease-out active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#625BDB] disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 rounded-[5px] font-medium tracking-[-0.01em] transition-all duration-150 ease-out active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF4D00] disabled:cursor-not-allowed disabled:opacity-50",
     sizeCls,
     BTN_CLASSES[variant],
     className,
@@ -172,7 +179,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
     <input
       {...props}
       className={cn(
-        "min-h-[38px] w-full rounded-lg border border-[#E9EAF0] bg-white px-3.5 py-2 text-[13.5px] text-[#171923] placeholder:text-[#737789] transition-colors focus:border-[#625BDB] focus:ring-2 focus:ring-[#625BDB]/15 focus:outline-none dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7] dark:placeholder:text-[#8B90A3] dark:focus:border-[#837AF4]",
+        "min-h-[38px] w-full rounded-[5px] border border-[#DDD6C9] bg-white px-3.5 py-2 text-[13.5px] text-[#111111] placeholder:text-[#6E6A62] transition-colors focus:border-[#111111] focus:ring-2 focus:ring-[#FF4D00]/20 focus:outline-none dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC] dark:placeholder:text-[#8A857B] dark:focus:border-[#FF5A1F]",
         className,
       )}
     />
@@ -184,7 +191,7 @@ export function Select({ className, children, ...props }: React.SelectHTMLAttrib
     <select
       {...props}
       className={cn(
-        "min-h-[38px] rounded-lg border border-[#E9EAF0] bg-white px-3 py-2 text-[13.5px] text-[#171923] transition-colors focus:border-[#625BDB] focus:ring-2 focus:ring-[#625BDB]/15 focus:outline-none dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7] dark:focus:border-[#837AF4]",
+        "min-h-[38px] rounded-[5px] border border-[#DDD6C9] bg-white px-3 py-2 text-[13.5px] text-[#111111] transition-colors focus:border-[#111111] focus:ring-2 focus:ring-[#FF4D00]/20 focus:outline-none dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC] dark:focus:border-[#FF5A1F]",
         className,
       )}
     >
@@ -198,7 +205,7 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
     <textarea
       {...props}
       className={cn(
-        "w-full rounded-lg border border-[#E9EAF0] bg-white px-3.5 py-2.5 text-[13.5px] text-[#171923] placeholder:text-[#737789] transition-colors focus:border-[#625BDB] focus:ring-2 focus:ring-[#625BDB]/15 focus:outline-none dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7] dark:placeholder:text-[#8B90A3] dark:focus:border-[#837AF4]",
+        "w-full rounded-[5px] border border-[#DDD6C9] bg-white px-3.5 py-2.5 text-[13.5px] text-[#111111] placeholder:text-[#6E6A62] transition-colors focus:border-[#111111] focus:ring-2 focus:ring-[#FF4D00]/20 focus:outline-none dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC] dark:placeholder:text-[#8A857B] dark:focus:border-[#FF5A1F]",
         className,
       )}
     />
@@ -228,7 +235,7 @@ export function TooltipInfo({
         onMouseLeave={() => setOpen(false)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
-        className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[#737789] transition-colors hover:bg-[#F5F6FA] hover:text-[#171923] focus-visible:outline-2 focus-visible:outline-[#625BDB] dark:text-[#8B90A3] dark:hover:bg-[#1E2232] dark:hover:text-[#F1F2F7]"
+        className="inline-flex h-6 w-6 items-center justify-center rounded-[4px] text-[#6E6A62] transition-colors hover:bg-[#EAE4D9]/70 hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-[#FF4D00] dark:text-[#8A857B] dark:hover:bg-[#1E1E1B] dark:hover:text-[#F5F2EC]"
       >
         <Info className="h-3.5 w-3.5" />
       </button>
@@ -236,7 +243,7 @@ export function TooltipInfo({
         <span
           id={id}
           role="tooltip"
-          className="absolute bottom-full left-1/2 z-50 mb-2 w-64 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-[#272B3D] bg-[#171923] px-3 py-2 text-[12px] font-normal leading-relaxed text-[#F7F8FC] shadow-lg dark:bg-[#0F111A]"
+          className="absolute bottom-full left-1/2 z-50 mb-2 w-64 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-[5px] border border-[#2A2A26] bg-[#111111] px-3 py-2 text-[12px] font-normal leading-relaxed text-[#F5F2EC] shadow-lg"
         >
           {text}
         </span>
@@ -248,21 +255,26 @@ export function TooltipInfo({
 export function SkeletonCard({ className }: { className?: string }) {
   return (
     <div className={cn("surface-card space-y-3 p-5", className)}>
-      <div className="skeleton-shimmer h-3.5 w-1/3 rounded-md" />
-      <div className="skeleton-shimmer h-8 w-1/2 rounded-lg" />
-      <div className="skeleton-shimmer h-3.5 w-2/3 rounded-md" />
+      <div className="skeleton-shimmer h-3.5 w-1/3 rounded-[3px]" />
+      <div className="skeleton-shimmer h-8 w-1/2 rounded-[4px]" />
+      <div className="skeleton-shimmer h-3.5 w-2/3 rounded-[3px]" />
     </div>
   );
 }
 
 export function SkeletonRow({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center justify-between gap-4 border-b border-[#E9EAF0] py-3.5 last:border-b-0 dark:border-[#272B3D]", className)}>
+    <div
+      className={cn(
+        "flex items-center justify-between gap-4 border-b border-[#DDD6C9] py-3.5 last:border-b-0 dark:border-[#2A2A26]",
+        className,
+      )}
+    >
       <div className="flex-1 space-y-2">
-        <div className="skeleton-shimmer h-4 w-44 rounded-md" />
-        <div className="skeleton-shimmer h-3.5 w-64 rounded-md" />
+        <div className="skeleton-shimmer h-4 w-44 rounded-[3px]" />
+        <div className="skeleton-shimmer h-3.5 w-64 rounded-[3px]" />
       </div>
-      <div className="skeleton-shimmer h-6 w-24 rounded-full" />
+      <div className="skeleton-shimmer h-6 w-24 rounded-[4px]" />
     </div>
   );
 }
@@ -301,7 +313,7 @@ export function SlideOverDrawer({
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#171923]/35 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#111111]/45 backdrop-blur-[2px]"
           />
           <motion.aside
             role="dialog"
@@ -310,21 +322,23 @@ export function SlideOverDrawer({
             initial={reduced ? false : { x: "100%" }}
             animate={{ x: 0 }}
             exit={reduced ? undefined : { x: "100%" }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
-            className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-[#E9EAF0] bg-white shadow-2xl dark:border-[#272B3D] dark:bg-[#161925]"
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex h-full w-full max-w-lg flex-col border-l border-[#111111] bg-[#FAF8F4] shadow-2xl dark:border-[#2A2A26] dark:bg-[#141413]"
           >
-            <div className="flex items-start justify-between gap-3 border-b border-[#E9EAF0] px-6 py-4 dark:border-[#272B3D]">
+            <div className="flex items-start justify-between gap-3 border-b border-[#DDD6C9] bg-white px-6 py-4 dark:border-[#2A2A26] dark:bg-[#111110]">
               <div>
-                <h2 className="font-display text-lg font-semibold text-[#171923] dark:text-[#F1F2F7]">{title}</h2>
+                <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#F5F2EC]">
+                  {title}
+                </h2>
                 {subtitle && (
-                  <p className="mt-0.5 text-[13px] text-[#737789] dark:text-[#8B90A3]">{subtitle}</p>
+                  <p className="mt-0.5 text-[13px] text-[#6E6A62] dark:text-[#8A857B]">{subtitle}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#737789] transition-colors hover:bg-[#F5F6FA] hover:text-[#171923] focus-visible:outline-2 focus-visible:outline-[#625BDB] dark:text-[#8B90A3] dark:hover:bg-[#1E2232]"
+                className="flex h-9 w-9 items-center justify-center rounded-[5px] border border-[#DDD6C9] text-[#6E6A62] transition-colors hover:border-[#111111] hover:text-[#111111] focus-visible:outline-2 focus-visible:outline-[#FF4D00] dark:border-[#2A2A26] dark:text-[#8A857B] dark:hover:text-[#F5F2EC]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -379,20 +393,24 @@ export function ConfirmModal({
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => !loading && onCancel()}
-            className="fixed inset-0 bg-[#171923]/40 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#111111]/50 backdrop-blur-[2px]"
           />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            initial={reduced ? false : { opacity: 0, scale: 0.97, y: 6 }}
+            initial={reduced ? false : { opacity: 0, scale: 0.97, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={reduced ? undefined : { opacity: 0, scale: 0.97, y: 4 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-md rounded-xl border border-[#E9EAF0] bg-white p-6 [box-shadow:var(--shadow-elevated)] dark:border-[#272B3D] dark:bg-[#161925]"
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 w-full max-w-md rounded-[6px] border border-[#111111] bg-white p-6 [box-shadow:var(--shadow-elevated)] dark:border-[#3F3E39] dark:bg-[#141413]"
           >
-            <h3 className="font-display text-lg font-semibold text-[#171923] dark:text-[#F1F2F7]">{title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#52576A] dark:text-[#B6BAC9]">{description}</p>
+            <h3 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#111111] dark:text-[#F5F2EC]">
+              {title}
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-[#45423C] dark:text-[#B8B3A8]">
+              {description}
+            </p>
             {children && <div className="mt-4">{children}</div>}
             <div className="mt-6 flex flex-wrap justify-end gap-2.5">
               <Button variant="outline" size="sm" onClick={onCancel} disabled={loading}>
@@ -452,17 +470,17 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={reduced ? undefined : { opacity: 0, x: 20 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-[#E9EAF0] bg-white px-4 py-3 text-sm font-medium text-[#171923] [box-shadow:var(--shadow-elevated)] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]"
+              className="pointer-events-auto flex items-center justify-between gap-3 rounded-[6px] border border-[#111111] bg-[#111111] px-4 py-3 text-sm font-medium text-[#F5F2EC] [box-shadow:var(--shadow-elevated)] dark:border-[#3F3E39]"
             >
               <div className="flex items-center gap-2.5">
                 {toast.tone === "success" ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#16A36A]" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#C9F230]" />
                 ) : toast.tone === "danger" ? (
-                  <AlertCircle className="h-4 w-4 shrink-0 text-[#E45B66]" />
+                  <AlertCircle className="h-4 w-4 shrink-0 text-[#F87171]" />
                 ) : toast.tone === "warning" ? (
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-[#E5A33D]" />
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-[#FBBF24]" />
                 ) : (
-                  <Info className="h-4 w-4 shrink-0 text-[#625BDB]" />
+                  <Info className="h-4 w-4 shrink-0 text-[#FF5A1F]" />
                 )}
                 <span>{toast.title}</span>
               </div>
@@ -470,7 +488,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 aria-label="Dismiss notification"
                 onClick={() => setToasts((prev) => prev.filter((item) => item.id !== toast.id))}
-                className="rounded-md p-1 text-[#737789] transition-colors hover:bg-[#F5F6FA] hover:text-[#171923] dark:hover:bg-[#1E2232]"
+                className="rounded-[4px] p-1 text-[#8A857B] transition-colors hover:bg-white/10 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

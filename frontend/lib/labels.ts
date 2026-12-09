@@ -264,13 +264,13 @@ export const TECHNICAL_TOOLTIPS = {
   ruleCheck:
     "Checked using fixed shop math (live stock counts, fixed selling prices, and credit limits). AI never overrides these numbers.",
   backupMatcher:
-    "When the cloud AI matcher is offline, OrderSaathi falls back to local word matching so you know the difference.",
+    "When the cloud AI matcher is offline, OrderSathhi falls back to local word matching so you know the difference.",
   creditLimit:
     "Maximum unpaid credit allowed for this shop. Available credit = Credit limit minus unpaid dues.",
   matchConfidence:
-    "How sure OrderSaathi is that the retailer's phrase refers to a specific SKU. Below 90%, it asks instead of guessing.",
+    "How sure OrderSathhi is that the retailer's phrase refers to a specific SKU. Below 90%, it asks instead of guessing.",
   safetyGuard:
-    "Every outgoing message is safety-checked so OrderSaathi never quotes wrong totals or promises confirmation before you approve.",
+    "Every outgoing message is safety-checked so OrderSathhi never quotes wrong totals or promises confirmation before you approve.",
   aiReadyCatalog:
     "This product and all its retailer nicknames are indexed in memory so AI can match slang like '12 wala box' accurately.",
 };

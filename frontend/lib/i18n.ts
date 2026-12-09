@@ -25,7 +25,7 @@ const DICTIONARY: Record<UiLang, Record<string, string>> = {
     systemHealthy: "System healthy",
     systemOffline: "Backend offline",
     searchPlaceholder: "Search order ID or shop...",
-    heroGreeting: "Good morning, Welcome to OrderSaathi",
+    heroGreeting: "Good morning, Welcome to OrderSathhi",
     heroDesc:
       "Your wholesale operations, simplified with AI. Convert Bengali, Hindi, and English texts, voice notes, handwritten slips, and PDF POs into verified wholesale orders.",
     trySampleBtn: "Try a sample retailer message",
@@ -71,7 +71,7 @@ const DICTIONARY: Record<UiLang, Record<string, string>> = {
     systemHealthy: "সিস্টেম সচল",
     systemOffline: "সার্ভার বন্ধ",
     searchPlaceholder: "অর্ডার নম্বর বা দোকান খুঁজুন...",
-    heroGreeting: "সুপ্রভাত, OrderSaathi-তে স্বাগতম",
+    heroGreeting: "সুপ্রভাত, OrderSathhi-তে স্বাগতম",
     heroDesc:
       "আপনার পাইকারি ব্যবসা AI-এর সাথে আরও সহজ। বাংলা, হিন্দি বা ইংরেজি মেসেজ, ভয়েস নোট, হাতের লেখা ফর্দ আর PDF থেকে যাচাইকৃত অর্ডার তৈরি করুন।",
     trySampleBtn: "একটি নমুনা মেসেজ পাঠিয়ে দেখুন",
@@ -117,7 +117,7 @@ const DICTIONARY: Record<UiLang, Record<string, string>> = {
     systemHealthy: "सिस्टम चालू है",
     systemOffline: "बैकएंड बंद है",
     searchPlaceholder: "ऑर्डर नंबर या दुकान खोजें...",
-    heroGreeting: "सुप्रभात, OrderSaathi में आपका स्वागत है",
+    heroGreeting: "सुप्रभात, OrderSathhi में आपका स्वागत है",
     heroDesc:
       "आपका होलसेल व्यवसाय, AI के साथ सरल। बंगाली, हिंदी और अंग्रेज़ी चैट, वॉइस नोट, हाथ से लिखी पर्ची और PDF से पक्के ऑर्डर बनाएं।",
     trySampleBtn: "सैंपल रिटेलर मैसेज भेजें",

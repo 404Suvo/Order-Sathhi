@@ -334,7 +334,6 @@ export function CatalogueView() {
       return;
     }
 
-    // Include any pending alias typed in the input even if user pressed Save directly
     const finalAliases = [...form.aliases];
     if (newAliasInput.trim()) {
       for (const part of newAliasInput
@@ -398,9 +397,9 @@ export function CatalogueView() {
   };
 
   const stockBarColor = (p: Product) => {
-    if (p.available_stock === 0) return "bg-[#E45B66]";
-    if (p.available_stock <= LOW_STOCK_THRESHOLD) return "bg-[#E5A33D]";
-    return "bg-[#16A36A]";
+    if (p.available_stock === 0) return "bg-[#C92A2A]";
+    if (p.available_stock <= LOW_STOCK_THRESHOLD) return "bg-[#FF4D00]";
+    return "bg-[#127A48]";
   };
 
   const renderAliasChips = (p: Product) => {
@@ -414,7 +413,7 @@ export function CatalogueView() {
         <button
           type="button"
           onClick={() => openEdit(p)}
-          className="inline-flex items-center gap-1 rounded-md border border-dashed border-[#D7DAE5] px-2 py-0.5 text-[12px] font-medium text-[#625BDB] transition-colors hover:border-[#625BDB] hover:bg-[#F0EFFF] dark:border-[#353B52] dark:text-[#A29BFA]"
+          className="inline-flex items-center gap-1 rounded-[4px] border border-dashed border-[#C6BDB0] px-2 py-0.5 text-[12px] font-medium text-[#C93800] transition-colors hover:border-[#FF4D00] hover:bg-[#FFF0E8] dark:border-[#3F3E39] dark:text-[#FF8A5C]"
         >
           <Plus className="h-3 w-3" /> Add nickname
         </button>
@@ -427,7 +426,7 @@ export function CatalogueView() {
           <span
             key={a.id}
             className={cn(
-              "inline-flex items-center rounded-md border border-[#E9EAF0] bg-[#F7F8FC] px-2 py-0.5 text-[11.5px] font-medium text-[#171923] dark:border-[#272B3D] dark:bg-[#1E2232] dark:text-[#F1F2F7]",
+              "inline-flex items-center rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2 py-0.5 text-[11.5px] font-medium text-[#111111] dark:border-[#2A2A26] dark:bg-[#1E1E1B] dark:text-[#F5F2EC]",
               hasIndicScript(a.alias) && "font-indic",
             )}
           >
@@ -438,7 +437,7 @@ export function CatalogueView() {
           <button
             type="button"
             onClick={() => setOpenAliasPopoverId(isPopoverOpen ? null : p.id)}
-            className="inline-flex items-center rounded-md border border-[#625BDB]/20 bg-[#F0EFFF] px-2 py-0.5 text-[11.5px] font-semibold text-[#4F48C7] transition-colors hover:bg-[#E5E3FE] dark:border-[#837AF4]/30 dark:bg-[#232145] dark:text-[#C5C1FF]"
+            className="inline-flex items-center rounded-[4px] border border-[#111111] bg-[#111111] px-2 py-0.5 font-code text-[11px] font-semibold text-[#C9F230] transition-colors hover:bg-[#FF4D00] hover:text-[#111111] dark:border-[#3F3E39]"
           >
             +{hidden.length}
           </button>
@@ -447,16 +446,16 @@ export function CatalogueView() {
           <div
             role="dialog"
             aria-label="All shopkeeper nicknames"
-            className="absolute top-full left-0 z-30 mt-1.5 w-72 rounded-xl border border-[#E9EAF0] bg-white p-3.5 [box-shadow:var(--shadow-elevated)] dark:border-[#272B3D] dark:bg-[#161925]"
+            className="absolute top-full left-0 z-30 mt-1.5 w-72 rounded-[6px] border border-[#111111] bg-white p-3.5 [box-shadow:var(--shadow-elevated)] dark:border-[#3F3E39] dark:bg-[#141413]"
           >
-            <div className="mb-2 flex items-center justify-between border-b border-[#E9EAF0] pb-2 dark:border-[#272B3D]">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+            <div className="mb-2 flex items-center justify-between border-b border-[#DDD6C9] pb-2 dark:border-[#2A2A26]">
+              <span className="font-code text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                 All nicknames ({aliases.length})
               </span>
               <button
                 type="button"
                 onClick={() => setOpenAliasPopoverId(null)}
-                className="rounded p-0.5 text-[#737789] hover:bg-[#F5F6FA] hover:text-[#171923] dark:hover:bg-[#1E2232] dark:hover:text-white"
+                className="rounded-[3px] p-0.5 text-[#6E6A62] hover:bg-[#FAF8F4] hover:text-[#111111] dark:hover:bg-[#1E1E1B] dark:hover:text-white"
                 aria-label="Close nicknames popover"
               >
                 <X className="h-3.5 w-3.5" />
@@ -467,12 +466,12 @@ export function CatalogueView() {
                 <span
                   key={a.id}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-md border border-[#E9EAF0] bg-[#F7F8FC] px-2 py-0.5 text-[11.5px] font-medium text-[#171923] dark:border-[#272B3D] dark:bg-[#1E2232] dark:text-[#F1F2F7]",
+                    "inline-flex items-center gap-1 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2 py-0.5 text-[11.5px] font-medium text-[#111111] dark:border-[#2A2A26] dark:bg-[#1E1E1B] dark:text-[#F5F2EC]",
                     hasIndicScript(a.alias) && "font-indic",
                   )}
                 >
                   <span>{a.alias}</span>
-                  <span className="text-[10px] text-[#737789]">{getLanguageChip(a.language).short}</span>
+                  <span className="text-[10px] text-[#6E6A62]">{getLanguageChip(a.language).short}</span>
                 </span>
               ))}
             </div>
@@ -499,7 +498,7 @@ export function CatalogueView() {
     >
       <PageHintBanner
         pageKey="catalogue"
-        hint="Shopkeepers rarely type formal SKU codes — they send local names like মিনিকেট চাল or Fortune tel. Add local spellings as nicknames so OrderSaathi picks the exact product every time."
+        hint="Shopkeepers rarely type formal SKU codes — they send local names like মিনিকেট চাল or Fortune tel. Add local spellings as nicknames so OrderSathhi picks the exact product every time."
       />
 
       {/* Phrase Matcher Tester */}
@@ -507,14 +506,14 @@ export function CatalogueView() {
         <CardHeader className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#F0EFFF] text-[#625BDB] dark:bg-[#232145] dark:text-[#A29BFA]">
+              <div className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#111111] text-[#C9F230]">
                 <FlaskConical className="h-3.5 w-3.5" />
               </div>
               <CardTitle>Test a shopkeeper phrase</CardTitle>
               <TooltipInfo text={TECHNICAL_TOOLTIPS.matchConfidence} label="Match confidence info" />
             </div>
             <CardDescription>
-              Type any informal Bengali, Hindi, or English item phrase to see which SKU OrderSaathi matches first
+              Type any informal Bengali, Hindi, or English item phrase to see which SKU OrderSathhi matches first
             </CardDescription>
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -528,7 +527,7 @@ export function CatalogueView() {
                   void runPhraseTest(s.label, s.unitHint);
                 }}
                 className={cn(
-                  "rounded-full border border-[#E9EAF0] bg-[#F7F8FC] px-3 py-1 text-[12px] font-medium text-[#171923] transition-colors hover:border-[#625BDB]/40 hover:bg-[#F0EFFF] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#F1F2F7]",
+                  "rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-3 py-1 text-[12px] font-medium text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#FFF0E8] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#F5F2EC]",
                   hasIndicScript(s.label) && "font-indic",
                 )}
               >
@@ -578,7 +577,7 @@ export function CatalogueView() {
             <div className="sm:col-span-2">
               <Button
                 type="submit"
-                variant="primary"
+                variant="accent"
                 className="w-full"
                 disabled={matching || !matchQuery.trim()}
               >
@@ -596,17 +595,17 @@ export function CatalogueView() {
                     {getMatchingMethodLabel(matchResult.matching_method).isAi && <Sparkles className="h-3 w-3" />}
                     {getMatchingMethodLabel(matchResult.matching_method).label}
                   </Badge>
-                  <span className="text-[#52576A] dark:text-[#B6BAC9]">
+                  <span className="text-[#45423C] dark:text-[#B8B3A8]">
                     {formatPlainMatchExplanation(matchResult.explanation)}
                   </span>
                 </div>
-                <span className="font-code text-[12px] text-[#737789] dark:text-[#8B90A3]">
+                <span className="font-code text-[12px] text-[#6E6A62] dark:text-[#8A857B]">
                   Top confidence: {Math.round(matchResult.confidence_score * 100)}%
                 </span>
               </div>
 
               {matchCandidates.length === 0 ? (
-                <p className="rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] px-4 py-3 text-[13px] text-[#52576A] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#B6BAC9]">
+                <p className="rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] px-4 py-3 text-[13px] text-[#45423C] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#B8B3A8]">
                   No close product match found for &ldquo;{matchQuery}&rdquo;. Add a nickname on a product below and test again.
                 </p>
               ) : (
@@ -621,35 +620,35 @@ export function CatalogueView() {
                       <div
                         key={c.product_id}
                         className={cn(
-                          "flex flex-col justify-between rounded-xl border p-4 transition-colors",
+                          "flex flex-col justify-between rounded-[6px] border p-4 transition-colors",
                           isBest
-                            ? "border-[#625BDB]/35 bg-[#F0EFFF]/55 dark:border-[#837AF4]/40 dark:bg-[#232145]/55"
-                            : "border-[#E9EAF0] bg-[#F7F8FC]/75 dark:border-[#272B3D] dark:bg-[#0F111A]",
+                            ? "border-[#111111] bg-[#FFF0E8]/60 dark:border-[#FF5A1F] dark:bg-[#2A180F]/45"
+                            : "border-[#DDD6C9] bg-[#FAF8F4] dark:border-[#2A2A26] dark:bg-[#0B0B0A]",
                         )}
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
-                            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+                            <span className="font-code text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                               {isBest ? "Best match" : `Candidate ${idx + 1}`}
                             </span>
                             <Badge variant={strength.tone}>{strength.label}</Badge>
                           </div>
-                          <p className="mt-1.5 text-[14px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                          <p className="mt-1.5 text-[14px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                             {c.name}
                           </p>
-                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#52576A] dark:text-[#B6BAC9]">
+                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[#45423C] dark:text-[#B8B3A8]">
                             <span className="font-code">{c.sku}</span>
                             <span>·</span>
                             <span>{c.pack_size}</span>
                             <span>·</span>
-                            <span className="font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                            <span className="font-semibold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                               {formatINR(c.selling_price)}
                             </span>
                           </div>
                           <div className="mt-3 space-y-1">
-                            <div className="flex items-center justify-between text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                            <div className="flex items-center justify-between text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                               <span>Confidence</span>
-                              <span className="font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                              <span className="font-code font-semibold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                                 {Math.round(c.final_confidence * 100)}%
                               </span>
                             </div>
@@ -657,7 +656,7 @@ export function CatalogueView() {
                           </div>
                         </div>
 
-                        <p className="mt-3 border-t border-[#E9EAF0]/80 pt-2.5 text-[11.5px] leading-relaxed text-[#52576A] dark:border-[#272B3D] dark:text-[#B6BAC9]">
+                        <p className="mt-3 border-t border-[#DDD6C9]/80 pt-2.5 text-[11.5px] leading-relaxed text-[#45423C] dark:border-[#2A2A26] dark:text-[#B8B3A8]">
                           {formatPlainMatchExplanation(c.match_explanation)}
                         </p>
                       </div>
@@ -682,7 +681,7 @@ export function CatalogueView() {
               <CardDescription>
                 {catalogueSummary.total} products · {catalogueSummary.aiReady} AI-indexed
                 {catalogueSummary.lowStock > 0 && (
-                  <span className="ml-2 font-medium text-[#9C6610] dark:text-[#FCD34D]">
+                  <span className="ml-2 font-medium text-[#A65B00] dark:text-[#FCD34D]">
                     · {catalogueSummary.lowStock} low stock
                   </span>
                 )}
@@ -690,16 +689,16 @@ export function CatalogueView() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] p-0.5 dark:border-[#272B3D] dark:bg-[#0F111A]">
+              <div className="inline-flex rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-0.5 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
                 <button
                   type="button"
                   onClick={() => setViewMode("list")}
                   aria-label="List view"
                   className={cn(
-                    "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium transition-colors",
+                    "inline-flex h-7 items-center gap-1.5 rounded-[3px] px-2.5 text-[12px] font-medium transition-colors",
                     viewMode === "list"
-                      ? "bg-white text-[#625BDB] shadow-2xs dark:bg-[#232145] dark:text-[#C5C1FF]"
-                      : "text-[#52576A] hover:text-[#171923] dark:text-[#8B90A3]",
+                      ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                      : "text-[#45423C] hover:text-[#111111] dark:text-[#8A857B]",
                   )}
                 >
                   <ListIcon className="h-3.5 w-3.5" />
@@ -710,10 +709,10 @@ export function CatalogueView() {
                   onClick={() => setViewMode("grid")}
                   aria-label="Grid view"
                   className={cn(
-                    "inline-flex h-7 items-center gap-1.5 rounded-md px-2.5 text-[12px] font-medium transition-colors",
+                    "inline-flex h-7 items-center gap-1.5 rounded-[3px] px-2.5 text-[12px] font-medium transition-colors",
                     viewMode === "grid"
-                      ? "bg-white text-[#625BDB] shadow-2xs dark:bg-[#232145] dark:text-[#C5C1FF]"
-                      : "text-[#52576A] hover:text-[#171923] dark:text-[#8B90A3]",
+                      ? "bg-[#111111] text-[#C9F230] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                      : "text-[#45423C] hover:text-[#111111] dark:text-[#8A857B]",
                   )}
                 >
                   <Grid2x2 className="h-3.5 w-3.5" />
@@ -731,7 +730,7 @@ export function CatalogueView() {
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-1 flex-wrap items-center gap-2.5">
               <div className="relative min-w-[220px] max-w-sm flex-1">
-                <Search className="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 text-[#737789]" />
+                <Search className="pointer-events-none absolute top-3 left-3 h-3.5 w-3.5 text-[#6E6A62]" />
                 <Input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -760,13 +759,13 @@ export function CatalogueView() {
                 type="button"
                 onClick={() => setStockOnlyLow((s) => !s)}
                 className={cn(
-                  "inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-[12.5px] font-medium transition-colors",
+                  "inline-flex h-10 items-center gap-1.5 rounded-[5px] border px-3 text-[12.5px] font-medium transition-colors",
                   stockOnlyLow
-                    ? "border-[#E5A33D]/50 bg-[#FEF8EC] text-[#9C6610] dark:bg-[#2A2112] dark:text-[#FCD34D]"
-                    : "border-[#E9EAF0] bg-white text-[#52576A] hover:bg-[#F5F6FA] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#B6BAC9]",
+                    ? "border-[#FF4D00] bg-[#FFF0E8] text-[#C93800] dark:bg-[#2A180F] dark:text-[#FF8A5C]"
+                    : "border-[#DDD6C9] bg-white text-[#45423C] hover:border-[#111111] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#B8B3A8]",
                 )}
               >
-                <AlertTriangle className="h-3.5 w-3.5 text-[#E5A33D]" />
+                <AlertTriangle className="h-3.5 w-3.5 text-[#FF4D00]" />
                 Low stock only
               </button>
             </div>
@@ -781,10 +780,10 @@ export function CatalogueView() {
                       type="button"
                       onClick={() => setSelectedCategory(cat)}
                       className={cn(
-                        "rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors",
+                        "rounded-[4px] border px-2.5 py-1.5 text-[12px] font-medium transition-colors",
                         active
-                          ? "border-[#625BDB] bg-[#625BDB] text-white dark:border-[#837AF4] dark:bg-[#837AF4]"
-                          : "border-[#E9EAF0] bg-[#F5F6FA] text-[#52576A] hover:bg-white hover:text-[#171923] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#B6BAC9]",
+                          ? "border-[#111111] bg-[#111111] text-[#C9F230] dark:border-[#FF5A1F] dark:bg-[#FF5A1F] dark:text-[#111111]"
+                          : "border-[#DDD6C9] bg-[#FAF8F4] text-[#45423C] hover:border-[#111111] hover:text-[#111111] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#B8B3A8]",
                       )}
                     >
                       {cat === "ALL" ? "All categories" : cat}
@@ -820,7 +819,7 @@ export function CatalogueView() {
                 description={
                   hasFilters
                     ? "Try clearing your search, brand, or category filters."
-                    : "Add your first wholesale SKU so OrderSaathi can verify retailer orders."
+                    : "Add your first wholesale SKU so OrderSathhi can verify retailer orders."
                 }
                 actionLabel={hasFilters ? "Clear filters" : "Add product"}
                 onAction={
@@ -841,11 +840,11 @@ export function CatalogueView() {
                 const isLow = p.available_stock <= LOW_STOCK_THRESHOLD;
                 return (
                   <StaggerItem key={p.id} index={idx}>
-                    <div className="flex h-full flex-col justify-between rounded-[10px] border border-[#E9EAF0] bg-white p-4 transition-colors hover:border-[#D7DAE5] dark:border-[#272B3D] dark:bg-[#161925] dark:hover:border-[#353B52]">
+                    <div className="flex h-full flex-col justify-between rounded-[6px] border border-[#DDD6C9] bg-white p-4 transition-colors hover:border-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:hover:border-[#F5F2EC]/45">
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] font-medium text-[#737789] dark:text-[#8B90A3]">
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11.5px] font-medium text-[#6E6A62] dark:text-[#8A857B]">
                               <span>{p.category}</span>
                               {p.brand && (
                                 <>
@@ -854,10 +853,10 @@ export function CatalogueView() {
                                 </>
                               )}
                             </div>
-                            <h3 className="font-display mt-1 text-[15px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                            <h3 className="font-display mt-1 text-[15px] font-bold text-[#111111] dark:text-[#F5F2EC]">
                               {p.name}
                             </h3>
-                            <p className="font-code mt-0.5 text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                            <p className="font-code mt-0.5 text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                               {p.sku} · {p.pack_size} ({p.unit})
                             </p>
                           </div>
@@ -867,19 +866,19 @@ export function CatalogueView() {
                           </Badge>
                         </div>
 
-                        <div className="mt-4 flex items-baseline justify-between border-t border-[#E9EAF0] pt-3 dark:border-[#272B3D]">
+                        <div className="mt-4 flex items-baseline justify-between border-t border-[#DDD6C9] pt-3 dark:border-[#2A2A26]">
                           <div>
-                            <span className="text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                            <span className="text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                               Wholesale rate
                             </span>
-                            <p className="font-display text-lg font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                            <p className="font-display text-lg font-bold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                               {formatINR(p.selling_price)}
                             </p>
                           </div>
-                          <div className="text-right text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                          <div className="text-right text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                             <div>{p.units_per_box} unit/box</div>
                             {p.min_bulk_qty && p.bulk_discount_pct > 0 && (
-                              <div className="font-medium text-[#16A36A] dark:text-[#6EE7B7]">
+                              <div className="font-medium text-[#127A48] dark:text-[#6EE7B7]">
                                 {p.min_bulk_qty}+ {p.unit}: {p.bulk_discount_pct}% off
                               </div>
                             )}
@@ -888,9 +887,9 @@ export function CatalogueView() {
 
                         <div className="mt-3">
                           <div className="mb-1 flex items-center justify-between text-[12px]">
-                            <span className="text-[#52576A] dark:text-[#B6BAC9]">
+                            <span className="text-[#45423C] dark:text-[#B8B3A8]">
                               Stock:{" "}
-                              <strong className="font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                              <strong className="font-semibold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                                 {p.available_stock}
                               </strong>{" "}
                               {p.unit}
@@ -900,19 +899,19 @@ export function CatalogueView() {
                             ) : isLow ? (
                               <Badge variant="warning">Low stock</Badge>
                             ) : (
-                              <span className="text-[11.5px] text-[#737789] dark:text-[#8B90A3]">Healthy</span>
+                              <span className="text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">Healthy</span>
                             )}
                           </div>
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ECEEF4] dark:bg-[#272B3D]">
+                          <div className="h-1.5 w-full overflow-hidden rounded-[2px] bg-[#EAE4D9] dark:bg-[#2A2A26]">
                             <div
-                              className={cn("h-full rounded-full transition-all", stockBarColor(p))}
+                              className={cn("h-full rounded-[2px] transition-all", stockBarColor(p))}
                               style={{ width: `${Math.max(4, stockRatio(p))}%` }}
                             />
                           </div>
                         </div>
 
                         <div className="mt-3.5">
-                          <div className="mb-1.5 flex items-center gap-1 text-[11.5px] font-medium text-[#737789] dark:text-[#8B90A3]">
+                          <div className="mb-1.5 flex items-center gap-1 text-[11.5px] font-medium text-[#6E6A62] dark:text-[#8A857B]">
                             <Tag className="h-3 w-3" />
                             <span>Shopkeeper nicknames</span>
                           </div>
@@ -920,7 +919,7 @@ export function CatalogueView() {
                         </div>
                       </div>
 
-                      <div className="mt-4 border-t border-[#E9EAF0] pt-3 dark:border-[#272B3D]">
+                      <div className="mt-4 border-t border-[#DDD6C9] pt-3 dark:border-[#2A2A26]">
                         <Button
                           variant="outline"
                           size="sm"
@@ -942,7 +941,7 @@ export function CatalogueView() {
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#E9EAF0] bg-[#F5F6FA] text-[11.5px] font-semibold uppercase tracking-[0.04em] text-[#737789] dark:border-[#272B3D] dark:bg-[#0F111A] dark:text-[#8B90A3]">
+                    <tr className="border-b border-[#DDD6C9] bg-[#FAF8F4] font-code text-[11px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:border-[#2A2A26] dark:bg-[#0B0B0A] dark:text-[#8A857B]">
                       <th className="px-5 py-3">Product & SKU</th>
                       <th className="px-4 py-3">Rate & Pack</th>
                       <th className="px-4 py-3">Stock level</th>
@@ -950,21 +949,21 @@ export function CatalogueView() {
                       <th className="px-5 py-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E9EAF0] dark:divide-[#272B3D]">
+                  <tbody className="divide-y divide-[#DDD6C9] dark:divide-[#2A2A26]">
                     {filteredProducts.map((p) => {
                       const isLow = p.available_stock <= LOW_STOCK_THRESHOLD;
                       return (
                         <tr
                           key={p.id}
-                          className="transition-colors hover:bg-[#F7F8FC] dark:hover:bg-[#1E2232]"
+                          className="transition-colors hover:bg-[#FAF8F4] dark:hover:bg-[#1E1E1B]"
                         >
                           <td className="px-5 py-3.5 align-top">
                             <div className="flex items-start justify-between gap-2">
                               <div>
-                                <div className="font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                                <div className="font-semibold text-[#111111] dark:text-[#F5F2EC]">
                                   {p.name}
                                 </div>
-                                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[#737789] dark:text-[#8B90A3]">
+                                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[#6E6A62] dark:text-[#8A857B]">
                                   <span className="font-code">{p.sku}</span>
                                   <span>·</span>
                                   <span>{p.category}</span>
@@ -985,10 +984,10 @@ export function CatalogueView() {
                           </td>
 
                           <td className="px-4 py-3.5 align-top">
-                            <div className="font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                            <div className="font-semibold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                               {formatINR(p.selling_price)}
                             </div>
-                            <div className="mt-0.5 text-[12px] text-[#737789] dark:text-[#8B90A3]">
+                            <div className="mt-0.5 text-[12px] text-[#6E6A62] dark:text-[#8A857B]">
                               {p.pack_size} · {p.unit}
                               {p.min_bulk_qty && p.bulk_discount_pct > 0
                                 ? ` · ${p.min_bulk_qty}+ (${p.bulk_discount_pct}% off)`
@@ -998,7 +997,7 @@ export function CatalogueView() {
 
                           <td className="min-w-[175px] px-4 py-3.5 align-top">
                             <div className="flex items-center justify-between gap-2 text-[12.5px]">
-                              <span className="font-medium text-[#171923] dark:text-[#F1F2F7]">
+                              <span className="font-medium text-[#111111] dark:text-[#F5F2EC]">
                                 <span className="font-semibold tabular-nums">{p.available_stock}</span>{" "}
                                 {p.unit}
                               </span>
@@ -1007,14 +1006,14 @@ export function CatalogueView() {
                               ) : isLow ? (
                                 <Badge variant="warning">Low</Badge>
                               ) : (
-                                <span className="text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                                <span className="text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                                   In stock
                                 </span>
                               )}
                             </div>
-                            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#ECEEF4] dark:bg-[#272B3D]">
+                            <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-[2px] bg-[#EAE4D9] dark:bg-[#2A2A26]">
                               <div
-                                className={cn("h-full rounded-full", stockBarColor(p))}
+                                className={cn("h-full rounded-[2px]", stockBarColor(p))}
                                 style={{ width: `${Math.max(4, stockRatio(p))}%` }}
                               />
                             </div>
@@ -1038,22 +1037,22 @@ export function CatalogueView() {
               </div>
 
               {/* Mobile Card List */}
-              <div className="divide-y divide-[#E9EAF0] md:hidden dark:divide-[#272B3D]">
+              <div className="divide-y divide-[#DDD6C9] md:hidden dark:divide-[#2A2A26]">
                 {filteredProducts.map((p) => {
                   const isLow = p.available_stock <= LOW_STOCK_THRESHOLD;
                   return (
                     <div key={p.id} className="space-y-3 p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                          <div className="font-semibold text-[#111111] dark:text-[#F5F2EC]">
                             {p.name}
                           </div>
-                          <div className="text-[12px] text-[#737789] dark:text-[#8B90A3]">
+                          <div className="text-[12px] text-[#6E6A62] dark:text-[#8A857B]">
                             <span className="font-code">{p.sku}</span> · {p.pack_size}
                           </div>
                         </div>
                         <div className="text-right">
-                          <div className="font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                          <div className="font-semibold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                             {formatINR(p.selling_price)}
                           </div>
                           {p.available_stock === 0 ? (
@@ -1065,7 +1064,7 @@ export function CatalogueView() {
                               Low ({p.available_stock} {p.unit})
                             </Badge>
                           ) : (
-                            <span className="text-[11.5px] text-[#737789] dark:text-[#8B90A3]">
+                            <span className="text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">
                               {p.available_stock} {p.unit}
                             </span>
                           )}
@@ -1089,19 +1088,19 @@ export function CatalogueView() {
       <SlideOverDrawer
         open={drawerOpen}
         title={editingId ? "Edit product & nicknames" : "Add wholesale product"}
-        subtitle="Nicknames help OrderSaathi match Bengali, Hindi, and informal spellings automatically."
+        subtitle="Nicknames help OrderSathhi match Bengali, Hindi, and informal spellings automatically."
         onClose={() => setDrawerOpen(false)}
       >
         <form onSubmit={handleSave} className="space-y-4">
           {formError && (
-            <div className="rounded-lg border border-[#E45B66]/25 bg-[#FEF1F2] px-3 py-2 text-[12.5px] font-medium text-[#B9323E] dark:bg-[#2F161B] dark:text-[#FCA5A5]">
+            <div className="rounded-[5px] border border-[#C92A2A]/30 bg-[#FDECEC] px-3 py-2 text-[12.5px] font-medium text-[#A82020] dark:bg-[#2B1314] dark:text-[#FCA5A5]">
               {formError}
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 SKU code *
               </label>
               <Input
@@ -1112,7 +1111,7 @@ export function CatalogueView() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Category *
               </label>
               <Input
@@ -1124,7 +1123,7 @@ export function CatalogueView() {
           </div>
 
           <div>
-            <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+            <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
               Product name *
             </label>
             <Input
@@ -1136,7 +1135,7 @@ export function CatalogueView() {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Brand *
               </label>
               <Input
@@ -1146,7 +1145,7 @@ export function CatalogueView() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Variant (optional)
               </label>
               <Input
@@ -1159,7 +1158,7 @@ export function CatalogueView() {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Pack size *
               </label>
               <Input
@@ -1169,7 +1168,7 @@ export function CatalogueView() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Unit type *
               </label>
               <Select
@@ -1185,7 +1184,7 @@ export function CatalogueView() {
               </Select>
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Units / box
               </label>
               <Input
@@ -1199,7 +1198,7 @@ export function CatalogueView() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Wholesale rate (₹)
               </label>
               <Input
@@ -1211,7 +1210,7 @@ export function CatalogueView() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Available stock
               </label>
               <Input
@@ -1225,7 +1224,7 @@ export function CatalogueView() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Min bulk qty (optional)
               </label>
               <Input
@@ -1237,7 +1236,7 @@ export function CatalogueView() {
               />
             </div>
             <div>
-              <label className="mb-1 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+              <label className="mb-1 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                 Bulk discount (%)
               </label>
               <Input
@@ -1252,8 +1251,8 @@ export function CatalogueView() {
           </div>
 
           {/* Nickname Tag Manager */}
-          <div className="rounded-xl border border-[#E9EAF0] bg-[#F7F8FC] p-3.5 dark:border-[#272B3D] dark:bg-[#0F111A]">
-            <label className="mb-1.5 block text-[12px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+          <div className="rounded-[5px] border border-[#DDD6C9] bg-white p-3.5 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
+            <label className="mb-1.5 block text-[12px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
               Shopkeeper nicknames ({form.aliases.length})
             </label>
 
@@ -1263,17 +1262,17 @@ export function CatalogueView() {
                   <span
                     key={`${a.alias}-${idx}`}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border border-[#E9EAF0] bg-white px-2.5 py-0.5 text-[12px] font-medium text-[#171923] dark:border-[#272B3D] dark:bg-[#161925] dark:text-[#F1F2F7]",
+                      "inline-flex items-center gap-1.5 rounded-[4px] border border-[#DDD6C9] bg-[#FAF8F4] px-2.5 py-0.5 text-[12px] font-medium text-[#111111] dark:border-[#2A2A26] dark:bg-[#141413] dark:text-[#F5F2EC]",
                       hasIndicScript(a.alias) && "font-indic",
                     )}
                   >
                     <span>{a.alias}</span>
-                    <span className="text-[10.5px] text-[#737789]">{getLanguageChip(a.language).short}</span>
+                    <span className="text-[10.5px] text-[#6E6A62]">{getLanguageChip(a.language).short}</span>
                     <button
                       type="button"
                       onClick={() => removeAliasAt(idx)}
                       aria-label={`Remove nickname ${a.alias}`}
-                      className="rounded-full p-0.5 text-[#737789] hover:bg-[#F5F6FA] hover:text-[#E45B66]"
+                      className="rounded-full p-0.5 text-[#6E6A62] hover:bg-[#EAE4D9] hover:text-[#C92A2A]"
                     >
                       <X className="h-3 w-3" />
                     </button>
@@ -1310,12 +1309,12 @@ export function CatalogueView() {
                 <Plus className="h-3.5 w-3.5" /> Add
               </Button>
             </div>
-            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#737789] dark:text-[#8B90A3]">
+            <p className="mt-1.5 text-[11.5px] leading-relaxed text-[#6E6A62] dark:text-[#8A857B]">
               Press Enter or click Add. You can also paste comma-separated Bengali, Hindi, or Romanized spellings.
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-[#E9EAF0] pt-4 dark:border-[#272B3D]">
+          <div className="flex items-center justify-end gap-2 border-t border-[#DDD6C9] pt-4 dark:border-[#2A2A26]">
             <Button type="button" variant="outline" onClick={() => setDrawerOpen(false)}>
               Cancel
             </Button>

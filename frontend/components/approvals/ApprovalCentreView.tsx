@@ -191,7 +191,7 @@ export function ApprovalCentreView() {
       />
 
       {actionError && (
-        <div className="mb-5 rounded-[10px] border border-[#E45B66]/25 bg-[#FEF1F2] px-4 py-3 text-sm font-medium text-[#B9323E] dark:bg-[#2F161B] dark:text-[#FCA5A5]">
+        <div className="mb-5 rounded-[6px] border border-[#C92A2A]/30 bg-[#FDECEC] px-4 py-3 text-sm font-medium text-[#A82020] dark:bg-[#2B1314] dark:text-[#FCA5A5]">
           {actionError}
         </div>
       )}
@@ -212,33 +212,39 @@ export function ApprovalCentreView() {
         <div className="space-y-5">
           {/* Queue Summary Strip */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Card>
+            <Card className="border-t-2 border-t-[#111111] dark:border-t-[#F5F2EC]">
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-[12px] font-medium text-[#737789] dark:text-[#8B90A3]">Total awaiting sign-off</p>
-                  <p className="font-display mt-0.5 text-2xl font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                  <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
+                    Total awaiting sign-off
+                  </p>
+                  <p className="font-display mt-1 text-2xl font-bold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                     {queueOrders.length}
                   </p>
                 </div>
                 <Badge variant="ai" dot>Queue active</Badge>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="border-t-2 border-t-[#127A48]">
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-[12px] font-medium text-[#737789] dark:text-[#8B90A3]">Ready to approve</p>
-                  <p className="font-display mt-0.5 text-2xl font-semibold tabular-nums text-[#16A36A] dark:text-[#6EE7B7]">
+                  <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
+                    Ready to approve
+                  </p>
+                  <p className="font-display mt-1 text-2xl font-bold tabular-nums text-[#127A48] dark:text-[#6EE7B7]">
                     {queueOrders.filter((o) => o.status === "PENDING_APPROVAL").length}
                   </p>
                 </div>
                 <Badge variant="success">Passed rules</Badge>
               </CardContent>
             </Card>
-            <Card>
+            <Card className="border-t-2 border-t-[#C92A2A]">
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="text-[12px] font-medium text-[#737789] dark:text-[#8B90A3]">On hold (needs review)</p>
-                  <p className="font-display mt-0.5 text-2xl font-semibold tabular-nums text-[#B9323E] dark:text-[#FCA5A5]">
+                  <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
+                    On hold (needs review)
+                  </p>
+                  <p className="font-display mt-1 text-2xl font-bold tabular-nums text-[#C92A2A] dark:text-[#FCA5A5]">
                     {queueOrders.filter((o) => o.status === "HELD").length}
                   </p>
                 </div>
@@ -268,17 +274,17 @@ export function ApprovalCentreView() {
                   {isJustApproved ? (
                     <ApprovalSuccessBurst active />
                   ) : (
-                    <Card className={cn(ord.status === "HELD" && "border-l-[3px] border-l-[#E45B66]")}>
+                    <Card className={cn(ord.status === "HELD" && "border-l-[3px] border-l-[#C92A2A]")}>
                       <CardHeader className="flex flex-wrap items-center justify-between gap-4">
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-display text-[17px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                            <span className="font-display text-[17px] font-bold text-[#111111] dark:text-[#F5F2EC]">
                               {ord.shop_name || ord.retailer_name}
                             </span>
                             <Badge variant={statusInfo.tone} dot>{statusInfo.label}</Badge>
                           </div>
-                          <p className="text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
-                            <Link href={`/orders/${ord.order_id}`} className="font-code font-medium text-[#625BDB] hover:underline dark:text-[#A29BFA]">
+                          <p className="text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
+                            <Link href={`/orders/${ord.order_id}`} className="font-code font-semibold text-[#FF4D00] hover:underline">
                               {ord.order_id}
                             </Link>
                             {" · "}Received {formatDateTime(ord.created_at)}
@@ -286,8 +292,10 @@ export function ApprovalCentreView() {
                         </div>
 
                         <div className="text-left sm:text-right">
-                          <p className="text-[12px] text-[#737789] dark:text-[#8B90A3]">Total after your edits</p>
-                          <p className="font-display text-2xl font-semibold tabular-nums text-[#625BDB] dark:text-[#A29BFA]">
+                          <p className="font-code text-[11px] uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
+                            Total after your edits
+                          </p>
+                          <p className="font-display text-2xl font-bold tabular-nums text-[#111111] dark:text-[#C9F230]">
                             {formatINR(ord.items.length > 0 ? liveTotal : ord.total_amount)}
                           </p>
                         </div>
@@ -297,8 +305,8 @@ export function ApprovalCentreView() {
                         <div className="grid gap-5 lg:grid-cols-12">
                           {/* Left: Original Message + Credit Check */}
                           <div className="space-y-3.5 lg:col-span-5">
-                            <div className="rounded-lg border border-[#E9EAF0] bg-[#F7F8FC] p-4 dark:border-[#272B3D] dark:bg-[#0F111A]">
-                              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#737789] dark:text-[#8B90A3]">
+                            <div className="rounded-[5px] border border-[#DDD6C9] bg-[#FAF8F4] p-4 dark:border-[#2A2A26] dark:bg-[#0B0B0A]">
+                              <p className="font-code mb-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#6E6A62] dark:text-[#8A857B]">
                                 Original shop message
                               </p>
                               {inbound.length > 0 ? (
@@ -314,17 +322,17 @@ export function ApprovalCentreView() {
                                   );
                                 })
                               ) : (
-                                <p className="text-[13px] text-[#737789]">Parsed from uploaded purchase order.</p>
+                                <p className="text-[13px] text-[#6E6A62]">Parsed from uploaded purchase order.</p>
                               )}
                             </div>
 
                             {report && (
                               <div
                                 className={cn(
-                                  "rounded-lg border p-4 text-[13px]",
+                                  "rounded-[5px] border p-4 text-[13px]",
                                   ord.status === "HELD" || !report.credit_check.passed
-                                    ? "border-[#E45B66]/25 bg-[#FEF1F2] text-[#B9323E] dark:bg-[#2F161B] dark:text-[#FCA5A5]"
-                                    : "border-[#16A36A]/20 bg-[#ECFDF5]/70 text-[#0F7A50] dark:bg-[#112D22]/60 dark:text-[#6EE7B7]",
+                                    ? "border-[#C92A2A]/30 bg-[#FDECEC] text-[#A82020] dark:bg-[#2B1314] dark:text-[#FCA5A5]"
+                                    : "border-[#127A48]/25 bg-[#E7F6EE]/80 text-[#0E643B] dark:bg-[#0F291E]/60 dark:text-[#6EE7B7]",
                                 )}
                               >
                                 <div className="flex items-start gap-2 font-semibold">
@@ -342,7 +350,7 @@ export function ApprovalCentreView() {
 
                           {/* Right: Matched Line Items + Qty Editor */}
                           <div className="space-y-3 lg:col-span-7">
-                            <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#625BDB] dark:text-[#A29BFA]">
+                            <p className="font-code flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#C93800] dark:text-[#FF8A5C]">
                               <Sparkles className="h-3.5 w-3.5" />
                               Order understood by AI (adjust quantities if needed)
                             </p>
@@ -359,13 +367,13 @@ export function ApprovalCentreView() {
                                 return (
                                   <div
                                     key={it.id}
-                                    className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E9EAF0] bg-white p-3.5 dark:border-[#272B3D] dark:bg-[#0F111A]"
+                                    className="flex flex-wrap items-center justify-between gap-3 rounded-[5px] border border-[#DDD6C9] bg-white p-3.5 dark:border-[#2A2A26] dark:bg-[#0B0B0A]"
                                   >
                                     <div className="min-w-0 flex-1 space-y-1">
-                                      <p className="text-[14px] font-semibold text-[#171923] dark:text-[#F1F2F7]">
+                                      <p className="text-[14px] font-semibold text-[#111111] dark:text-[#F5F2EC]">
                                         {it.product_name || it.mentioned_name}
                                       </p>
-                                      <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#737789] dark:text-[#8B90A3]">
+                                      <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#6E6A62] dark:text-[#8A857B]">
                                         <span className="font-code">{it.sku || "Needs match"}</span>
                                         <span>· Rate {formatINR(it.unit_price)}</span>
                                         {stockItem && (
@@ -373,8 +381,8 @@ export function ApprovalCentreView() {
                                             className={cn(
                                               "font-medium tabular-nums",
                                               stockItem.status === "AVAILABLE"
-                                                ? "text-[#16A36A] dark:text-[#6EE7B7]"
-                                                : "text-[#9C6610] dark:text-[#FCD34D]",
+                                                ? "text-[#127A48] dark:text-[#6EE7B7]"
+                                                : "text-[#A65B00] dark:text-[#FCD34D]",
                                             )}
                                           >
                                             · Stock: {stockItem.available_stock}
@@ -388,16 +396,16 @@ export function ApprovalCentreView() {
                                       <div>
                                         <label
                                           htmlFor={`qty-${ord.order_id}-${it.id}`}
-                                          className="mb-1 block text-[11.5px] text-[#737789] dark:text-[#8B90A3]"
+                                          className="mb-1 block text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]"
                                         >
                                           Approved qty
                                         </label>
-                                        <div className="inline-flex items-center rounded-lg border border-[#E9EAF0] bg-[#F5F6FA] p-0.5 dark:border-[#272B3D] dark:bg-[#161925]">
+                                        <div className="inline-flex items-center rounded-[4px] border border-[#111111] bg-[#FAF8F4] p-0.5 dark:border-[#3F3E39] dark:bg-[#141413]">
                                           <button
                                             type="button"
                                             aria-label={`Decrease quantity for ${it.product_name || it.mentioned_name}`}
                                             onClick={() => setItemQty(ord.order_id, it.id, Math.max(0, editedQty - 1))}
-                                            className="flex h-8 w-8 items-center justify-center rounded-md text-[#52576A] transition-colors hover:bg-white hover:text-[#171923] dark:hover:bg-[#1E2232]"
+                                            className="flex h-8 w-8 items-center justify-center rounded-[3px] text-[#45423C] transition-colors hover:bg-white hover:text-[#111111] dark:hover:bg-[#1E1E1B]"
                                           >
                                             <Minus className="h-3.5 w-3.5" />
                                           </button>
@@ -407,21 +415,21 @@ export function ApprovalCentreView() {
                                             min={0}
                                             value={editedQty}
                                             onChange={(e) => setItemQty(ord.order_id, it.id, Number(e.target.value))}
-                                            className="w-14 bg-transparent text-center text-sm font-semibold text-[#171923] tabular-nums focus:outline-none dark:text-[#F1F2F7]"
+                                            className="w-14 bg-transparent text-center font-code text-sm font-bold text-[#111111] tabular-nums focus:outline-none dark:text-[#F5F2EC]"
                                           />
                                           <button
                                             type="button"
                                             aria-label={`Increase quantity for ${it.product_name || it.mentioned_name}`}
                                             onClick={() => setItemQty(ord.order_id, it.id, editedQty + 1)}
-                                            className="flex h-8 w-8 items-center justify-center rounded-md text-[#52576A] transition-colors hover:bg-white hover:text-[#171923] dark:hover:bg-[#1E2232]"
+                                            className="flex h-8 w-8 items-center justify-center rounded-[3px] text-[#45423C] transition-colors hover:bg-white hover:text-[#111111] dark:hover:bg-[#1E1E1B]"
                                           >
                                             <Plus className="h-3.5 w-3.5" />
                                           </button>
                                         </div>
                                       </div>
                                       <div className="min-w-[88px] text-right">
-                                        <span className="block text-[11.5px] text-[#737789] dark:text-[#8B90A3]">Line total</span>
-                                        <span className="text-[14px] font-semibold tabular-nums text-[#171923] dark:text-[#F1F2F7]">
+                                        <span className="block text-[11.5px] text-[#6E6A62] dark:text-[#8A857B]">Line total</span>
+                                        <span className="text-[14px] font-bold tabular-nums text-[#111111] dark:text-[#F5F2EC]">
                                           {formatINR(editedQty * it.unit_price)}
                                         </span>
                                       </div>
@@ -434,7 +442,7 @@ export function ApprovalCentreView() {
                         </div>
 
                         {/* Action Bar */}
-                        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#E9EAF0] pt-4 dark:border-[#272B3D]">
+                        <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-[#DDD6C9] pt-4 dark:border-[#2A2A26]">
                           <Button
                             variant="outline"
                             size="sm"
@@ -483,7 +491,7 @@ export function ApprovalCentreView() {
         }
         description={
           confirmState.mode === "approve"
-            ? "OrderSaathi will recheck live stock and credit rules, reserve stock in your godown, update the retailer's balance, and send a safety-checked confirmation message."
+            ? "OrderSathhi will recheck live stock and credit rules, reserve stock in your godown, update the retailer's balance, and send a safety-checked confirmation message."
             : "Your decision will be saved and a safety-checked message will be sent to the retailer."
         }
         confirmLabel={
@@ -499,7 +507,7 @@ export function ApprovalCentreView() {
         onConfirm={() => void executeConfirmedAction()}
       >
         <div className="space-y-1.5 text-sm">
-          <label className="font-medium text-[#171923] dark:text-[#F1F2F7]">
+          <label className="font-medium text-[#111111] dark:text-[#F5F2EC]">
             {confirmState.mode === "approve" ? "Dispatch note (optional)" : "Reason (shown in history)"}
           </label>
           <Textarea
